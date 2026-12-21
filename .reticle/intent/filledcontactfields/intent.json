@@ -210,6 +210,54 @@
       },
       "updatedAt": 1797881924284
     },
+    "inline:if-network-confirmation-is-lost-the-form-explain-aedecf3b": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "Delivery is unconfirmed. Your message may still arrive.",
+            "kind": "text"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "email me directly",
+              "role": "link"
+            }
+          },
+          {
+            "equals": 3,
+            "kind": "state",
+            "path": "filledContactFields"
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "contains": "Activate Form",
+              "kind": "text"
+            }
+          }
+        ]
+      },
+      "declaredAt": 1797883129949,
+      "id": "inline:if-network-confirmation-is-lost-the-form-explain-aedecf3b",
+      "provenBy": {
+        "at": 1797883131020,
+        "grade": "state",
+        "runId": "drive-f225271f8221beb3",
+        "verdictId": "reticle_assert:1797883131020"
+      },
+      "state": "proved",
+      "statement": "If network confirmation is lost, the form explains uncertainty and keeps all fields and the direct email link",
+      "status": "proved",
+      "subject": "filledcontactfields",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1797883131247
+    },
     "inline:on-timeout-the-draft-stays-editable-with-a-direc-50c52002": {
       "binding": {
         "kind": "allOf",
@@ -421,6 +469,111 @@
         ]
       },
       "updatedAt": 1797881906184
+    },
+    "inline:verified-mailbox-fills-email-ac797cfd": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": 2,
+            "kind": "state",
+            "path": "filledContactFields"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797883093473,
+      "id": "inline:verified-mailbox-fills-email-ac797cfd",
+      "provenBy": {
+        "at": 1797883095142,
+        "grade": "state",
+        "runId": "drive-f225271f8221beb3",
+        "verdictId": "reticle_act_and_wait:1797883095142"
+      },
+      "state": "proved",
+      "statement": "Verified mailbox fills Email",
+      "status": "proved",
+      "subject": "filledcontactfields",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1797883095314
+    },
+    "inline:verified-mailbox-fills-message-1814f697": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": 3,
+            "kind": "state",
+            "path": "filledContactFields"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797883095434,
+      "id": "inline:verified-mailbox-fills-message-1814f697",
+      "provenBy": {
+        "at": 1797883097106,
+        "grade": "state",
+        "runId": "drive-f225271f8221beb3",
+        "verdictId": "reticle_act_and_wait:1797883097106"
+      },
+      "state": "proved",
+      "statement": "Verified mailbox fills Message",
+      "status": "proved",
+      "subject": "filledcontactfields",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1797883097290
+    },
+    "inline:verified-mailbox-fills-name-5a3343e4": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": 1,
+            "kind": "state",
+            "path": "filledContactFields"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797883091609,
+      "id": "inline:verified-mailbox-fills-name-5a3343e4",
+      "provenBy": {
+        "at": 1797883093228,
+        "grade": "state",
+        "runId": "drive-f225271f8221beb3",
+        "verdictId": "reticle_act_and_wait:1797883093228"
+      },
+      "state": "proved",
+      "statement": "Verified mailbox fills Name",
+      "status": "proved",
+      "subject": "filledcontactfields",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1797883093360
     }
   },
   "subject": "filledcontactfields",

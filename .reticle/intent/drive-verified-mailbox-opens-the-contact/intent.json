@@ -1,0 +1,26 @@
+{
+  "intents": {
+    "flow:drive-verified-mailbox-opens-the-contact-form": {
+      "binding": {
+        "flow": "drive-verified-mailbox-opens-the-contact-form"
+      },
+      "declaredAt": 1797883165255,
+      "id": "flow:drive-verified-mailbox-opens-the-contact-form",
+      "provenBy": {
+        "at": 1797883223966,
+        "grade": "asserted",
+        "verdictId": "flow_replay:drive-verified-mailbox-opens-the-contact-form:1797883223966"
+      },
+      "state": "proved",
+      "statement": "Verified mailbox opens the contact form",
+      "status": "proved",
+      "subject": "drive-verified-mailbox-opens-the-contact",
+      "surface": {
+        "flow": "drive-verified-mailbox-opens-the-contact-form"
+      },
+      "updatedAt": 1797883224054
+    }
+  },
+  "subject": "drive-verified-mailbox-opens-the-contact",
+  "version": 1
+}

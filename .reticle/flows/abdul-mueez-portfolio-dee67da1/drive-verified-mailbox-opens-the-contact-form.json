@@ -1,0 +1,273 @@
+{
+  "version": 2,
+  "name": "drive-verified-mailbox-opens-the-contact-form",
+  "projectId": "abdul-mueez-portfolio-dee67da1",
+  "createdAt": 1797883164413,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Say hello"
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Contact/Contact.tsx",
+        "line": 27
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "textbox",
+              "name": "Name"
+            }
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "textbox",
+        "name": "Name",
+        "within": [
+          "dialog"
+        ]
+      },
+      "args": {
+        "value": "Reticle QA"
+      },
+      "action": "fill",
+      "source": {
+        "file": "src/components/Contact/ContactModalPage.tsx",
+        "line": 321
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "filledContactFields",
+            "equals": 1
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "textbox",
+        "name": "Email",
+        "within": [
+          "dialog"
+        ]
+      },
+      "args": {
+        "value": "qa@example.com"
+      },
+      "action": "fill",
+      "source": {
+        "file": "src/components/Contact/ContactModalPage.tsx",
+        "line": 355
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "filledContactFields",
+            "equals": 2
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "textbox",
+        "name": "Message",
+        "within": [
+          "dialog"
+        ]
+      },
+      "args": {
+        "value": "Portfolio contact form verification. No reply needed."
+      },
+      "action": "fill",
+      "source": {
+        "file": "src/components/Contact/ContactModalPage.tsx",
+        "line": 389
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "filledContactFields",
+            "equals": 3
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Send Message",
+        "within": [
+          "dialog"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Contact/ContactModalPage.tsx",
+        "line": 422
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "Sending...",
+            "visible": true
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "text",
+              "contains": "65%",
+              "ignoreCase": true
+            }
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "text",
+              "contains": "activate form",
+              "ignoreCase": true
+            }
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "text",
+              "contains": "activation",
+              "ignoreCase": true
+            }
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 5500,
+      "page": "/",
+      "writes": true
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Close contact form",
+        "within": [
+          "dialog"
+        ]
+      },
+      "args": {},
+      "action": "focus",
+      "source": {
+        "file": "src/components/Contact/ContactModalPage.tsx",
+        "line": 181
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "Delivery is unconfirmed. Your message may still arrive."
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "link",
+              "name": "email me directly"
+            }
+          },
+          {
+            "kind": "state",
+            "path": "filledContactFields",
+            "equals": 3
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "text",
+              "contains": "Activate Form"
+            }
+          }
+        ]
+      },
+      "timeoutMs": 9500,
+      "page": "/"
+    }
+  ],
+  "startPath": "/",
+  "intent": "The pending state precedes the email fallback when the provider returns no confirmation. The visitor’s draft stays intact.",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "author": {
+    "agent": "codex-mcp-client"
+  },
+  "intentId": "flow:drive-verified-mailbox-opens-the-contact-form"
+}

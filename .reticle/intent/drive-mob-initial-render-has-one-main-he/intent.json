@@ -27,9 +27,9 @@
       "declaredAt": 1797880440171,
       "id": "flow:drive-mob-initial-render-has-one-main-heading-correct-9968f3",
       "provenBy": {
-        "at": 1797882290728,
+        "at": 1797883328868,
         "grade": "asserted",
-        "verdictId": "flow_replay:drive-mob-initial-render-has-one-main-heading-correct-9968f3:1797882290728"
+        "verdictId": "flow_replay:drive-mob-initial-render-has-one-main-heading-correct-9968f3:1797883328868"
       },
       "state": "proved",
       "statement": "mob initial render has one main heading, correct identity, canonical URL and zero HTTP failures",
@@ -38,7 +38,7 @@
       "surface": {
         "flow": "drive-mob-initial-render-has-one-main-heading-correct-9968f3"
       },
-      "updatedAt": 1797882290792
+      "updatedAt": 1797883328942
     }
   },
   "subject": "drive-mob-initial-render-has-one-main-he",

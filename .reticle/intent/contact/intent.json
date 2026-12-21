@@ -1,5 +1,64 @@
 {
   "intents": {
+    "inline:a-valid-submission-immediately-shows-sending-and-6982aca9": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "Sending...",
+            "kind": "text",
+            "visible": true
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "contains": "65%",
+              "ignoreCase": true,
+              "kind": "text"
+            }
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "contains": "activate form",
+              "ignoreCase": true,
+              "kind": "text"
+            }
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "contains": "activation",
+              "ignoreCase": true,
+              "kind": "text"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797883097595,
+      "id": "inline:a-valid-submission-immediately-shows-sending-and-6982aca9",
+      "provenBy": {
+        "at": 1797883105003,
+        "grade": "presence",
+        "runId": "drive-f225271f8221beb3",
+        "verdictId": "reticle_act_and_wait:1797883105003"
+      },
+      "state": "proved",
+      "statement": "A valid submission immediately shows Sending... and never shows 65% or activation instructions",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1797883105221
+    },
     "inline:clicking-close-contact-form-plays-button-burst-t-cabfcc56": {
       "binding": {
         "kind": "allOf",
@@ -1395,6 +1454,43 @@
         ]
       },
       "updatedAt": 1795615387735
+    },
+    "inline:verified-mailbox-opens-the-contact-form-1e9d6a16": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "Name",
+              "role": "textbox"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797883087461,
+      "id": "inline:verified-mailbox-opens-the-contact-form-1e9d6a16",
+      "provenBy": {
+        "at": 1797883090615,
+        "grade": "presence",
+        "runId": "drive-f225271f8221beb3",
+        "verdictId": "reticle_act_and_wait:1797883090615"
+      },
+      "state": "proved",
+      "statement": "Verified mailbox opens the contact form",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1797883090789
     }
   },
   "subject": "contact",

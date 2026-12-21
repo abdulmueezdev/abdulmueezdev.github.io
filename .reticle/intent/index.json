@@ -1,6 +1,12 @@
 {
   "entries": [
     {
+      "id": "inline:a-valid-submission-immediately-shows-sending-and-6982aca9",
+      "statement": "A valid submission immediately shows Sending... and never shows 65% or…",
+      "status": "proved",
+      "subject": "contact"
+    },
+    {
       "id": "inline:clicking-close-contact-form-plays-button-burst-t-cabfcc56",
       "statement": "Clicking Close contact form plays button burst then 1.7s circular View…",
       "status": "proved",
@@ -211,6 +217,12 @@
       "subject": "contact"
     },
     {
+      "id": "inline:verified-mailbox-opens-the-contact-form-1e9d6a16",
+      "statement": "Verified mailbox opens the contact form",
+      "status": "proved",
+      "subject": "contact"
+    },
+    {
       "id": "flow:contact_page_sakuga_flow",
       "statement": "Clicking Say hello triggers Skiper26 GIF-1 View Transition to 3-field S…",
       "status": "proved",
@@ -403,6 +415,12 @@
       "subject": "drive-say-hello-opens-single-viewport-co"
     },
     {
+      "id": "flow:drive-verified-mailbox-opens-the-contact-form",
+      "statement": "Verified mailbox opens the contact form",
+      "status": "proved",
+      "subject": "drive-verified-mailbox-opens-the-contact"
+    },
+    {
       "id": "flow:drive-visitors-can-reach-the-profile-identifying-abdul",
       "statement": "Visitors can reach the profile identifying Abdul Mueez Shahid as a web…",
       "status": "proposed",
@@ -475,6 +493,12 @@
       "subject": "filledcontactfields"
     },
     {
+      "id": "inline:if-network-confirmation-is-lost-the-form-explain-aedecf3b",
+      "statement": "If network confirmation is lost, the form explains uncertainty and keep…",
+      "status": "proved",
+      "subject": "filledcontactfields"
+    },
+    {
       "id": "inline:on-timeout-the-draft-stays-editable-with-a-direc-50c52002",
       "statement": "On timeout the draft stays editable with a direct email link and no act…",
       "status": "proved",
@@ -501,6 +525,24 @@
     {
       "id": "inline:send-another-resets-the-contact-form-71f5ac45",
       "statement": "Send another resets the contact form",
+      "status": "proved",
+      "subject": "filledcontactfields"
+    },
+    {
+      "id": "inline:verified-mailbox-fills-email-ac797cfd",
+      "statement": "Verified mailbox fills Email",
+      "status": "proved",
+      "subject": "filledcontactfields"
+    },
+    {
+      "id": "inline:verified-mailbox-fills-message-1814f697",
+      "statement": "Verified mailbox fills Message",
+      "status": "proved",
+      "subject": "filledcontactfields"
+    },
+    {
+      "id": "inline:verified-mailbox-fills-name-5a3343e4",
+      "statement": "Verified mailbox fills Name",
       "status": "proved",
       "subject": "filledcontactfields"
     },

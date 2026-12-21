@@ -19,6 +19,7 @@ interface FormErrors {
 }
 
 type FieldKey = keyof FormValues
+type Delivery = 'sent' | 'failed' | 'unconfirmed'
 
 const CONTACT_EMAIL = 'abdulmueezshahid550@gmail.com'
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY?.trim()
@@ -40,7 +41,7 @@ function validateForm(values: FormValues): FormErrors {
   return errors
 }
 
-async function sendMessage(values: FormValues) {
+async function sendMessage(values: FormValues): Promise<Delivery> {
   const subject = `Portfolio inquiry from ${values.name}`
   const endpoint = WEB3FORMS_KEY
     ? 'https://api.web3forms.com/submit'
@@ -55,11 +56,12 @@ async function sendMessage(values: FormValues) {
     method: 'POST',
     headers: { Accept: 'application/json' },
     body,
-    signal: AbortSignal.timeout(15000),
   })
-  if (!response.ok) return false
+  if (!response.ok) return response.status >= 500 ? 'unconfirmed' : 'failed'
   const result = await response.json()
-  return result?.success === true || result?.success === 'true'
+  if (result?.success === true || result?.success === 'true') return 'sent'
+  if (result?.success === false || result?.success === 'false') return 'failed'
+  return 'unconfirmed'
 }
 
 function CornerWedges({ visible, reduceMotion }: { visible: boolean; reduceMotion: boolean }) {
@@ -85,8 +87,9 @@ export default function ContactModalPage({ onClose }: ContactModalPageProps) {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES)
   const [errors, setErrors] = useState<FormErrors>({})
   const [focusedField, setFocusedField] = useState<FieldKey | null>(null)
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
+  const [status, setStatus] = useState<'idle' | 'sending' | Delivery>('idle')
   const submitting = status === 'sending'
+  const hasError = status === 'failed' || status === 'unconfirmed'
 
   const overlayRef = useRef<HTMLDialogElement>(null)
   const confirmationRef = useRef<HTMLHeadingElement>(null)
@@ -105,13 +108,13 @@ export default function ContactModalPage({ onClose }: ContactModalPageProps) {
 
   useLayoutEffect(() => {
     if (status === 'sent') confirmationRef.current?.focus()
-    if (status === 'failed') errorRef.current?.focus()
-  }, [status])
+    if (hasError) errorRef.current?.focus()
+  }, [status, hasError])
 
   function handleFieldChange(field: FieldKey, value: string) {
     setValues(prev => ({ ...prev, [field]: value }))
     if (errors[field]) setErrors(prev => ({ ...prev, [field]: undefined }))
-    if (status === 'failed') setStatus('idle')
+    if (hasError) setStatus('idle')
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -135,10 +138,9 @@ export default function ContactModalPage({ onClose }: ContactModalPageProps) {
     setValues(message)
     setStatus('sending')
     try {
-      const accepted = await sendMessage(message)
-      setStatus(accepted ? 'sent' : 'failed')
+      setStatus(await sendMessage(message))
     } catch {
-      setStatus('failed')
+      setStatus('unconfirmed')
     }
   }
 
@@ -408,9 +410,12 @@ export default function ContactModalPage({ onClose }: ContactModalPageProps) {
                   )}
                 </div>
 
-                {status === 'failed' && (
+                {hasError && (
                   <p className="sakuga-error" role="alert" ref={errorRef} tabIndex={-1}>
-                    Unable to send your message right now. Please{' '}
+                    {status === 'unconfirmed'
+                      ? 'Delivery is unconfirmed. Your message may still arrive.'
+                      : 'Unable to send your message right now.'}{' '}
+                    Please{' '}
                     <a href={`mailto:${CONTACT_EMAIL}`}>email me directly</a>.
                   </p>
                 )}
