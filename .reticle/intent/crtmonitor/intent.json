@@ -1,0 +1,117 @@
+{
+  "intents": {
+    "inline:clicking-crt-switch-signal-button-switches-wavef-a9f8797b": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "Switch signal to waveform",
+              "role": "button"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795549102121,
+      "id": "inline:clicking-crt-switch-signal-button-switches-wavef-a9f8797b",
+      "provenBy": {
+        "at": 1795549104376,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795549104376"
+      },
+      "state": "proved",
+      "statement": "Clicking CRT Switch signal button switches waveform back to terrain and resets the 60s timer with zero console errors",
+      "status": "proved",
+      "subject": "crtmonitor",
+      "surface": {
+        "files": [
+          "src/components/CRTMonitor/CRTMonitor.tsx"
+        ]
+      },
+      "updatedAt": 1795549104391
+    },
+    "inline:switch-monitor-to-terrain-ea0909ae": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "Switch signal to waveform",
+              "role": "button"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797863633692,
+      "id": "inline:switch-monitor-to-terrain-ea0909ae",
+      "provenBy": {
+        "at": 1797863635379,
+        "grade": "presence",
+        "runId": "drive-0d624454db2caff2",
+        "verdictId": "reticle_act_and_wait:1797863635379"
+      },
+      "state": "proved",
+      "statement": "Switch monitor to terrain",
+      "status": "proved",
+      "subject": "crtmonitor",
+      "surface": {
+        "files": [
+          "src/components/CRTMonitor/CRTMonitor.tsx"
+        ]
+      },
+      "updatedAt": 1797863635470
+    },
+    "inline:switch-monitor-to-waveform-8bdf7af4": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "Switch signal to terrain",
+              "role": "button"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797863630892,
+      "id": "inline:switch-monitor-to-waveform-8bdf7af4",
+      "provenBy": {
+        "at": 1797863633398,
+        "grade": "presence",
+        "runId": "drive-0d624454db2caff2",
+        "verdictId": "reticle_act_and_wait:1797863633398"
+      },
+      "state": "proved",
+      "statement": "Switch monitor to waveform",
+      "status": "proved",
+      "subject": "crtmonitor",
+      "surface": {
+        "files": [
+          "src/components/CRTMonitor/CRTMonitor.tsx"
+        ]
+      },
+      "updatedAt": 1797863633550
+    }
+  },
+  "subject": "crtmonitor",
+  "version": 1
+}

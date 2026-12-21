@@ -9,16 +9,21 @@ export function useMonitorTilt() {
 
     const allowTilt = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
 
-    function onMove(event: PointerEvent) {
+    let frame = 0
+    function onMove({ clientX, clientY }: PointerEvent) {
       if (!allowTilt.matches) return
-      const rect = shell!.getBoundingClientRect()
-      shell!.style.setProperty('--tilt-y', ((event.clientX - rect.left) / rect.width * 9 - 4.5) + 'deg')
-      shell!.style.setProperty('--tilt-x', (3 - (event.clientY - rect.top) / rect.height * 6) + 'deg')
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const rect = shell!.parentElement!.getBoundingClientRect()
+        const x = 3 - (clientY - rect.top) / rect.width * 6
+        const y = (clientX - rect.left) / rect.width * 9 - 4.5
+        shell!.style.transform = `perspective(780px) rotateX(${x}deg) rotateY(${y}deg) rotate(-4deg)`
+      })
     }
 
     function resetTilt() {
-      shell!.style.removeProperty('--tilt-x')
-      shell!.style.removeProperty('--tilt-y')
+      cancelAnimationFrame(frame)
+      shell!.style.removeProperty('transform')
     }
 
     shell.addEventListener('pointermove', onMove)
@@ -26,6 +31,7 @@ export function useMonitorTilt() {
     allowTilt.addEventListener('change', resetTilt)
 
     return () => {
+      resetTilt()
       shell.removeEventListener('pointermove', onMove)
       shell.removeEventListener('pointerleave', resetTilt)
       allowTilt.removeEventListener('change', resetTilt)

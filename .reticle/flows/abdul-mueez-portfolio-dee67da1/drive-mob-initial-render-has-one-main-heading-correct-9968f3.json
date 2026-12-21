@@ -1,0 +1,612 @@
+{
+  "version": 2,
+  "name": "drive-mob-initial-render-has-one-main-heading-correct-9968f3",
+  "projectId": "abdul-mueez-portfolio-dee67da1",
+  "createdAt": 1797880439369,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Switch signal to waveform",
+        "within": [
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/CRTMonitor/CRTMonitor.tsx",
+        "line": 20
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "headings",
+            "equals": 1
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "title",
+            "equals": "Abdul Mueez | Web Developer"
+          },
+          {
+            "kind": "state",
+            "path": "canonical",
+            "equals": "https://abdulmueezdev.github.io/"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "Switch signal to terrain"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "heading",
+              "name": "Abdul Mueez"
+            }
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?qa=390"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Skills",
+        "within": [
+          "navigation",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Hero/Hero.tsx",
+        "line": 17
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "section",
+            "equals": "#skills"
+          },
+          {
+            "kind": "state",
+            "path": "servicesLoaded",
+            "equals": 6
+          },
+          {
+            "kind": "state",
+            "path": "overflow",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "brokenImages",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?qa=390",
+      "endPage": "/?qa=390#skills"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "RAG Bot",
+        "within": [
+          "group",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/SkillsAssets/HoverExpandServices.tsx",
+        "line": 26
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "Chatbots that look up passages"
+          },
+          {
+            "kind": "state",
+            "path": "servicesLoaded",
+            "equals": 6
+          },
+          {
+            "kind": "state",
+            "path": "overflow",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "brokenImages",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?qa=390#skills"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Portfolio",
+        "within": [
+          "group",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/SkillsAssets/HoverExpandServices.tsx",
+        "line": 26
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "Personal websites for sharing"
+          },
+          {
+            "kind": "state",
+            "path": "servicesLoaded",
+            "equals": 6
+          },
+          {
+            "kind": "state",
+            "path": "overflow",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "brokenImages",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?qa=390#skills"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Full stack",
+        "within": [
+          "group",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/SkillsAssets/HoverExpandServices.tsx",
+        "line": 26
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "Web interfaces, APIs"
+          },
+          {
+            "kind": "state",
+            "path": "servicesLoaded",
+            "equals": 6
+          },
+          {
+            "kind": "state",
+            "path": "overflow",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "brokenImages",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?qa=390#skills"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "App development",
+        "within": [
+          "group",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/SkillsAssets/HoverExpandServices.tsx",
+        "line": 26
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "Mobile apps for multiple platforms."
+          },
+          {
+            "kind": "state",
+            "path": "servicesLoaded",
+            "equals": 6
+          },
+          {
+            "kind": "state",
+            "path": "overflow",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "brokenImages",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?qa=390#skills"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Voice agents",
+        "within": [
+          "group",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/SkillsAssets/HoverExpandServices.tsx",
+        "line": 26
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "Voice assistants that listen"
+          },
+          {
+            "kind": "state",
+            "path": "servicesLoaded",
+            "equals": 6
+          },
+          {
+            "kind": "state",
+            "path": "overflow",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "brokenImages",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?qa=390#skills"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "SaaS",
+        "within": [
+          "group",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/SkillsAssets/HoverExpandServices.tsx",
+        "line": 26
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "Web apps that keep each customer"
+          },
+          {
+            "kind": "state",
+            "path": "servicesLoaded",
+            "equals": 6
+          },
+          {
+            "kind": "state",
+            "path": "overflow",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "brokenImages",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?qa=390#skills"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Say hello"
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Contact/Contact.tsx",
+        "line": 27
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "textbox",
+              "name": "Name"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "textbox",
+              "name": "Email"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "textbox",
+              "name": "Message"
+            }
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?qa=390#skills"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Send Message",
+        "within": [
+          "dialog"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Contact/ContactModalPage.tsx",
+        "line": 582
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "Please enter your name."
+          },
+          {
+            "kind": "text",
+            "contains": "Please enter a valid email address."
+          },
+          {
+            "kind": "text",
+            "contains": "Please enter at least",
+            "satisfies": {
+              "property": "matchesPattern",
+              "pattern": "Please enter at least \\d[\\d,.]* characters\\."
+            }
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?qa=390#skills"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Close contact form",
+        "within": [
+          "dialog"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Contact/ContactModalPage.tsx",
+        "line": 273
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "element",
+              "query": {
+                "role": "dialog"
+              }
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "Say hello"
+            }
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?qa=390#skills"
+    }
+  ],
+  "startPath": "/?qa=390",
+  "intent": "mob initial render has one main heading, correct identity, canonical URL and zero HTTP failures",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/?qa=390"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/?qa=390#skills"
+    }
+  ],
+  "author": {
+    "agent": "codex-mcp-client"
+  },
+  "intentId": "flow:drive-mob-initial-render-has-one-main-heading-correct-9968f3"
+}

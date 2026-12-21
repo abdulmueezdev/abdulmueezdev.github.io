@@ -1,20 +1,14 @@
-import { useCallback } from 'react'
 import { useCRTRenderer } from '../../hooks/useCRTRenderer'
 import { useMonitorTilt } from '../../hooks/useMonitorTilt'
-import fieldMonitor from '../../assets/field-monitor.webp'
 
 export function CRTMonitor() {
   const { canvasRef, waveform, toggleSignal } = useCRTRenderer()
   const shellRef = useMonitorTilt()
 
-  const handleSwitch = useCallback(() => {
-    toggleSignal()
-  }, [toggleSignal])
-
   return (
     <div className="hero-monitor">
       <div className="monitor-shell" ref={shellRef}>
-        <img src={fieldMonitor} alt="" width={900} height={900} fetchPriority="high" />
+        <img src="/assets/field-monitor.webp" alt="" width={900} height={900} fetchPriority="high" />
         <div className="crt-glass">
           <span className="bootline" aria-hidden="true">
             am@cloud:~$ plot <span>{waveform ? 'waveform' : 'terrain'}</span>
@@ -26,7 +20,7 @@ export function CRTMonitor() {
       <button
         className="signal-switch"
         type="button"
-        onClick={handleSwitch}
+        onClick={toggleSignal}
         aria-pressed={waveform}
         aria-label={`Switch signal to ${waveform ? 'terrain' : 'waveform'}`}
       >

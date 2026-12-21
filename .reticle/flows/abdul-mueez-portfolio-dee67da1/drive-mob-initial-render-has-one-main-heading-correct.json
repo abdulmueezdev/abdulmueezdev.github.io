@@ -1,0 +1,108 @@
+{
+  "version": 2,
+  "name": "drive-mob-initial-render-has-one-main-heading-correct",
+  "projectId": "abdul-mueez-portfolio-dee67da1",
+  "createdAt": 1797864528306,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Switch signal to waveform",
+        "within": [
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "focus",
+      "source": {
+        "file": "src/components/CRTMonitor/CRTMonitor.tsx",
+        "line": 20
+      },
+      "timeoutMs": 2400,
+      "page": "/?qa=390"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Switch signal to waveform",
+        "within": [
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/CRTMonitor/CRTMonitor.tsx",
+        "line": 20
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "headings",
+            "equals": 1
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "title",
+            "equals": "Abdul Mueez | Web Developer"
+          },
+          {
+            "kind": "state",
+            "path": "canonical",
+            "equals": "https://abdulmueezdev.github.io/"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "Switch signal to terrain"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "heading",
+              "name": "Abdul Mueez"
+            }
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?qa=390"
+    }
+  ],
+  "startPath": "/?qa=390",
+  "intent": "mob initial render has one main heading, correct identity, canonical URL and zero HTTP failures",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/?qa=390"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/?qa=390"
+    }
+  ],
+  "author": {
+    "agent": "codex-mcp-client"
+  },
+  "intentId": "flow:drive-mob-initial-render-has-one-main-heading-correct"
+}

@@ -1,0 +1,112 @@
+{
+  "version": 2,
+  "name": "drive-visitors-can-reach-the-profile-identifying-abdul",
+  "projectId": "abdul-mueez-portfolio-dee67da1",
+  "createdAt": 1797863557995,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Profile",
+        "within": [
+          "navigation",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Hero/Hero.tsx",
+        "line": 20
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "I'm Abdul Mueez Shahid, a web developer and computer science student."
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/",
+      "endPage": "/#profile"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Download CV"
+      },
+      "args": {},
+      "action": "focus",
+      "source": {
+        "file": "src/components/Profile/Profile.tsx",
+        "line": 43
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "focus",
+            "equals": "folio-link"
+          },
+          {
+            "kind": "text",
+            "contains": "BS Computer Science",
+            "visible": true
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "link",
+              "name": "Download CV"
+            }
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "page": "/#profile",
+      "timeoutMs": 5000
+    }
+  ],
+  "startPath": "/",
+  "intent": "Reaching the profile shows the developer’s identity and a keyboard-accessible CV download",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/#profile"
+    }
+  ],
+  "author": {
+    "agent": "codex-mcp-client"
+  },
+  "intentId": "flow:drive-visitors-can-reach-the-profile-identifying-abdul",
+  "learned": [
+    {
+      "kind": "state-vs-render",
+      "step": 1,
+      "state": "open",
+      "cleanRuns": 1
+    }
+  ]
+}

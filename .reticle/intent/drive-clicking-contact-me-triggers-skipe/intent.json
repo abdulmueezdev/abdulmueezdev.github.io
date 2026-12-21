@@ -1,0 +1,18 @@
+{
+  "intents": {
+    "flow:drive-clicking-contact-me-triggers-skiper26-gif-1-view": {
+      "declaredAt": 1795588945154,
+      "id": "flow:drive-clicking-contact-me-triggers-skiper26-gif-1-view",
+      "state": "declared",
+      "statement": "Clicking Contact Me triggers Skiper26 GIF-1 View Transition revealing the 3-field Sakuga Contact dialog with zero console errors",
+      "status": "proposed",
+      "subject": "drive-clicking-contact-me-triggers-skipe",
+      "surface": {
+        "flow": "drive-clicking-contact-me-triggers-skiper26-gif-1-view"
+      },
+      "updatedAt": 1795588945162
+    }
+  },
+  "subject": "drive-clicking-contact-me-triggers-skipe",
+  "version": 1
+}

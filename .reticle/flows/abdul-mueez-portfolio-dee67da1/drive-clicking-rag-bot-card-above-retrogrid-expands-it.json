@@ -1,0 +1,143 @@
+{
+  "version": 2,
+  "name": "drive-clicking-rag-bot-card-above-retrogrid-expands-it",
+  "projectId": "abdul-mueez-portfolio-dee67da1",
+  "createdAt": 1795547903379,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Skills",
+        "within": [
+          "navigation",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Hero/Hero.tsx",
+        "line": 17
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "section",
+            "equals": "#skills"
+          },
+          {
+            "kind": "state",
+            "path": "servicesLoaded",
+            "equals": 6
+          },
+          {
+            "kind": "state",
+            "path": "overflow",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "brokenImages",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 6500,
+      "page": "/",
+      "endPage": "/#skills"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "RAG Bot",
+        "within": [
+          "group",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/SkillsAssets/HoverExpandServices.tsx",
+        "line": 26
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "Chatbots that look up passages"
+          },
+          {
+            "kind": "state",
+            "path": "servicesLoaded",
+            "equals": 6
+          },
+          {
+            "kind": "state",
+            "path": "overflow",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "state",
+            "path": "brokenImages",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "PostgreSQL"
+            }
+          }
+        ]
+      },
+      "timeoutMs": 6500,
+      "page": "/#skills"
+    }
+  ],
+  "startPath": "/",
+  "intent": "The service gallery loads six images and selecting RAG Bot explains document lookup without obscuring the technology list",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/#skills"
+    }
+  ],
+  "author": {
+    "agent": "reticle-cli"
+  },
+  "intentId": "flow:drive-clicking-rag-bot-card-above-retrogrid-expands-it"
+}

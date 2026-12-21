@@ -1,0 +1,1402 @@
+{
+  "intents": {
+    "inline:clicking-close-contact-form-plays-button-burst-t-cabfcc56": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "element",
+              "query": {
+                "role": "dialog"
+              }
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795610828985,
+      "id": "inline:clicking-close-contact-form-plays-button-burst-t-cabfcc56",
+      "provenBy": {
+        "at": 1795610831116,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795610831116"
+      },
+      "state": "proved",
+      "statement": "Clicking Close contact form plays button burst then 1.7s circular View Transition back to portfolio cleanly",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1795610831148
+    },
+    "inline:clicking-close-esc-plays-circular-view-transitio-fb2b9b0d": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "element",
+              "query": {
+                "role": "dialog"
+              }
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795592193087,
+      "id": "inline:clicking-close-esc-plays-circular-view-transitio-fb2b9b0d",
+      "provenBy": {
+        "at": 1795592195247,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795592195247"
+      },
+      "state": "proved",
+      "statement": "Clicking Close [ESC] plays circular View Transition back to main portfolio, unmounts dialog, and resumes scrolling cleanly",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1795592195303
+    },
+    "inline:clicking-close-esc-sequences-circle-view-transit-7d666c82": {
+      "binding": {
+        "absent": true,
+        "kind": "element",
+        "query": {
+          "role": "dialog"
+        }
+      },
+      "declaredAt": 1795647893982,
+      "id": "inline:clicking-close-esc-sequences-circle-view-transit-7d666c82",
+      "provenBy": {
+        "at": 1795647895571,
+        "grade": "presence",
+        "runId": "drive-87fd4d5b22eddf63",
+        "verdictId": "reticle_act_and_wait:1795647895571"
+      },
+      "state": "proved",
+      "statement": "Clicking Close [ESC] sequences circle View Transition cleanly, removes dialog, and unlocks root scroll without blink",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1795647895612
+    },
+    "inline:clicking-close-esc-sequences-closing-view-transi-1e50c94d": {
+      "binding": {
+        "absent": true,
+        "kind": "element",
+        "query": {
+          "role": "dialog"
+        }
+      },
+      "declaredAt": 1795620146058,
+      "id": "inline:clicking-close-esc-sequences-closing-view-transi-1e50c94d",
+      "provenBy": {
+        "at": 1795620148116,
+        "grade": "presence",
+        "runId": "drive-ac81214a575acea1",
+        "verdictId": "reticle_act_and_wait:1795620148116"
+      },
+      "state": "proved",
+      "statement": "Clicking Close [ESC] sequences closing View Transition and removes Contact Modal dialog from the DOM",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1795620148162
+    },
+    "inline:clicking-close-esc-sequences-the-exit-animation-d6d8167b": {
+      "binding": {
+        "absent": true,
+        "kind": "element",
+        "query": {
+          "role": "dialog"
+        }
+      },
+      "declaredAt": 1795616871249,
+      "id": "inline:clicking-close-esc-sequences-the-exit-animation-d6d8167b",
+      "provenBy": {
+        "at": 1795616876187,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795616876187"
+      },
+      "state": "proved",
+      "statement": "Clicking Close [ESC] sequences the exit animation and removes the Contact Modal dialog from the DOM",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1795616876438
+    },
+    "inline:clicking-contact-me-opens-dialog-ready-for-escap-f28d3bf6": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "role": "dialog"
+        }
+      },
+      "declaredAt": 1795589026378,
+      "id": "inline:clicking-contact-me-opens-dialog-ready-for-escap-f28d3bf6",
+      "provenBy": {
+        "at": 1795589027892,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795589027892"
+      },
+      "state": "proved",
+      "statement": "Clicking Contact Me opens dialog ready for Escape key dismiss test",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1795589027955
+    },
+    "inline:clicking-contact-me-triggers-skiper26-gif-1-view-28b0f8f1": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "textbox"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795588906563,
+      "id": "inline:clicking-contact-me-triggers-skiper26-gif-1-view-28b0f8f1",
+      "provenBy": {
+        "at": 1795588908190,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795588908190"
+      },
+      "state": "proved",
+      "statement": "Clicking Contact Me triggers Skiper26 GIF-1 View Transition revealing the 3-field Sakuga Contact dialog with zero console errors",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1795588908258
+    },
+    "inline:clicking-say-hello-opens-contact-dialog-with-sak-751066fe": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Name",
+              "role": "textbox"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795610389477,
+      "id": "inline:clicking-say-hello-opens-contact-dialog-with-sak-751066fe",
+      "provenBy": {
+        "at": 1795610393681,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795610393681"
+      },
+      "state": "proved",
+      "statement": "Clicking Say hello opens Contact dialog with Sakuga Progress element mounted without demo attribute and clean console",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1795610393760
+    },
+    "inline:clicking-say-hello-opens-contactmodalpage-cleanl-5379e027": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "element",
+            "query": {
+              "role": "progressbar"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795647852631,
+      "id": "inline:clicking-say-hello-opens-contactmodalpage-cleanl-5379e027",
+      "provenBy": {
+        "at": 1795647854661,
+        "grade": "presence",
+        "runId": "drive-87fd4d5b22eddf63",
+        "verdictId": "reticle_act_and_wait:1795647854661"
+      },
+      "state": "proved",
+      "statement": "Clicking SAY HELLO opens ContactModalPage cleanly at z-index 9999 and opacity 1 with zero underlying section blink or console errors",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1795647854746
+    },
+    "inline:clicking-say-hello-opens-single-viewport-contact-296051b9": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Name",
+              "role": "textbox"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Send Message",
+              "role": "button"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795616165476,
+      "id": "inline:clicking-say-hello-opens-single-viewport-contact-296051b9",
+      "provenBy": {
+        "at": 1795616168491,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795616168491"
+      },
+      "state": "proved",
+      "statement": "Clicking Say hello opens single-viewport Contact Page with visible left-column sakuga-progress and RallyWordmarkBackground without console errors",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1795616168582
+    },
+    "inline:clicking-say-hello-opens-single-viewport-contact-887be26a": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Name",
+              "role": "textbox"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Send Message",
+              "role": "button"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795616402856,
+      "id": "inline:clicking-say-hello-opens-single-viewport-contact-887be26a",
+      "provenBy": {
+        "at": 1795616406585,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795616406585"
+      },
+      "state": "proved",
+      "statement": "Clicking Say hello opens single-viewport Contact Page with visible left sakuga-progress and animated RallyWordmarkBackground without console errors",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1795616406703
+    },
+    "inline:clicking-say-hello-opens-the-contact-modal-clean-407f461a": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "element",
+            "query": {
+              "role": "progressbar"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795644573072,
+      "id": "inline:clicking-say-hello-opens-the-contact-modal-clean-407f461a",
+      "provenBy": {
+        "at": 1795644574920,
+        "grade": "presence",
+        "runId": "drive-a3dd529dbb4b57a0",
+        "verdictId": "reticle_act_and_wait:1795644574920"
+      },
+      "state": "proved",
+      "statement": "Clicking SAY HELLO opens the Contact modal cleanly on one viewport with zero background hello wordmark strokes and zero console errors",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1795644574956
+    },
+    "inline:clicking-say-hello-opens-the-contact-modal-clean-c34ed114": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "element",
+            "query": {
+              "role": "progressbar"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795645160247,
+      "id": "inline:clicking-say-hello-opens-the-contact-modal-clean-c34ed114",
+      "provenBy": {
+        "at": 1795645162407,
+        "grade": "presence",
+        "runId": "drive-a3dd529dbb4b57a0",
+        "verdictId": "reticle_act_and_wait:1795645162407"
+      },
+      "state": "proved",
+      "statement": "Clicking SAY HELLO opens the Contact modal cleanly with hollow white hello outline visible, single-viewport fit, and zero console errors",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1795645162493
+    },
+    "inline:clicking-say-hello-opens-the-contact-modal-clean-cf31e9f4": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "element",
+            "query": {
+              "role": "progressbar"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795645774683,
+      "id": "inline:clicking-say-hello-opens-the-contact-modal-clean-cf31e9f4",
+      "provenBy": {
+        "at": 1795645776471,
+        "grade": "presence",
+        "runId": "drive-a3dd529dbb4b57a0-2",
+        "verdictId": "reticle_act_and_wait:1795645776471"
+      },
+      "state": "proved",
+      "statement": "Clicking SAY HELLO opens the Contact modal cleanly with sculpted matte-Onyx hello wordmark in lower band and zero console errors",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1795645776536
+    },
+    "inline:clicking-say-hello-opens-the-contact-modal-with-ad9222c8": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "element",
+            "query": {
+              "role": "progressbar"
+            }
+          }
+        ]
+      },
+      "declaredAt": 1795619979816,
+      "id": "inline:clicking-say-hello-opens-the-contact-modal-with-ad9222c8",
+      "provenBy": {
+        "at": 1795619981709,
+        "grade": "presence",
+        "runId": "drive-ac81214a575acea1",
+        "verdictId": "reticle_act_and_wait:1795619981709"
+      },
+      "state": "proved",
+      "statement": "Clicking Say hello opens the Contact Modal with NO sakuga-progress progressbar at rest",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1795619981781
+    },
+    "inline:clicking-say-hello-plays-full-3s-skiper26-cloud-e52affdd": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Name",
+              "role": "textbox"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Email",
+              "role": "textbox"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Message",
+              "role": "textbox"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795592140175,
+      "id": "inline:clicking-say-hello-plays-full-3s-skiper26-cloud-e52affdd",
+      "provenBy": {
+        "at": 1795592143328,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795592143328"
+      },
+      "state": "proved",
+      "statement": "Clicking Say hello plays full 3s Skiper26 cloud GIF View Transition and opens the 3-field Contact dialog with clean console",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1795592143362
+    },
+    "inline:clicking-say-hello-triggers-1-4s-skiper26-gif-1-67b8d846": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Name",
+              "role": "textbox"
+            }
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "contains": "DIRECT TRANSMISSION",
+              "ignoreCase": true,
+              "kind": "text"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795590722228,
+      "id": "inline:clicking-say-hello-triggers-1-4s-skiper26-gif-1-67b8d846",
+      "provenBy": {
+        "at": 1795590724539,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795590724539"
+      },
+      "state": "proved",
+      "statement": "Clicking Say hello triggers 1.4s Skiper26 GIF-1 View Transition and opens clean 3-field Contact page without DIRECT TRANSMISSION eyebrow",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1795590724565
+    },
+    "inline:closing-contact-modal-after-inspecting-1366x768-8eba0f27": {
+      "binding": {
+        "absent": true,
+        "kind": "element",
+        "query": {
+          "role": "dialog"
+        }
+      },
+      "declaredAt": 1795645844715,
+      "id": "inline:closing-contact-modal-after-inspecting-1366x768-8eba0f27",
+      "provenBy": {
+        "at": 1795645846216,
+        "grade": "presence",
+        "runId": "drive-a3dd529dbb4b57a0-2",
+        "verdictId": "reticle_act_and_wait:1795645846216"
+      },
+      "state": "proved",
+      "statement": "Closing Contact modal after inspecting 1366x768 matte-Onyx layout returns cleanly to #contact",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1795645846261
+    },
+    "inline:closing-contact-modal-after-inspecting-hollow-wh-778aeccc": {
+      "binding": {
+        "absent": true,
+        "kind": "element",
+        "query": {
+          "role": "dialog"
+        }
+      },
+      "declaredAt": 1795645193048,
+      "id": "inline:closing-contact-modal-after-inspecting-hollow-wh-778aeccc",
+      "provenBy": {
+        "at": 1795645194899,
+        "grade": "presence",
+        "runId": "drive-a3dd529dbb4b57a0",
+        "verdictId": "reticle_act_and_wait:1795645194899"
+      },
+      "state": "proved",
+      "statement": "Closing Contact modal after inspecting hollow white wordmark outline returns cleanly to #contact",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1795645194960
+    },
+    "inline:closing-single-viewport-contact-modal-plays-butt-f604fe8b": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "element",
+              "query": {
+                "role": "dialog"
+              }
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795615404961,
+      "id": "inline:closing-single-viewport-contact-modal-plays-butt-f604fe8b",
+      "provenBy": {
+        "at": 1795615407213,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795615407213"
+      },
+      "state": "proved",
+      "statement": "Closing single-viewport Contact modal plays button burst then 1.7s circular View Transition back to portfolio",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1795615407315
+    },
+    "inline:closing-the-contact-modal-returns-cleanly-to-con-5a65f74b": {
+      "binding": {
+        "absent": true,
+        "kind": "element",
+        "query": {
+          "role": "dialog"
+        }
+      },
+      "declaredAt": 1795644613954,
+      "id": "inline:closing-the-contact-modal-returns-cleanly-to-con-5a65f74b",
+      "provenBy": {
+        "at": 1795644615627,
+        "grade": "presence",
+        "runId": "drive-a3dd529dbb4b57a0",
+        "verdictId": "reticle_act_and_wait:1795644615627"
+      },
+      "state": "proved",
+      "statement": "Closing the Contact modal returns cleanly to #contact without errors",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1795644615663
+    },
+    "inline:controlled-mobile-success-opens-the-contact-form-fa9a50a2": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "Name",
+              "role": "textbox"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797881870428,
+      "id": "inline:controlled-mobile-success-opens-the-contact-form-fa9a50a2",
+      "provenBy": {
+        "at": 1797881873395,
+        "grade": "presence",
+        "runId": "drive-adb15dc2d1c3d450",
+        "verdictId": "reticle_act_and_wait:1797881873395"
+      },
+      "state": "proved",
+      "statement": "Controlled mobile success opens the contact form",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1797881873606
+    },
+    "inline:desk-close-the-contact-form-and-return-to-the-fo-ce2fd472": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "element",
+              "query": {
+                "role": "dialog"
+              }
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Say hello",
+              "role": "button"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797863613672,
+      "id": "inline:desk-close-the-contact-form-and-return-to-the-fo-ce2fd472",
+      "provenBy": {
+        "at": 1797880452425,
+        "grade": "presence",
+        "runId": "drive-a0523af210f5fbaf",
+        "verdictId": "reticle_act_and_wait:1797880452425"
+      },
+      "state": "proved",
+      "statement": "desk close the contact form and return to the footer",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1797880452696
+    },
+    "inline:desk-empty-submission-shows-all-required-field-e-39268d33": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "Please enter your name.",
+            "kind": "text"
+          },
+          {
+            "contains": "Please enter a valid email address.",
+            "kind": "text"
+          },
+          {
+            "contains": "Please enter at least 10 characters.",
+            "kind": "text"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797863610642,
+      "id": "inline:desk-empty-submission-shows-all-required-field-e-39268d33",
+      "provenBy": {
+        "at": 1797880450396,
+        "grade": "presence",
+        "runId": "drive-a0523af210f5fbaf",
+        "verdictId": "reticle_act_and_wait:1797880450396"
+      },
+      "state": "proved",
+      "statement": "desk empty submission shows all required field errors",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1797880450454
+    },
+    "inline:desk-open-the-contact-dialog-with-three-labelled-06d514ec": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Name",
+              "role": "textbox"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Email",
+              "role": "textbox"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Message",
+              "role": "textbox"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797863607000,
+      "id": "inline:desk-open-the-contact-dialog-with-three-labelled-06d514ec",
+      "provenBy": {
+        "at": 1797880447990,
+        "grade": "presence",
+        "runId": "drive-a0523af210f5fbaf",
+        "verdictId": "reticle_act_and_wait:1797880447990"
+      },
+      "state": "proved",
+      "statement": "desk open the contact dialog with three labelled fields",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1797880448052
+    },
+    "inline:formsubmit-retry-opens-the-contact-form-dfafba99": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "Name",
+              "role": "textbox"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797881918606,
+      "id": "inline:formsubmit-retry-opens-the-contact-form-dfafba99",
+      "provenBy": {
+        "at": 1797881921814,
+        "grade": "presence",
+        "runId": "drive-971a755a98fe55a1",
+        "verdictId": "reticle_act_and_wait:1797881921814"
+      },
+      "state": "proved",
+      "statement": "FormSubmit retry opens the contact form",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1797881922012
+    },
+    "inline:mob-close-the-contact-form-and-return-to-the-foo-e06a360a": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "element",
+              "query": {
+                "role": "dialog"
+              }
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Say hello",
+              "role": "button"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797863628521,
+      "id": "inline:mob-close-the-contact-form-and-return-to-the-foo-e06a360a",
+      "provenBy": {
+        "at": 1797880421788,
+        "grade": "presence",
+        "runId": "drive-7ac96f669c044094",
+        "verdictId": "reticle_act_and_wait:1797880421788"
+      },
+      "state": "proved",
+      "statement": "mob close the contact form and return to the footer",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1797880422107
+    },
+    "inline:mob-empty-submission-shows-all-required-field-er-2664a5a7": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "Please enter your name.",
+            "kind": "text"
+          },
+          {
+            "contains": "Please enter a valid email address.",
+            "kind": "text"
+          },
+          {
+            "contains": "Please enter at least 10 characters.",
+            "kind": "text"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797863625213,
+      "id": "inline:mob-empty-submission-shows-all-required-field-er-2664a5a7",
+      "provenBy": {
+        "at": 1797880418531,
+        "grade": "presence",
+        "runId": "drive-7ac96f669c044094",
+        "verdictId": "reticle_act_and_wait:1797880418531"
+      },
+      "state": "proved",
+      "statement": "mob empty submission shows all required field errors",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1797880418882
+    },
+    "inline:mob-open-the-contact-dialog-with-three-labelled-4c943204": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Name",
+              "role": "textbox"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Email",
+              "role": "textbox"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Message",
+              "role": "textbox"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797863621413,
+      "id": "inline:mob-open-the-contact-dialog-with-three-labelled-4c943204",
+      "provenBy": {
+        "at": 1797880413225,
+        "grade": "presence",
+        "runId": "drive-7ac96f669c044094",
+        "verdictId": "reticle_act_and_wait:1797880413225"
+      },
+      "state": "proved",
+      "statement": "mob open the contact dialog with three labelled fields",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1797880413555
+    },
+    "inline:opening-contact-page-via-say-hello-mounts-sakuga-c5b1b730": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Name",
+              "role": "textbox"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795610811480,
+      "id": "inline:opening-contact-page-via-say-hello-mounts-sakuga-c5b1b730",
+      "provenBy": {
+        "at": 1795610814808,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795610814808"
+      },
+      "state": "proved",
+      "statement": "Opening Contact page via Say hello mounts sakuga-progress and Contact dialog cleanly with zero console errors",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1795610814909
+    },
+    "inline:opening-say-hello-renders-the-full-viewport-cont-9d572c1f": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "role": "dialog"
+        }
+      },
+      "declaredAt": 1795616689161,
+      "id": "inline:opening-say-hello-renders-the-full-viewport-cont-9d572c1f",
+      "provenBy": {
+        "at": 1795616690209,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795616690209"
+      },
+      "state": "proved",
+      "statement": "Opening Say hello renders the full-viewport Contact Modal with RallyWordmarkBackground and visible left-column sakuga-progress within one viewport",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1795616690309
+    },
+    "inline:provider-opens-the-contact-form-f3b84436": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "Name",
+              "role": "textbox"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797881701557,
+      "id": "inline:provider-opens-the-contact-form-f3b84436",
+      "provenBy": {
+        "at": 1797881704983,
+        "grade": "presence",
+        "runId": "drive-971a755a98fe55a1",
+        "verdictId": "reticle_act_and_wait:1797881704983"
+      },
+      "state": "proved",
+      "statement": "Provider opens the contact form",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1797881705230
+    },
+    "inline:reopen-contact-me-at-390px-mobile-viewport-to-ve-198a6c2b": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "role": "dialog"
+        }
+      },
+      "declaredAt": 1795589065079,
+      "id": "inline:reopen-contact-me-at-390px-mobile-viewport-to-ve-198a6c2b",
+      "provenBy": {
+        "at": 1795589065766,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795589065766"
+      },
+      "state": "proved",
+      "statement": "Reopen Contact Me at 390px mobile viewport to verify mobile responsive layout and zero overflow",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1795589065804
+    },
+    "inline:say-hello-opens-single-viewport-contact-page-wit-8690baf9": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Name",
+              "role": "textbox"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Email",
+              "role": "textbox"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Message",
+              "role": "textbox"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795615360541,
+      "id": "inline:say-hello-opens-single-viewport-contact-page-wit-8690baf9",
+      "provenBy": {
+        "at": 1795615363084,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795615363084"
+      },
+      "state": "proved",
+      "statement": "Say hello opens single-viewport Contact Page with 3 compact fields and zero console errors",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1795615363172
+    },
+    "inline:submitting-empty-contact-form-shows-validation-e-678a3bb5": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "Please enter your name.",
+            "kind": "text",
+            "visible": true
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795615381775,
+      "id": "inline:submitting-empty-contact-form-shows-validation-e-678a3bb5",
+      "provenBy": {
+        "at": 1795615387443,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795615387443"
+      },
+      "state": "proved",
+      "statement": "Submitting empty Contact form shows validation error without activating FormData request or console errors",
+      "status": "proved",
+      "subject": "contact",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1795615387735
+    }
+  },
+  "subject": "contact",
+  "version": 1
+}

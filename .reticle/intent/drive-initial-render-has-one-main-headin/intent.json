@@ -1,0 +1,26 @@
+{
+  "intents": {
+    "flow:drive-initial-render-has-one-main-heading-correct-iden": {
+      "binding": {
+        "flow": "drive-initial-render-has-one-main-heading-correct-iden"
+      },
+      "declaredAt": 1797863766666,
+      "id": "flow:drive-initial-render-has-one-main-heading-correct-iden",
+      "provenBy": {
+        "at": 1797882099158,
+        "grade": "asserted",
+        "verdictId": "flow_replay:drive-initial-render-has-one-main-heading-correct-iden:1797882099158"
+      },
+      "state": "proved",
+      "statement": "Initial render has one main heading, correct identity, canonical URL and zero HTTP failures",
+      "status": "proved",
+      "subject": "drive-initial-render-has-one-main-headin",
+      "surface": {
+        "flow": "drive-initial-render-has-one-main-heading-correct-iden"
+      },
+      "updatedAt": 1797882099204
+    }
+  },
+  "subject": "drive-initial-render-has-one-main-headin",
+  "version": 1
+}

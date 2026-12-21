@@ -1,0 +1,295 @@
+{
+  "intents": {
+    "inline:controlled-200-success-shows-signal-transmitted-4e454f41": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "SIGNAL TRANSMITTED",
+            "kind": "text",
+            "visible": true
+          },
+          {
+            "contains": "qa@example.com",
+            "kind": "text"
+          },
+          {
+            "kind": "net",
+            "method": "POST",
+            "status": 200,
+            "urlContains": "formsubmit.co"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "contains": "Activate Form",
+              "ignoreCase": true,
+              "kind": "text"
+            }
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "contains": "activation",
+              "ignoreCase": true,
+              "kind": "text"
+            }
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "contains": "65%",
+              "ignoreCase": true,
+              "kind": "text"
+            }
+          }
+        ]
+      },
+      "declaredAt": 1797881882045,
+      "id": "inline:controlled-200-success-shows-signal-transmitted-4e454f41",
+      "provenBy": {
+        "at": 1797881893446,
+        "grade": "net",
+        "runId": "drive-adb15dc2d1c3d450",
+        "verdictId": "reticle_act_and_wait:1797881893446"
+      },
+      "state": "proved",
+      "statement": "Controlled 200 success shows SIGNAL TRANSMITTED with sender and no prompts",
+      "status": "proved",
+      "subject": "formsubmit-co",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1797881893895
+    },
+    "inline:formsubmit-accepts-the-portfolio-test-and-shows-9dfe9960": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "net",
+            "method": "POST",
+            "status": 200,
+            "urlContains": "formsubmit.co/ajax/"
+          },
+          {
+            "contains": "SIGNAL TRANSMITTED",
+            "kind": "text",
+            "visible": true
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797881929455,
+      "id": "inline:formsubmit-accepts-the-portfolio-test-and-shows-9dfe9960",
+      "state": "bound",
+      "statement": "FormSubmit accepts the portfolio test and shows SIGNAL TRANSMITTED",
+      "status": "proposed",
+      "subject": "formsubmit-co",
+      "updatedAt": 1797881929904
+    },
+    "inline:formsubmit-returned-http-200-activation-required-a64bbfda": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "net",
+            "method": "POST",
+            "status": 200,
+            "urlContains": "formsubmit.co/ajax/abdulmueezshahid550@gmail.com"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Activate via Standard POST",
+              "role": "button"
+            }
+          },
+          {
+            "contains": "This form needs Activation",
+            "kind": "text",
+            "visible": true
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795610528338,
+      "id": "inline:formsubmit-returned-http-200-activation-required-a64bbfda",
+      "state": "bound",
+      "statement": "FormSubmit returned HTTP 200 activation required, surfaced Activate via Standard POST fallback, and reset sakuga-progress without console errors",
+      "status": "proposed",
+      "subject": "formsubmit-co",
+      "updatedAt": 1795610528414
+    },
+    "inline:real-provider-accepts-a-contact-message-and-show-763967ea": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "SIGNAL TRANSMITTED",
+            "kind": "text",
+            "visible": true
+          },
+          {
+            "contains": "qa@example.com",
+            "kind": "text"
+          },
+          {
+            "kind": "net",
+            "method": "POST",
+            "status": 200,
+            "urlContains": "formsubmit.co"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "contains": "Activate Form",
+              "ignoreCase": true,
+              "kind": "text"
+            }
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "contains": "activation",
+              "ignoreCase": true,
+              "kind": "text"
+            }
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "contains": "65%",
+              "ignoreCase": true,
+              "kind": "text"
+            }
+          }
+        ]
+      },
+      "declaredAt": 1797881718835,
+      "id": "inline:real-provider-accepts-a-contact-message-and-show-763967ea",
+      "state": "bound",
+      "statement": "Real provider accepts a contact message and shows sender confirmation without progress or activation prompts",
+      "status": "proposed",
+      "subject": "formsubmit-co",
+      "updatedAt": 1797881719023
+    },
+    "inline:submitting-contact-form-calls-formsubmit-ajax-sh-46081bf3": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "net",
+            "method": "POST",
+            "status": 200,
+            "urlContains": "formsubmit.co/ajax/abdulmueezshahid550@gmail.com"
+          },
+          {
+            "kind": "anyOf",
+            "predicates": [
+              {
+                "kind": "element",
+                "query": {
+                  "name": "Activate via Standard POST",
+                  "role": "button"
+                }
+              },
+              {
+                "contains": "Signal Received",
+                "ignoreCase": true,
+                "kind": "text",
+                "visible": true
+              }
+            ]
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795610452828,
+      "id": "inline:submitting-contact-form-calls-formsubmit-ajax-sh-46081bf3",
+      "state": "bound",
+      "statement": "Submitting Contact form calls FormSubmit AJAX, shows activation fallback button when needs Activation is returned, and resets progress bar on non-success",
+      "status": "proposed",
+      "subject": "formsubmit-co",
+      "updatedAt": 1795610452910
+    },
+    "inline:submitting-contact-form-posts-json-to-formsubmit-b0c2bb70": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "net",
+            "method": "POST",
+            "status": 200,
+            "urlContains": "formsubmit.co/ajax/abdulmueezshahid550@gmail.com"
+          },
+          {
+            "kind": "anyOf",
+            "predicates": [
+              {
+                "contains": "Signal Received",
+                "ignoreCase": true,
+                "kind": "text",
+                "visible": true
+              },
+              {
+                "contains": "This form needs Activation",
+                "kind": "text",
+                "visible": true
+              }
+            ]
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795592172748,
+      "id": "inline:submitting-contact-form-posts-json-to-formsubmit-b0c2bb70",
+      "provenBy": {
+        "at": 1795592179851,
+        "grade": "net",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795592179851"
+      },
+      "state": "proved",
+      "statement": "Submitting Contact form posts JSON to FormSubmit and surfaces activation or confirmation feedback cleanly without console errors",
+      "status": "proved",
+      "subject": "formsubmit-co",
+      "surface": {
+        "files": [
+          "src/components/Contact/ContactModalPage.tsx"
+        ]
+      },
+      "updatedAt": 1795592179938
+    }
+  },
+  "subject": "formsubmit-co",
+  "version": 1
+}

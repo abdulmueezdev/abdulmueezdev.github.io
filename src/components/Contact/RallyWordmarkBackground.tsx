@@ -3,7 +3,7 @@ import { useEffect, useRef, type RefObject } from 'react'
 interface RallyWordmarkBackgroundProps {
   isOpen: boolean
   reduceMotion: boolean
-  overlayRef: RefObject<HTMLDivElement | null>
+  overlayRef: RefObject<HTMLDialogElement | null>
 }
 
 interface Vec2 {
@@ -29,7 +29,7 @@ interface GlyphState {
 }
 
 const INTERACTIVE_SKIP_SELECTOR =
-  'button, a, input, textarea, select, label, sakuga-progress, .sakuga-form-card, .contact-page-topbar, .sakuga-progress-slot'
+  'button, a, input, textarea, select, label, .sakuga-form-card, .contact-page-topbar'
 
 function sampleQuadBezier(p0: Vec2, p1: Vec2, p2: Vec2, steps = 16): Vec2[] {
   const pts: Vec2[] = []
@@ -228,6 +228,7 @@ export function RallyWordmarkBackground({ isOpen, reduceMotion, overlayRef }: Ra
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
+    if (!container.clientWidth) return
     let width = Math.max(1, Math.round(container.clientWidth))
     let height = Math.max(1, Math.round(container.clientHeight))
     let dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -286,7 +287,6 @@ export function RallyWordmarkBackground({ isOpen, reduceMotion, overlayRef }: Ra
         ctx.rotate(glyph.tilt)
         ctx.translate(-glyph.center.x, -glyph.center.y)
 
-        // Pass 1: hard neo-brutalist offset shadow matching card/button elevation
         ctx.save()
         ctx.translate(4, 6)
         ctx.lineWidth = layout.strokeWidth
@@ -294,14 +294,12 @@ export function RallyWordmarkBackground({ isOpen, reduceMotion, overlayRef }: Ra
         ctx.stroke(glyphPath)
         ctx.restore()
 
-        // Pass 4 (outer rim under body so hit accent frames edges cleanly)
         if (glyph.hitFlash > 0.01) {
           ctx.lineWidth = layout.strokeWidth + 3
-          ctx.strokeStyle = `rgba(255, 100, 54, ${(glyph.hitFlash * 0.75).toFixed(3)})`
+          ctx.strokeStyle = `rgba(255, 85, 51, ${(glyph.hitFlash * 0.75).toFixed(3)})`
           ctx.stroke(glyphPath)
         }
 
-        // Pass 3 + Pass 2: machined top specular rim (~1.5px exposed) + sculpted matte Onyx body
         ctx.lineWidth = layout.strokeWidth
         ctx.strokeStyle = '#38363b'
         ctx.stroke(glyphPath)
@@ -313,7 +311,6 @@ export function RallyWordmarkBackground({ isOpen, reduceMotion, overlayRef }: Ra
         ctx.restore()
       }
 
-      // Draw Ember bouncing ball with subtle squash on impulse
       ctx.save()
       ctx.translate(ball.x, ball.y)
       ctx.rotate(ball.squashAngle)
@@ -323,10 +320,9 @@ export function RallyWordmarkBackground({ isOpen, reduceMotion, overlayRef }: Ra
 
       ctx.beginPath()
       ctx.arc(0, 0, ball.r, 0, Math.PI * 2)
-      ctx.fillStyle = 'rgba(255, 100, 54, 0.88)'
+      ctx.fillStyle = 'rgba(255, 85, 51, 0.88)'
       ctx.fill()
 
-      // Subtle paper rim glint matching editorial Sakuga finish
       ctx.beginPath()
       ctx.arc(-ball.r * 0.28, -ball.r * 0.28, ball.r * 0.24, 0, Math.PI * 2)
       ctx.fillStyle = 'rgba(248, 248, 248, 0.42)'
@@ -335,7 +331,7 @@ export function RallyWordmarkBackground({ isOpen, reduceMotion, overlayRef }: Ra
     }
 
     syncCanvasSize()
-    if (reduceMotion) {
+    if (reduceMotion || matchMedia('(pointer: coarse)').matches) {
       ball.x = width * 0.52
       ball.y = Math.max(ball.r + 24, height * 0.22)
       drawFrame()

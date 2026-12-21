@@ -1,0 +1,18 @@
+{
+  "intents": {
+    "flow:selected_work_and_accordion": {
+      "declaredAt": 1795444834509,
+      "id": "flow:selected_work_and_accordion",
+      "state": "declared",
+      "statement": "Click CNCF Peshawar tab to view chapter platform",
+      "status": "proposed",
+      "subject": "selected-work-and-accordion",
+      "surface": {
+        "flow": "selected_work_and_accordion"
+      },
+      "updatedAt": 1795444834512
+    }
+  },
+  "subject": "selected-work-and-accordion",
+  "version": 1
+}

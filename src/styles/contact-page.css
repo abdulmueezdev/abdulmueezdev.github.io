@@ -1,4 +1,3 @@
-/* Contact Trigger (inside #contact footer) */
 .contact-heading-trigger {
   display: inline-flex;
   align-items: flex-start;
@@ -18,20 +17,25 @@
 
 .contact-heading-trigger:hover .contact-arrow,
 .contact-heading-trigger:focus-visible .contact-arrow {
-  color: #ff6436;
+  color: var(--ember);
   transform: translate(3px, -3px);
 }
 
 .contact-heading-trigger:focus-visible {
-  outline: 2px solid #ff6436;
+  outline: 2px solid var(--ember);
   outline-offset: 6px;
 }
 
-/* Full-Viewport Sakuga-Inspired Editorial Contact Form Page */
 .contact-page-overlay {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  text-align: left;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -40,7 +44,6 @@
   opacity: 1;
   color: #161616;
   overflow-y: auto;
-  overflow-x: hidden;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   outline: none;
@@ -76,10 +79,10 @@
   padding-inline: clamp(1rem, 4.2vw, 3.5rem);
   margin-inline: auto;
   flex-shrink: 0;
-  overflow-x: clip;
 }
 
 .contact-page-left {
+  background: #f8f8f8;
   min-width: 0;
 }
 
@@ -103,7 +106,6 @@
   color: #161616;
 }
 
-/* Matches Hero masthead .wordmark b styling cleanly */
 .contact-page-wordmark {
   font: 400 29px/1.05 var(--display);
   letter-spacing: -0.065em;
@@ -111,7 +113,7 @@
 }
 
 .contact-page-wordmark span {
-  color: var(--ember, #ff6436);
+  color: var(--ember);
   padding-inline: 1px;
 }
 
@@ -134,7 +136,7 @@
   letter-spacing: 0.06em;
   cursor: pointer;
   touch-action: manipulation;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.12s ease, color 0.12s ease;
+  transition: transform 0.14s ease;
 }
 
 .contact-close-x {
@@ -144,19 +146,18 @@
 .contact-close-btn:hover {
   background: #161616;
   color: #f8f8f8;
-  box-shadow: 4px 4px 0 #ff6436;
+  box-shadow: 4px 4px 0 var(--vermilion);
   transform: translate(-1px, -1px);
 }
 
-.contact-close-btn:active,
-.contact-close-btn.is-closing {
-  background: #ff6436;
+.contact-close-btn:active {
+  background: var(--vermilion);
   color: #161616;
   box-shadow: 2px 2px 0 #161616;
 }
 
 .contact-close-btn:focus-visible {
-  outline: 2.5px solid #ff6436;
+  outline: 2.5px solid var(--ember);
   outline-offset: 3px;
 }
 
@@ -217,12 +218,11 @@
 }
 
 .contact-page-meta-row a:hover {
-  color: #ff6436;
+  color: var(--ember);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
 
-/* Sakuga-Adapted Tactile Form Card */
 .sakuga-form-card {
   position: relative;
   background: #ffffff;
@@ -233,21 +233,10 @@
   overflow: visible;
 }
 
-.sakuga-form-stage {
-  position: relative;
-}
-
 .sakuga-form {
   display: flex;
   flex-direction: column;
   gap: clamp(0.9rem, 1.9vh, 1.3rem);
-  transition: opacity 0.18s ease;
-}
-
-.sakuga-form.is-submitting {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
 }
 
 .sakuga-field {
@@ -272,7 +261,7 @@
 }
 
 .sakuga-required {
-  color: #ff6436;
+  color: var(--ember);
   margin-left: 0.25rem;
 }
 
@@ -294,9 +283,9 @@
   color: #161616;
   box-shadow: 4px 5px 0 #c9c7cc;
   font: 500 0.97rem/1.45 var(--sans);
-  caret-color: #ff6436;
+  caret-color: var(--ember);
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+
 }
 
 .sakuga-control::placeholder {
@@ -305,11 +294,11 @@
 
 .sakuga-control:focus {
   background: #ffffff;
-  box-shadow: 5px 6px 0 #ff6436;
+  box-shadow: 5px 6px 0 var(--vermilion);
 }
 
 .sakuga-control:focus-visible {
-  outline: 2px solid #ff6436;
+  outline: 2px solid var(--ember);
   outline-offset: 3px;
 }
 
@@ -330,15 +319,7 @@
   width: 24px;
   height: 24px;
   pointer-events: none;
-  color: #ff6436;
-}
-
-.sakuga-error-box {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.55rem;
-  margin-top: 0.15rem;
+  color: var(--ember);
 }
 
 .sakuga-error {
@@ -347,91 +328,9 @@
   color: #b82500;
 }
 
-.sakuga-activation-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.48rem 0.85rem;
-  border: 2px solid #161616;
-  border-radius: 8px;
-  background: #f8f8f8;
-  color: #161616;
-  box-shadow: 3px 3px 0 #ff6436;
-  font: 600 0.72rem/1 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease;
-}
-
-.sakuga-activation-btn:hover {
-  background: #161616;
-  color: #f8f8f8;
-  transform: translate(-1px, -1px);
-}
-
-.sakuga-activation-btn:focus-visible {
-  outline: 2px solid #ff6436;
-  outline-offset: 3px;
-}
-
-.sakuga-activation-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-}
-
-.sakuga-activation-note {
-  margin: 0;
-  font: 500 0.7rem/1.35 var(--mono);
-  color: #555257;
-}
-
-.sakuga-submit-wrap {
-  margin-top: 0.25rem;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  overflow: visible;
-}
-
-.sakuga-card-progress-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
-}
-
-.sakuga-progress-slot {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: visible;
-  --sk-progress-width: min(300px, 100%);
-  --sk-ink: #161616;
-  --sk-card: #f8f8f8;
-  --sk-fill: #ff6436;
-  --sk-acc: #ff6436;
-  --sk-pri: #161616;
-  --sk-pri-ink: #f8f8f8;
-  --sk-on-pri: #f8f8f8;
-  --sk-track: #e6e4e0;
-  --sk-soft: #c9c7cc;
-  --sk-dim: #666465;
-  --sk-sh: 5px 5px 0 #161616;
-  --sk-btn-line: #161616;
-  --sk-tick: #161616;
-}
-
-.sakuga-progress-slot sakuga-progress {
-  max-width: 100%;
+.sakuga-error a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .sakuga-submit-btn {
@@ -440,7 +339,7 @@
   padding: 0.92rem 1.5rem;
   border: 2.5px solid #161616;
   border-radius: 12px;
-  background: #ff6436;
+  background: var(--vermilion);
   color: #161616;
   box-shadow: 5px 6px 0 #161616;
   font: 700 0.92rem/1 var(--mono);
@@ -451,22 +350,20 @@
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+  margin-top: 0.25rem;
+  transition: transform 0.12s ease;
 }
 
-.sakuga-submit-btn:hover:not(:disabled) {
-  box-shadow: 6px 7px 0 #161616;
+.sakuga-submit-btn:hover:enabled {
+  transform: translate(-1px, -1px);
 }
 
+.sakuga-submit-btn:active,
 .sakuga-submit-btn:disabled {
-  cursor: wait;
-  opacity: 0.85;
-}
-
-.sakuga-submit-btn.is-impact {
   background: #161616;
-  color: #ff6436;
-  box-shadow: 2px 3px 0 #3c3a3e;
+  color: var(--vermilion);
+  box-shadow: 2px 3px 0 #161616;
+  transform: translate(3px, 3px);
 }
 
 .sakuga-submit-btn:focus-visible {
@@ -474,7 +371,6 @@
   outline-offset: 4px;
 }
 
-/* Confirmation State inside Form Card */
 .sakuga-confirm {
   display: flex;
   flex-direction: column;
@@ -489,8 +385,8 @@
   width: fit-content;
   padding: 0.42rem 0.85rem;
   border: 2px solid #161616;
-  border-radius: 99px;
-  background: #ff6436;
+  border-radius: 5px;
+  background: var(--vermilion);
   color: #161616;
   font: 700 0.72rem/1 var(--mono);
   text-transform: uppercase;
@@ -499,7 +395,8 @@
 
 .sakuga-confirm-title {
   margin: 0;
-  font: 400 clamp(2rem, 4.5vw, 3rem)/0.98 var(--display);
+  font: 400 clamp(2rem, 4.5vw, 3rem)/1.08 var(--display);
+  outline: none;
   text-transform: uppercase;
   letter-spacing: -0.02em;
   color: #161616;
@@ -513,6 +410,9 @@
 
 .sakuga-confirm-summary {
   margin: 0;
+  max-height: 25dvh;
+  overflow: auto;
+  white-space: pre-wrap;
   padding: 1rem 1.15rem;
   border: 2px solid #161616;
   border-radius: 12px;
@@ -534,7 +434,7 @@
   align-items: center;
   justify-content: center;
   min-height: 46px;
-  padding: 0.75rem 1.2rem;
+  padding: 0.75rem 1rem;
   border: 2.5px solid #161616;
   border-radius: 10px;
   background: #ffffff;
@@ -546,18 +446,29 @@
   cursor: pointer;
 }
 
+.sakuga-action-secondary:first-child {
+  background: var(--vermilion);
+  box-shadow: 4px 5px 0 #161616;
+}
+
 .sakuga-action-secondary:hover {
+  transform: translate(-1px, -1px);
   box-shadow: 4px 5px 0 #161616;
 }
 
 .sakuga-action-secondary:focus-visible {
-  outline: 2.5px solid #ff6436;
+  outline: 2.5px solid var(--ember);
   outline-offset: 3px;
 }
 
 @media (max-width: 820px) {
+  .rally-wordmark-bg,.contact-page-meta-list {display:none}
+  .sakuga-action-secondary {flex: 1 0 auto}
+  .contact-page-title-line {display:inline}
+  .contact-page-title {font-size:clamp(2.2rem,10vw,3.5rem)}
+  .contact-page-inner {padding-bottom:max(2rem,env(safe-area-inset-bottom))}
   .contact-page-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
 }
@@ -578,9 +489,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .contact-close-btn,
-  .sakuga-form,
-  .sakuga-control,
   .sakuga-submit-btn {
     transition: none;
   }
 }
+
+html:has(.contact-page-overlay[open]){overflow:hidden}
+.contact-page-overlay,.contact-page-overlay *{cursor:auto!important}
+.contact-page-overlay :is(button,a){cursor:pointer!important}
+.contact-page-overlay :is(input,textarea){cursor:text!important;font-size:1rem}
+.contact-page-meta-row a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.sakuga-form-card,.contact-page-meta-row dd{min-width:0;overflow-wrap:anywhere}
+.contact-page-overlay button:disabled, .contact-page-overlay button:disabled * {cursor:wait!important}

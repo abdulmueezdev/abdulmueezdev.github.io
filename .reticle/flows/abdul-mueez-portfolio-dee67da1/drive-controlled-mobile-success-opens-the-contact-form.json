@@ -1,0 +1,277 @@
+{
+  "version": 2,
+  "name": "drive-controlled-mobile-success-opens-the-contact-form",
+  "projectId": "abdul-mueez-portfolio-dee67da1",
+  "createdAt": 1797882276045,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Say hello"
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Contact/Contact.tsx",
+        "line": 27
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "textbox",
+              "name": "Name"
+            }
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?flow=controlled"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "textbox",
+        "name": "Name",
+        "within": [
+          "dialog"
+        ]
+      },
+      "args": {
+        "value": "Portfolio QA"
+      },
+      "action": "fill",
+      "source": {
+        "file": "src/components/Contact/ContactModalPage.tsx",
+        "line": 319
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "filledContactFields",
+            "equals": 1
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?flow=controlled"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "textbox",
+        "name": "Email",
+        "within": [
+          "dialog"
+        ]
+      },
+      "args": {
+        "value": "qa@example.com"
+      },
+      "action": "fill",
+      "source": {
+        "file": "src/components/Contact/ContactModalPage.tsx",
+        "line": 353
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "filledContactFields",
+            "equals": 2
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?flow=controlled"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "textbox",
+        "name": "Message",
+        "within": [
+          "dialog"
+        ]
+      },
+      "args": {
+        "value": "Portfolio contact form verification. No reply needed."
+      },
+      "action": "fill",
+      "source": {
+        "file": "src/components/Contact/ContactModalPage.tsx",
+        "line": 387
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "filledContactFields",
+            "equals": 3
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?flow=controlled"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Send Message",
+        "within": [
+          "dialog"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Contact/ContactModalPage.tsx",
+        "line": 417
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "SIGNAL TRANSMITTED",
+            "visible": true
+          },
+          {
+            "kind": "text",
+            "contains": "qa@example.com"
+          },
+          {
+            "kind": "net",
+            "method": "POST",
+            "urlContains": "formsubmit.co",
+            "status": 200
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "text",
+              "contains": "Activate Form",
+              "ignoreCase": true
+            }
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "text",
+              "contains": "activation",
+              "ignoreCase": true
+            }
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "text",
+              "contains": "65%",
+              "ignoreCase": true
+            }
+          }
+        ]
+      },
+      "timeoutMs": 18000,
+      "page": "/?flow=controlled",
+      "writes": true
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "SEND ANOTHER",
+        "within": [
+          "dialog"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Contact/ContactModalPage.tsx",
+        "line": 292
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "textbox",
+              "name": "Name"
+            }
+          },
+          {
+            "kind": "state",
+            "path": "filledContactFields",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/?flow=controlled"
+    }
+  ],
+  "startPath": "/?flow=controlled",
+  "intent": "Controlled mobile success opens the contact form",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/?flow=controlled"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/?flow=controlled"
+    }
+  ],
+  "author": {
+    "agent": "codex-mcp-client"
+  },
+  "intentId": "flow:drive-controlled-mobile-success-opens-the-contact-form"
+}

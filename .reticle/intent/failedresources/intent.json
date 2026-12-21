@@ -1,0 +1,207 @@
+{
+  "intents": {
+    "inline:desk-git-reveals-version-control-branching-and-m-7b330d9d": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "Version control, branching and merging.",
+            "kind": "text"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "failedResources"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864546612,
+      "id": "inline:desk-git-reveals-version-control-branching-and-m-7b330d9d",
+      "provenBy": {
+        "at": 1797864550351,
+        "grade": "state",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864550351"
+      },
+      "state": "proved",
+      "statement": "desk Git reveals \"Version control, branching and merging.\"",
+      "status": "proved",
+      "subject": "failedresources",
+      "surface": {
+        "files": [
+          "src/components/SkillsAssets/TechGlobe.tsx"
+        ]
+      },
+      "updatedAt": 1797864550726
+    },
+    "inline:desk-pause-rotation-reveals-kind-element-query-r-89b49ea2": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "Resume rotation",
+              "role": "button"
+            }
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "failedResources"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864559509,
+      "id": "inline:desk-pause-rotation-reveals-kind-element-query-r-89b49ea2",
+      "provenBy": {
+        "at": 1797864561487,
+        "grade": "state",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864561487"
+      },
+      "state": "proved",
+      "statement": "desk Pause rotation reveals {\"kind\":\"element\",\"query\":{\"role\":\"button\",\"name\":\"Resume rotation\"}}",
+      "status": "proved",
+      "subject": "failedresources",
+      "surface": {
+        "files": [
+          "src/components/SkillsAssets/TechGlobe.tsx"
+        ]
+      },
+      "updatedAt": 1797864561869
+    },
+    "inline:desk-rag-bot-reveals-chatbots-that-look-up-passa-d21693e4": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "Chatbots that look up passages",
+            "kind": "text"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "failedResources"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864551541,
+      "id": "inline:desk-rag-bot-reveals-chatbots-that-look-up-passa-d21693e4",
+      "provenBy": {
+        "at": 1797864555288,
+        "grade": "state",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864555288"
+      },
+      "state": "proved",
+      "statement": "desk RAG Bot reveals \"Chatbots that look up passages\"",
+      "status": "proved",
+      "subject": "failedresources",
+      "surface": {
+        "files": [
+          "src/components/SkillsAssets/HoverExpandServices.tsx"
+        ]
+      },
+      "updatedAt": 1797864555837
+    },
+    "inline:desk-resume-rotation-reveals-kind-element-query-9c67e996": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "Pause rotation",
+              "role": "button"
+            }
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "failedResources"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864562349,
+      "id": "inline:desk-resume-rotation-reveals-kind-element-query-9c67e996",
+      "provenBy": {
+        "at": 1797864564499,
+        "grade": "state",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864564499"
+      },
+      "state": "proved",
+      "statement": "desk Resume rotation reveals {\"kind\":\"element\",\"query\":{\"role\":\"button\",\"name\":\"Pause rotation\"}}",
+      "status": "proved",
+      "subject": "failedresources",
+      "surface": {
+        "files": [
+          "src/components/SkillsAssets/TechGlobe.tsx"
+        ]
+      },
+      "updatedAt": 1797864564795
+    },
+    "inline:desk-voice-agents-reveals-voice-assistants-that-ad7a0dbd": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "Voice assistants that listen",
+            "kind": "text"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "failedResources"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864556131,
+      "id": "inline:desk-voice-agents-reveals-voice-assistants-that-ad7a0dbd",
+      "provenBy": {
+        "at": 1797864558864,
+        "grade": "state",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864558864"
+      },
+      "state": "proved",
+      "statement": "desk Voice agents reveals \"Voice assistants that listen\"",
+      "status": "proved",
+      "subject": "failedresources",
+      "surface": {
+        "files": [
+          "src/components/SkillsAssets/HoverExpandServices.tsx"
+        ]
+      },
+      "updatedAt": 1797864559229
+    }
+  },
+  "subject": "failedresources",
+  "version": 1
+}

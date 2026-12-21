@@ -1,0 +1,76 @@
+{
+  "intents": {
+    "inline:desk-alucard-ai-updates-the-project-preview-kind-38e9e6e4": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": "tab-alucard",
+            "kind": "state",
+            "path": "project"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864450991,
+      "id": "inline:desk-alucard-ai-updates-the-project-preview-kind-38e9e6e4",
+      "provenBy": {
+        "at": 1797864452531,
+        "grade": "state",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864452531"
+      },
+      "state": "proved",
+      "statement": "desk Alucard AI updates the project preview: {\"kind\":\"state\",\"path\":\"project\",\"equals\":\"tab-alucard\"}",
+      "status": "proved",
+      "subject": "project",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/SelectedWork.tsx"
+        ]
+      },
+      "updatedAt": 1797864452773
+    },
+    "inline:desk-cncf-peshawar-updates-the-project-preview-k-50b448f1": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": "tab-cncf",
+            "kind": "state",
+            "path": "project"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797863762728,
+      "id": "inline:desk-cncf-peshawar-updates-the-project-preview-k-50b448f1",
+      "provenBy": {
+        "at": 1797864434029,
+        "grade": "state",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864434029"
+      },
+      "state": "proved",
+      "statement": "desk CNCF Peshawar updates the project preview: {\"kind\":\"state\",\"path\":\"project\",\"equals\":\"tab-cncf\"}",
+      "status": "proved",
+      "subject": "project",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/SelectedWork.tsx"
+        ]
+      },
+      "updatedAt": 1797864434136
+    }
+  },
+  "subject": "project",
+  "version": 1
+}

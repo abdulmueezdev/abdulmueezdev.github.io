@@ -1,0 +1,686 @@
+{
+  "intents": {
+    "inline:click-leadmap-to-expand-accordion-2b37ab70": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "text": "A lead research tool"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795444807274,
+      "id": "inline:click-leadmap-to-expand-accordion-2b37ab70",
+      "provenBy": {
+        "at": 1795444808603,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795444808603"
+      },
+      "state": "proved",
+      "statement": "Click LeadMap to expand accordion",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/SelectedWork.tsx"
+        ]
+      },
+      "updatedAt": 1795444808607
+    },
+    "inline:clicking-alucard-ai-smoothly-transitions-back-to-49c559ef": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "Alucard AI",
+              "role": "tabpanel"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795446749492,
+      "id": "inline:clicking-alucard-ai-smoothly-transitions-back-to-49c559ef",
+      "provenBy": {
+        "at": 1795446751582,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795446751582"
+      },
+      "state": "proved",
+      "statement": "Clicking Alucard AI smoothly transitions back to Kafka book stage",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/SelectedWork.tsx"
+        ]
+      },
+      "updatedAt": 1795446751590
+    },
+    "inline:clicking-cncf-peshawar-tab-reveals-ember-styled-d8c10955": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "Astro · TypeScript · Tailwind CSS · GitHub Pages",
+            "kind": "text",
+            "visible": true
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795549113797,
+      "id": "inline:clicking-cncf-peshawar-tab-reveals-ember-styled-d8c10955",
+      "provenBy": {
+        "at": 1795549115638,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795549115638"
+      },
+      "state": "proved",
+      "statement": "Clicking CNCF Peshawar tab reveals Ember-styled stack line Astro · TypeScript · Tailwind CSS · GitHub Pages with zero console errors",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/SelectedWork.tsx"
+        ]
+      },
+      "updatedAt": 1795549115649
+    },
+    "inline:clicking-cncf-peshawar-tab-smoothly-transitions-b7b37a7b": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "CNCF Peshawar",
+              "role": "tabpanel"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "text": "cncf-peshawar // k8s-node-01"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795446711014,
+      "id": "inline:clicking-cncf-peshawar-tab-smoothly-transitions-b7b37a7b",
+      "provenBy": {
+        "at": 1795446712902,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795446712902"
+      },
+      "state": "proved",
+      "statement": "Clicking CNCF Peshawar tab smoothly transitions to CNCF stage and interactive penguin mascot",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/SelectedWork.tsx"
+        ]
+      },
+      "updatedAt": 1795446712908
+    },
+    "inline:clicking-leadmap-again-collapses-the-accordion-p-0eca339d": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "absent": true,
+            "kind": "element",
+            "query": {
+              "text": "A lead research tool"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795444716997,
+      "id": "inline:clicking-leadmap-again-collapses-the-accordion-p-0eca339d",
+      "provenBy": {
+        "at": 1795444719469,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795444719469"
+      },
+      "state": "proved",
+      "statement": "Clicking LeadMap again collapses the accordion panel",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/SelectedWork.tsx"
+        ]
+      },
+      "updatedAt": 1795444719486
+    },
+    "inline:clicking-leadmap-expands-the-accordion-panel-dis-14d7d15c": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "text": "A lead research tool"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795444709687,
+      "id": "inline:clicking-leadmap-expands-the-accordion-panel-dis-14d7d15c",
+      "provenBy": {
+        "at": 1795444711367,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795444711367"
+      },
+      "state": "proved",
+      "statement": "Clicking LeadMap expands the accordion panel displaying the project details",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/SelectedWork.tsx"
+        ]
+      },
+      "updatedAt": 1795444711371
+    },
+    "inline:clicking-terminal-view-displays-live-k8s-cluster-76aed0af": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "text": "pew-master-01 Ready control-plane"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795446739377,
+      "id": "inline:clicking-terminal-view-displays-live-k8s-cluster-76aed0af",
+      "provenBy": {
+        "at": 1795446740516,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795446740516"
+      },
+      "state": "proved",
+      "statement": "Clicking TERMINAL view displays live k8s cluster node list",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/CncfStage.tsx"
+        ]
+      },
+      "updatedAt": 1795446740521
+    },
+    "inline:clicking-the-32px-penguin-mascot-triggers-speech-88b98800": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "text": "Chapter 01 active & online!"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795446729300,
+      "id": "inline:clicking-the-32px-penguin-mascot-triggers-speech-88b98800",
+      "provenBy": {
+        "at": 1795446730946,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795446730946"
+      },
+      "state": "proved",
+      "statement": "Clicking the 32px Penguin mascot triggers speech quote and poke bounce",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/CncfStage.tsx"
+        ]
+      },
+      "updatedAt": 1795446730951
+    },
+    "inline:cncf-peshawar-card-renders-with-valid-link-and-n-41f55ed1": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "link",
+              "text": "Visit platform"
+            }
+          },
+          {
+            "absent": true,
+            "contains": "Nabeel Photographic Moments",
+            "kind": "text"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795444642851,
+      "id": "inline:cncf-peshawar-card-renders-with-valid-link-and-n-41f55ed1",
+      "provenBy": {
+        "at": 1795444643224,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_assert:1795444643224"
+      },
+      "state": "proved",
+      "statement": "CNCF Peshawar card renders with valid link and Nabeel Photographic Moments is absent from the DOM",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/SelectedWork.tsx"
+        ]
+      },
+      "updatedAt": 1795444643594
+    },
+    "inline:desk-boop-the-cncf-penguin-mascot-updates-the-pr-a317887c": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "Kubernetes & Cloud Native!",
+            "kind": "text"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864443596,
+      "id": "inline:desk-boop-the-cncf-penguin-mascot-updates-the-pr-a317887c",
+      "provenBy": {
+        "at": 1797864445569,
+        "grade": "presence",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864445569"
+      },
+      "state": "proved",
+      "statement": "desk Boop the CNCF Penguin mascot updates the project preview: \"Kubernetes & Cloud Native!\"",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/PenguinMascot.tsx"
+        ]
+      },
+      "updatedAt": 1797864445810
+    },
+    "inline:desk-close-book-updates-the-project-preview-kind-f62df6a5": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "Open book",
+              "role": "button"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797863761083,
+      "id": "inline:desk-close-book-updates-the-project-preview-kind-f62df6a5",
+      "provenBy": {
+        "at": 1797863762532,
+        "grade": "presence",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797863762532"
+      },
+      "state": "proved",
+      "statement": "desk Close book updates the project preview: {\"kind\":\"element\",\"query\":{\"role\":\"button\",\"name\":\"Open book\"}}",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/SelectedWork.tsx"
+        ]
+      },
+      "updatedAt": 1797863762621
+    },
+    "inline:desk-leadmap-updates-the-project-preview-leadmap-25d4b2bc": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "LeadMap adds contact details",
+            "kind": "text"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864452922,
+      "id": "inline:desk-leadmap-updates-the-project-preview-leadmap-25d4b2bc",
+      "provenBy": {
+        "at": 1797864454873,
+        "grade": "presence",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864454873"
+      },
+      "state": "proved",
+      "statement": "desk LeadMap updates the project preview: \"LeadMap adds contact details\"",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/SelectedWork.tsx"
+        ]
+      },
+      "updatedAt": 1797864455160
+    },
+    "inline:desk-open-book-updates-the-project-preview-kind-be7aad71": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "Close book",
+              "role": "button"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797863759459,
+      "id": "inline:desk-open-book-updates-the-project-preview-kind-be7aad71",
+      "provenBy": {
+        "at": 1797863760908,
+        "grade": "presence",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797863760908"
+      },
+      "state": "proved",
+      "statement": "desk Open book updates the project preview: {\"kind\":\"element\",\"query\":{\"role\":\"button\",\"name\":\"Close book\"}}",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/SelectedWork.tsx"
+        ]
+      },
+      "updatedAt": 1797863761001
+    },
+    "inline:desk-pause-marquee-updates-the-project-preview-k-60d92e1e": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "Play marquee",
+              "role": "button"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864445998,
+      "id": "inline:desk-pause-marquee-updates-the-project-preview-k-60d92e1e",
+      "provenBy": {
+        "at": 1797864447705,
+        "grade": "presence",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864447705"
+      },
+      "state": "proved",
+      "statement": "desk Pause marquee updates the project preview: {\"kind\":\"element\",\"query\":{\"role\":\"button\",\"name\":\"Play marquee\"}}",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/CncfStage.tsx"
+        ]
+      },
+      "updatedAt": 1797864448025
+    },
+    "inline:desk-play-marquee-updates-the-project-preview-ki-4dcc0908": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "Pause marquee",
+              "role": "button"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864448419,
+      "id": "inline:desk-play-marquee-updates-the-project-preview-ki-4dcc0908",
+      "provenBy": {
+        "at": 1797864450100,
+        "grade": "presence",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864450100"
+      },
+      "state": "proved",
+      "statement": "desk Play marquee updates the project preview: {\"kind\":\"element\",\"query\":{\"role\":\"button\",\"name\":\"Pause marquee\"}}",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/CncfStage.tsx"
+        ]
+      },
+      "updatedAt": 1797864450704
+    },
+    "inline:desk-try-demo-rsvp-updates-the-project-preview-k-22b30ca1": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "Undo demo RSVP",
+              "role": "button"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864436850,
+      "id": "inline:desk-try-demo-rsvp-updates-the-project-preview-k-22b30ca1",
+      "provenBy": {
+        "at": 1797864439208,
+        "grade": "presence",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864439208"
+      },
+      "state": "proved",
+      "statement": "desk Try demo RSVP updates the project preview: {\"kind\":\"element\",\"query\":{\"role\":\"button\",\"name\":\"Undo demo RSVP\"}}",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/CncfStage.tsx"
+        ]
+      },
+      "updatedAt": 1797864439460
+    },
+    "inline:desk-undo-demo-rsvp-updates-the-project-preview-64e358c1": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "Try demo RSVP",
+              "role": "button"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864439620,
+      "id": "inline:desk-undo-demo-rsvp-updates-the-project-preview-64e358c1",
+      "provenBy": {
+        "at": 1797864441240,
+        "grade": "presence",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864441240"
+      },
+      "state": "proved",
+      "statement": "desk Undo demo RSVP updates the project preview: {\"kind\":\"element\",\"query\":{\"role\":\"button\",\"name\":\"Try demo RSVP\"}}",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/CncfStage.tsx"
+        ]
+      },
+      "updatedAt": 1797864441443
+    },
+    "inline:profile-aws-student-builder-group-renders-as-pla-95c0aaca": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "AWS Student Builder Group",
+            "kind": "text",
+            "visible": true
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "element",
+              "query": {
+                "name": "AWS Student Builder Group",
+                "role": "link"
+              }
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "SKILLS & ASSETS",
+              "role": "heading"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795549124232,
+      "id": "inline:profile-aws-student-builder-group-renders-as-pla-95c0aaca",
+      "provenBy": {
+        "at": 1795549124511,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_assert:1795549124511"
+      },
+      "state": "proved",
+      "statement": "Profile AWS Student Builder Group renders as plain text with zero link element and SKILLS & ASSETS heading renders cleanly above RetroGrid",
+      "status": "proved",
+      "subject": "selectedwork",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/SelectedWork.tsx"
+        ]
+      },
+      "updatedAt": 1795549124525
+    }
+  },
+  "subject": "selectedwork",
+  "version": 1
+}

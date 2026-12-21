@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react'
 import { TECH_ITEMS, type TechItem } from './techData'
 import { TechLogos } from './techLogos'
-import { CursorCard } from '../ui/CursorCard'
 
 interface SphereNode extends TechItem {
   baseX: number
@@ -29,7 +28,7 @@ function projectNode(node: SphereNode, cosX: number, sinX: number, cosY: number,
   const z1 = node.baseZ * cosY + node.baseX * sinY
   const y1 = node.baseY * cosX - z1 * sinX
   const z2 = z1 * cosX + node.baseY * sinX
-  const scale = Math.max(0.72, Math.min(1.25, (z2 + 2.0) / 2.5))
+  const scale = Math.max(0.9, Math.min(1.25, (z2 + 2.0) / 2.5))
   const opacity = Math.max(0.38, Math.min(1.0, (z2 + 1.25) / 2.1))
   return { x: x1, y: y1, z: z2, scale, opacity }
 }
@@ -37,7 +36,15 @@ function projectNode(node: SphereNode, cosX: number, sinX: number, cosY: number,
 export function TechGlobe() {
   const containerRef = useRef<HTMLDivElement>(null)
   const nodeRefs = useRef<(HTMLDivElement | null)[]>([])
-  const frontStateRef = useRef<boolean[]>(SPHERE_NODES.map((n) => n.baseZ > 0))
+  const [grid, setGrid] = useState(false)
+  const [paused, setPaused] = useState(false)
+  useEffect(() => {
+    const media = matchMedia('(max-width: 700px), (pointer: coarse), (hover: none), (prefers-reduced-motion: reduce)')
+    const sync = () => setGrid(media.matches)
+    sync()
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
   const isHoveredRef = useRef(false)
   const [activeId, setActiveId] = useState<string | null>(null)
   const [isVisible, setIsVisible] = useState(false)
@@ -48,8 +55,6 @@ export function TechGlobe() {
     vx: 0.002,
     vy: 0.0035,
     isDragging: false,
-    startX: 0,
-    startY: 0,
     lastX: 0,
     lastY: 0,
   })
@@ -71,22 +76,18 @@ export function TechGlobe() {
 
   // Direct DOM transform writes via refs avoid 60fps React reconciliation
   useEffect(() => {
-    if (!isVisible) return
-
-    const motionPref = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (motionPref.matches) return
+    if (!isVisible || grid || paused) return
 
     let animationFrameId = 0
 
     const updateProjection = () => {
       if (document.hidden) {
-        animationFrameId = requestAnimationFrame(updateProjection)
         return
       }
 
       const rot = rotRef.current
       if (!rot.isDragging) {
-        const speedMultiplier = isHoveredRef.current ? 0.2 : 1
+        const speedMultiplier = isHoveredRef.current ? 0 : 1
         rot.rx += rot.vx * speedMultiplier
         rot.ry += rot.vy * speedMultiplier
 
@@ -105,38 +106,37 @@ export function TechGlobe() {
         const el = nodeRefs.current[i]
         if (!el) continue
 
-        const { x, y, z, scale, opacity } = projectNode(SPHERE_NODES[i], cosX, sinX, cosY, sinY)
+        const { x, y, scale, opacity } = projectNode(SPHERE_NODES[i], cosX, sinX, cosY, sinY)
         const posX = x * RADIUS_X
         const posY = y * RADIUS_Y
 
         el.style.transform = `translate3d(${posX.toFixed(2)}px, ${posY.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`
         el.style.opacity = opacity.toFixed(3)
-        el.style.zIndex = String(Math.round((z + 1.5) * 50))
-
-        const isFront = z > 0
-        if (frontStateRef.current[i] !== isFront) {
-          frontStateRef.current[i] = isFront
-          el.classList.toggle('is-front', isFront)
-          el.classList.toggle('is-back', !isFront)
-        }
       }
 
       animationFrameId = requestAnimationFrame(updateProjection)
     }
 
-    animationFrameId = requestAnimationFrame(updateProjection)
-    return () => cancelAnimationFrame(animationFrameId)
-  }, [isVisible])
+    const sync = () => {
+      cancelAnimationFrame(animationFrameId)
+      if (!document.hidden) animationFrameId = requestAnimationFrame(updateProjection)
+    }
+    document.addEventListener('visibilitychange', sync)
+    sync()
+    return () => {
+      cancelAnimationFrame(animationFrameId)
+      document.removeEventListener('visibilitychange', sync)
+    }
+  }, [isVisible, grid, paused])
 
   const handlePointerDown = useCallback((e: React.PointerEvent) => {
     const rot = rotRef.current
+    if (grid || paused) return
     rot.isDragging = true
-    rot.startX = e.clientX
-    rot.startY = e.clientY
     rot.lastX = e.clientX
     rot.lastY = e.clientY
     ;(e.target as HTMLElement).setPointerCapture?.(e.pointerId)
-  }, [])
+  }, [grid, paused])
 
   const handlePointerMove = useCallback((e: React.PointerEvent) => {
     const rot = rotRef.current
@@ -158,42 +158,30 @@ export function TechGlobe() {
   const handlePointerUp = useCallback((e: React.PointerEvent) => {
     const rot = rotRef.current
     rot.isDragging = false
-    try {
-      ;(e.target as HTMLElement).releasePointerCapture?.(e.pointerId)
-    } catch {
-      // Ignore
-    }
+    const target = e.target as Element
+    if (target.hasPointerCapture(e.pointerId)) target.releasePointerCapture(e.pointerId)
   }, [])
 
+  const active = TECH_ITEMS.find(item => item.id === activeId)
   return (
-    <div
-      className="tech-icon-cloud-wrapper"
-      ref={containerRef}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerUp}
-      onMouseEnter={() => {
-        isHoveredRef.current = true
-      }}
-      onMouseLeave={() => {
-        isHoveredRef.current = false
-        setActiveId(null)
-      }}
-      role="region"
-      aria-label="3D Interactive Technology Logo Cloud"
-    >
-      <div className="tech-icon-cloud-scene">
+    <div className="tech-icon-cloud-wrapper" ref={containerRef} role="group" aria-label="Technologies">
+      <div
+        className="tech-icon-cloud-scene"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onMouseEnter={() => { isHoveredRef.current = true }}
+        onMouseLeave={() => { isHoveredRef.current = false }}
+      >
         <div className="tech-cloud-ring ring-h" aria-hidden="true" />
         <div className="tech-cloud-ring ring-v" aria-hidden="true" />
-
         {SPHERE_NODES.map((node, index) => {
           const cosX = Math.cos(0.15)
           const sinX = Math.sin(0.15)
           const cosY = Math.cos(0.25)
           const sinY = Math.sin(0.25)
           const initial = projectNode(node, cosX, sinX, cosY, sinY)
-          const isFront = initial.z > 0
           const isActive = activeId === node.id
 
           return (
@@ -202,40 +190,36 @@ export function TechGlobe() {
               ref={(el) => {
                 nodeRefs.current[index] = el
               }}
-              className={`tech-cloud-node${isFront ? ' is-front' : ' is-back'}${isActive ? ' is-active' : ''}`}
+              className="tech-cloud-node"
               style={{
                 transform: `translate3d(${(initial.x * RADIUS_X).toFixed(2)}px, ${(initial.y * RADIUS_Y).toFixed(2)}px, 0) scale(${initial.scale.toFixed(3)})`,
                 opacity: Number(initial.opacity.toFixed(3)),
-                zIndex: Math.round((initial.z + 1.5) * 50),
               }}
             >
-              <CursorCard
-                url={node.name}
-                title={node.category}
-                subtitle={node.description}
+              <button
+                type="button"
+                className="tech-logo-btn"
+                onFocus={() => setActiveId(node.id)}
+                onClick={() => setActiveId(node.id)}
+                onMouseEnter={() => setActiveId(node.id)}
+                aria-pressed={isActive}
+                aria-label={node.name}
+                aria-describedby={isActive ? "technology-detail" : undefined}
               >
-                <button
-                  type="button"
-                  className="tech-logo-btn"
-                  onFocus={() => {
-                    isHoveredRef.current = true
-                    setActiveId(node.id)
-                  }}
-                  onBlur={() => {
-                    isHoveredRef.current = false
-                    setActiveId(null)
-                  }}
-                  aria-label={`${node.name} — ${node.category}: ${node.description}`}
-                >
-                  <div className="tech-logo-disc">
-                    {TechLogos[node.id]}
-                  </div>
-                </button>
-              </CursorCard>
+                <span className="tech-logo-disc">{TechLogos[node.id]}</span>
+              </button>
             </div>
           )
         })}
       </div>
+      <p id="technology-detail" aria-live="polite">
+        {active ? <><strong>{active.name}</strong> · {active.category}<br />{active.description}</> : 'Select a tool to see how I use it.'}
+      </p>
+      {!grid && (
+        <button type="button" className="globe-control" onClick={() => setPaused(value => !value)}>
+          {paused ? 'Resume rotation' : 'Pause rotation'}
+        </button>
+      )}
     </div>
   )
 }

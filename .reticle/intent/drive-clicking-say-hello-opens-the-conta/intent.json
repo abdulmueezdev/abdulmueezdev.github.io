@@ -1,0 +1,18 @@
+{
+  "intents": {
+    "flow:drive-clicking-say-hello-opens-the-contact-modal-clean": {
+      "declaredAt": 1795646073678,
+      "id": "flow:drive-clicking-say-hello-opens-the-contact-modal-clean",
+      "state": "declared",
+      "statement": "Clicking SAY HELLO opens the Contact modal cleanly on one viewport with zero background hello wordmark strokes and zero console errors",
+      "status": "proposed",
+      "subject": "drive-clicking-say-hello-opens-the-conta",
+      "surface": {
+        "flow": "drive-clicking-say-hello-opens-the-contact-modal-clean"
+      },
+      "updatedAt": 1795646073688
+    }
+  },
+  "subject": "drive-clicking-say-hello-opens-the-conta",
+  "version": 1
+}

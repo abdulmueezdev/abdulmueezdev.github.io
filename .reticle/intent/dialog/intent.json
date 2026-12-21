@@ -1,0 +1,100 @@
+{
+  "intents": {
+    "inline:close-the-preview-and-restore-access-to-the-proj-44299dd6": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": null,
+            "kind": "state",
+            "path": "dialog"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864409336,
+      "id": "inline:close-the-preview-and-restore-access-to-the-proj-44299dd6",
+      "state": "bound",
+      "statement": "Close the preview and restore access to the project",
+      "status": "proposed",
+      "subject": "dialog",
+      "updatedAt": 1797864409431
+    },
+    "inline:desk-close-meetup-details-updates-the-project-pr-443246ed": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": null,
+            "kind": "state",
+            "path": "dialog"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864441656,
+      "id": "inline:desk-close-meetup-details-updates-the-project-pr-443246ed",
+      "provenBy": {
+        "at": 1797864443254,
+        "grade": "state",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864443254"
+      },
+      "state": "proved",
+      "statement": "desk Close meetup details updates the project preview: {\"kind\":\"state\",\"path\":\"dialog\",\"equals\":null}",
+      "status": "proved",
+      "subject": "dialog",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/CncfStage.tsx"
+        ]
+      },
+      "updatedAt": 1797864443438
+    },
+    "inline:desk-explore-meetups-updates-the-project-preview-81c297bc": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": "cncf-meetup-overlay",
+            "kind": "state",
+            "path": "dialog"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864411923,
+      "id": "inline:desk-explore-meetups-updates-the-project-preview-81c297bc",
+      "provenBy": {
+        "at": 1797864436251,
+        "grade": "state",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864436251"
+      },
+      "state": "proved",
+      "statement": "desk Explore meetups updates the project preview: {\"kind\":\"state\",\"path\":\"dialog\",\"equals\":\"cncf-meetup-overlay\"}",
+      "status": "proved",
+      "subject": "dialog",
+      "surface": {
+        "files": [
+          "src/components/SelectedWork/CncfStage.tsx"
+        ]
+      },
+      "updatedAt": 1797864436464
+    }
+  },
+  "subject": "dialog",
+  "version": 1
+}

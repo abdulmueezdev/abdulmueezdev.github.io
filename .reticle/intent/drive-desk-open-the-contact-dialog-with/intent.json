@@ -1,0 +1,18 @@
+{
+  "intents": {
+    "flow:drive-desk-open-the-contact-dialog-with-three-labelled": {
+      "declaredAt": 1797863686377,
+      "id": "flow:drive-desk-open-the-contact-dialog-with-three-labelled",
+      "state": "declared",
+      "statement": "desk open the contact dialog with three labelled fields",
+      "status": "proposed",
+      "subject": "drive-desk-open-the-contact-dialog-with",
+      "surface": {
+        "flow": "drive-desk-open-the-contact-dialog-with-three-labelled"
+      },
+      "updatedAt": 1797863686406
+    }
+  },
+  "subject": "drive-desk-open-the-contact-dialog-with",
+  "version": 1
+}

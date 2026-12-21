@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
-import portraitSrc from '../assets/portrait.webp'
+import { useEffect, useRef, useCallback } from 'react'
 
 interface TrackerNode {
   x: number
@@ -68,7 +67,6 @@ export function usePointPrint() {
 export function useGatherPortrait() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const frameRef = useRef<HTMLDivElement>(null)
-  const [ready, setReady] = useState(false)
 
   const stateRef = useRef({
     width: 0,
@@ -119,7 +117,6 @@ export function useGatherPortrait() {
     const reducedMotion = s.reducedMotion
     const hasPointer = Boolean(s.pointer && !reducedMotion)
 
-    // 1. Deterministic Particle Swarm Physics with Tight Localized Cursor Radius
     let activeMovement = 0
     if (s.animating && !reducedMotion) {
       const pX = s.pointer ? s.pointer.x : -9999
@@ -195,7 +192,6 @@ export function useGatherPortrait() {
       }
     }
 
-    // 2. Render complete ImageData buffer before a single putImageData blit
     const buf = s.buf32
     if (!s.animating && s.restBuf32 && s.restBuf32.length === buf.length) {
       buf.set(s.restBuf32)
@@ -221,11 +217,9 @@ export function useGatherPortrait() {
     ctx.putImageData(s.imageData, 0, 0)
     s.painted = true
 
-    // 3. Render Whisper-Thin Gather HUD Overlay (<0.1ms)
     ctx.save()
     ctx.scale(dpr, dpr)
 
-    // A. Perimeter Ruler Ticks
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)'
     ctx.lineWidth = 0.75
     ctx.beginPath()
@@ -250,7 +244,6 @@ export function useGatherPortrait() {
     }
     ctx.stroke()
 
-    // B. Corner Crosshairs (+)
     const crossSpan = 10
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)'
     ctx.lineWidth = 0.75
@@ -269,7 +262,6 @@ export function useGatherPortrait() {
     }
     ctx.stroke()
 
-    // C. Tracker micro-drift only when actively interacting
     if (s.animating && !reducedMotion) {
       s.tick++
       for (const t of s.trackers) {
@@ -292,7 +284,6 @@ export function useGatherPortrait() {
       }
     }
 
-    // D. Vector Connecting Lines
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.20)'
     ctx.lineWidth = 0.75
     ctx.beginPath()
@@ -306,7 +297,6 @@ export function useGatherPortrait() {
     }
     ctx.stroke()
 
-    // E. Tracking Boxes with Corner Brackets
     const bSpan = 11
     const bArm = 4.5
     for (let i = 0; i < s.trackers.length; i++) {
@@ -350,7 +340,6 @@ export function useGatherPortrait() {
       ctx.fillText(label, t.x + bSpan + 4, t.y + 3)
     }
 
-    // F. Floating Telemetry
     ctx.font = '500 8.5px "IBM Plex Mono", monospace'
     ctx.fillStyle = 'rgba(255, 255, 255, 0.38)'
     ctx.fillText('01 / 01  PORTRAIT', 12, 16)
@@ -421,7 +410,6 @@ export function useGatherPortrait() {
     try {
       pixels = sampleCtx.getImageData(0, 0, w, h).data
     } catch {
-      setReady(false)
       return
     }
 
@@ -532,7 +520,6 @@ export function useGatherPortrait() {
     s.trackers = createTrackers(w, h)
     s.animating = false
     s.painted = false
-    setReady(true)
     renderGather()
   }, [renderGather])
 
@@ -561,17 +548,9 @@ export function useGatherPortrait() {
     pointerPref.addEventListener('change', onMediaChange)
 
     let img: HTMLImageElement | null = new Image()
-    img.src = portraitSrc
-
-    const onImageLoaded = () => {
-      if (!img) return
-      prepare(img)
-    }
-
-    if (img.complete && img.naturalWidth) {
-      prepare(img)
-    } else {
-      img.onload = onImageLoaded
+    img.decoding = 'async'
+    img.onload = () => {
+      if (img) prepare(img)
     }
 
     let touchReleaseTimer = 0
@@ -664,6 +643,7 @@ export function useGatherPortrait() {
     const io = new IntersectionObserver(([entry]) => {
       s.visible = entry.isIntersecting
       if (s.visible) {
+        if (img && !img.src) img.src = '/assets/portrait.webp'
         if (s.count === 0 && img && img.naturalWidth) {
           prepare(img)
         } else if (!s.painted) {
@@ -687,7 +667,7 @@ export function useGatherPortrait() {
           renderGather()
         }
       }
-    })
+    }, { rootMargin: '250px' })
     io.observe(mount)
 
     const ro = new ResizeObserver((entries) => {
@@ -732,5 +712,5 @@ export function useGatherPortrait() {
     }
   }, [prepare, scheduleRender, renderGather])
 
-  return { canvasRef, frameRef, ready }
+  return { canvasRef, frameRef }
 }

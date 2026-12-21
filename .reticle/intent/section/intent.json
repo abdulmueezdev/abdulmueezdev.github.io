@@ -1,0 +1,490 @@
+{
+  "intents": {
+    "inline:activating-the-focused-skip-link-reaches-selecte-89ca615c": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": "#work",
+            "kind": "state",
+            "path": "section"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797880440012,
+      "id": "inline:activating-the-focused-skip-link-reaches-selecte-89ca615c",
+      "provenBy": {
+        "at": 1797880442374,
+        "grade": "state",
+        "runId": "drive-a0523af210f5fbaf",
+        "verdictId": "reticle_act_and_wait:1797880442374"
+      },
+      "state": "proved",
+      "statement": "Activating the focused skip link reaches selected work",
+      "status": "proved",
+      "subject": "section",
+      "surface": {
+        "files": [
+          "src/App.tsx"
+        ]
+      },
+      "updatedAt": 1797880442609
+    },
+    "inline:desk-abdul-mueez-reveals-home-5b13f619": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": "#home",
+            "kind": "state",
+            "path": "section"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "failedResources"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864575637,
+      "id": "inline:desk-abdul-mueez-reveals-home-5b13f619",
+      "provenBy": {
+        "at": 1797864577540,
+        "grade": "state",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864577540"
+      },
+      "state": "proved",
+      "statement": "desk Abdul Mueez reveals \"#home\"",
+      "status": "proved",
+      "subject": "section",
+      "surface": {
+        "files": [
+          "src/components/Hero/Hero.tsx"
+        ]
+      },
+      "updatedAt": 1797864577820
+    },
+    "inline:desk-back-to-top-reveals-home-83bc2b9a": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": "#home",
+            "kind": "state",
+            "path": "section"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "failedResources"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864571024,
+      "id": "inline:desk-back-to-top-reveals-home-83bc2b9a",
+      "provenBy": {
+        "at": 1797864572746,
+        "grade": "state",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864572746"
+      },
+      "state": "proved",
+      "statement": "desk Back to top ↑ reveals \"#home\"",
+      "status": "proved",
+      "subject": "section",
+      "surface": {
+        "files": [
+          "src/components/Contact/Contact.tsx"
+        ]
+      },
+      "updatedAt": 1797864572988
+    },
+    "inline:desk-contact-reveals-contact-0f3be427": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": "#contact",
+            "kind": "state",
+            "path": "section"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "failedResources"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864567855,
+      "id": "inline:desk-contact-reveals-contact-0f3be427",
+      "provenBy": {
+        "at": 1797864569788,
+        "grade": "state",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864569788"
+      },
+      "state": "proved",
+      "statement": "desk Contact reveals \"#contact\"",
+      "status": "proved",
+      "subject": "section",
+      "surface": {
+        "files": [
+          "src/components/Hero/Hero.tsx"
+        ]
+      },
+      "updatedAt": 1797864570208
+    },
+    "inline:desk-profile-reveals-profile-21da9ee7": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": "#profile",
+            "kind": "state",
+            "path": "section"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "failedResources"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864565006,
+      "id": "inline:desk-profile-reveals-profile-21da9ee7",
+      "provenBy": {
+        "at": 1797864566861,
+        "grade": "state",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864566860"
+      },
+      "state": "proved",
+      "statement": "desk Profile reveals \"#profile\"",
+      "status": "proved",
+      "subject": "section",
+      "surface": {
+        "files": [
+          "src/components/Hero/Hero.tsx"
+        ]
+      },
+      "updatedAt": 1797864567538
+    },
+    "inline:desk-selected-work-reveals-work-32f19ec2": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": "#work",
+            "kind": "state",
+            "path": "section"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "failedResources"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864573221,
+      "id": "inline:desk-selected-work-reveals-work-32f19ec2",
+      "provenBy": {
+        "at": 1797864575137,
+        "grade": "state",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864575137"
+      },
+      "state": "proved",
+      "statement": "desk Selected work reveals \"#work\"",
+      "status": "proved",
+      "subject": "section",
+      "surface": {
+        "files": [
+          "src/components/Hero/Hero.tsx"
+        ]
+      },
+      "updatedAt": 1797864575327
+    },
+    "inline:desk-skills-presents-its-description-alongside-a-7fed5910": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": "#skills",
+            "kind": "state",
+            "path": "section"
+          },
+          {
+            "equals": 6,
+            "kind": "state",
+            "path": "servicesLoaded"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "overflow"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "failedResources"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "brokenImages"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797880338634,
+      "id": "inline:desk-skills-presents-its-description-alongside-a-7fed5910",
+      "provenBy": {
+        "at": 1797880341724,
+        "grade": "state",
+        "runId": "drive-a0523af210f5fbaf",
+        "verdictId": "reticle_act_and_wait:1797880341724"
+      },
+      "state": "proved",
+      "statement": "desk Skills presents its description alongside all six loaded service images without overflow",
+      "status": "proved",
+      "subject": "section",
+      "surface": {
+        "files": [
+          "src/components/Hero/Hero.tsx"
+        ]
+      },
+      "updatedAt": 1797880341885
+    },
+    "inline:desk-skills-reveals-skills-ea6e7db7": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": "#skills",
+            "kind": "state",
+            "path": "section"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "failedResources"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864542350,
+      "id": "inline:desk-skills-reveals-skills-ea6e7db7",
+      "provenBy": {
+        "at": 1797864545676,
+        "grade": "state",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797864545676"
+      },
+      "state": "proved",
+      "statement": "desk Skills reveals \"#skills\"",
+      "status": "proved",
+      "subject": "section",
+      "surface": {
+        "files": [
+          "src/components/Hero/Hero.tsx"
+        ]
+      },
+      "updatedAt": 1797864546392
+    },
+    "inline:desk-skip-to-selected-work-reveals-work-0045442e": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": "#work",
+            "kind": "state",
+            "path": "section"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "failedResources"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797864577999,
+      "id": "inline:desk-skip-to-selected-work-reveals-work-0045442e",
+      "state": "bound",
+      "statement": "desk Skip to selected work reveals \"#work\"",
+      "status": "proposed",
+      "subject": "section",
+      "updatedAt": 1797864578167
+    },
+    "inline:desk-work-updates-the-project-preview-kind-state-a736eee3": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": "#work",
+            "kind": "state",
+            "path": "section"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797863757562,
+      "id": "inline:desk-work-updates-the-project-preview-kind-state-a736eee3",
+      "provenBy": {
+        "at": 1797863759221,
+        "grade": "state",
+        "runId": "drive-b1bd007490d20afc",
+        "verdictId": "reticle_act_and_wait:1797863759221"
+      },
+      "state": "proved",
+      "statement": "desk Work updates the project preview: {\"kind\":\"state\",\"path\":\"section\",\"equals\":\"#work\"}",
+      "status": "proved",
+      "subject": "section",
+      "surface": {
+        "files": [
+          "src/components/Hero/Hero.tsx"
+        ]
+      },
+      "updatedAt": 1797863759349
+    },
+    "inline:mob-skills-presents-its-description-alongside-al-65014571": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": "#skills",
+            "kind": "state",
+            "path": "section"
+          },
+          {
+            "equals": 6,
+            "kind": "state",
+            "path": "servicesLoaded"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "overflow"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "failedResources"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "brokenImages"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797880386247,
+      "id": "inline:mob-skills-presents-its-description-alongside-al-65014571",
+      "provenBy": {
+        "at": 1797880388267,
+        "grade": "state",
+        "runId": "drive-7ac96f669c044094",
+        "verdictId": "reticle_act_and_wait:1797880388267"
+      },
+      "state": "proved",
+      "statement": "mob Skills presents its description alongside all six loaded service images without overflow",
+      "status": "proved",
+      "subject": "section",
+      "surface": {
+        "files": [
+          "src/components/Hero/Hero.tsx"
+        ]
+      },
+      "updatedAt": 1797880388562
+    },
+    "inline:wordmark-returns-to-the-start-of-the-portfolio-ad137675": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": "#home",
+            "kind": "state",
+            "path": "section"
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797880432036,
+      "id": "inline:wordmark-returns-to-the-start-of-the-portfolio-ad137675",
+      "provenBy": {
+        "at": 1797880435111,
+        "grade": "state",
+        "runId": "drive-a0523af210f5fbaf",
+        "verdictId": "reticle_act_and_wait:1797880435111"
+      },
+      "state": "proved",
+      "statement": "Wordmark returns to the start of the portfolio",
+      "status": "proved",
+      "subject": "section",
+      "surface": {
+        "files": [
+          "src/components/Hero/Hero.tsx"
+        ]
+      },
+      "updatedAt": 1797880435202
+    }
+  },
+  "subject": "section",
+  "version": 1
+}

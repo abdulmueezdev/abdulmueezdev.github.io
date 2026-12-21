@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "origin": "failed-assert",
+  "expected": "POST formsubmit.co/ajax/ → 200 AND text \"SIGNAL TRANSMITTED\" AND console",
+  "observed": "formsubmit.co/ajax/ responded 0 (expected 200)",
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "testid",
+        "value": "",
+        "source": {
+          "file": "src/components/Contact/ContactModalPage.tsx",
+          "line": 417,
+          "column": 16
+        }
+      },
+      "action": "click"
+    }
+  ],
+  "id": "1797881953240-click-68b6d7f5",
+  "createdAt": 1797881953240,
+  "seen": 1,
+  "lastSeenAt": 1797881953240
+}

@@ -1,0 +1,46 @@
+{
+  "intents": {
+    "flow:drive-mob-initial-render-has-one-main-heading-correct": {
+      "binding": {
+        "flow": "drive-mob-initial-render-has-one-main-heading-correct"
+      },
+      "declaredAt": 1797864529107,
+      "id": "flow:drive-mob-initial-render-has-one-main-heading-correct",
+      "provenBy": {
+        "at": 1797882097895,
+        "grade": "asserted",
+        "verdictId": "flow_replay:drive-mob-initial-render-has-one-main-heading-correct:1797882097895"
+      },
+      "state": "proved",
+      "statement": "mob initial render has one main heading, correct identity, canonical URL and zero HTTP failures",
+      "status": "proved",
+      "subject": "drive-mob-initial-render-has-one-main-he",
+      "surface": {
+        "flow": "drive-mob-initial-render-has-one-main-heading-correct"
+      },
+      "updatedAt": 1797882098008
+    },
+    "flow:drive-mob-initial-render-has-one-main-heading-correct-9968f3": {
+      "binding": {
+        "flow": "drive-mob-initial-render-has-one-main-heading-correct-9968f3"
+      },
+      "declaredAt": 1797880440171,
+      "id": "flow:drive-mob-initial-render-has-one-main-heading-correct-9968f3",
+      "provenBy": {
+        "at": 1797882290728,
+        "grade": "asserted",
+        "verdictId": "flow_replay:drive-mob-initial-render-has-one-main-heading-correct-9968f3:1797882290728"
+      },
+      "state": "proved",
+      "statement": "mob initial render has one main heading, correct identity, canonical URL and zero HTTP failures",
+      "status": "proved",
+      "subject": "drive-mob-initial-render-has-one-main-he",
+      "surface": {
+        "flow": "drive-mob-initial-render-has-one-main-heading-correct-9968f3"
+      },
+      "updatedAt": 1797882290792
+    }
+  },
+  "subject": "drive-mob-initial-render-has-one-main-he",
+  "version": 1
+}

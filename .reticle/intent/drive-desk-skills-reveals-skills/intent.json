@@ -1,0 +1,26 @@
+{
+  "intents": {
+    "flow:drive-desk-skills-reveals-skills": {
+      "binding": {
+        "flow": "drive-desk-skills-reveals-skills"
+      },
+      "declaredAt": 1797864645564,
+      "id": "flow:drive-desk-skills-reveals-skills",
+      "provenBy": {
+        "at": 1797882561230,
+        "grade": "asserted",
+        "verdictId": "flow_replay:drive-desk-skills-reveals-skills:1797882561230"
+      },
+      "state": "proved",
+      "statement": "desk Skills reveals \"#skills\"",
+      "status": "proved",
+      "subject": "drive-desk-skills-reveals-skills",
+      "surface": {
+        "flow": "drive-desk-skills-reveals-skills"
+      },
+      "updatedAt": 1797882561273
+    }
+  },
+  "subject": "drive-desk-skills-reveals-skills",
+  "version": 1
+}

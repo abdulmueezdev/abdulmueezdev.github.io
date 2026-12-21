@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "origin": "failed-assert",
+  "expected": "text \"Multi-tenant architecture\"",
+  "observed": "no element matched {\"text\":\"Multi-tenant architecture\",\"matchCase\":true}",
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "testid",
+        "value": "",
+        "source": {
+          "file": "src/components/SkillsAssets/CapabilitiesShowcase.tsx",
+          "line": 40,
+          "column": 18
+        }
+      },
+      "action": "click"
+    }
+  ],
+  "id": "1795536495917-click-d951d7f3",
+  "createdAt": 1795536495917,
+  "seen": 1,
+  "lastSeenAt": 1795536495917
+}

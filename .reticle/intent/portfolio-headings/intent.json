@@ -1,0 +1,52 @@
+{
+  "intents": {
+    "inline:initial-render-has-one-main-heading-correct-iden-10ab93a3": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": 1,
+            "kind": "state",
+            "path": "portfolio.headings"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "portfolio.failedResources"
+          },
+          {
+            "equals": "Abdul Mueez | Web Developer",
+            "kind": "state",
+            "path": "portfolio.title"
+          },
+          {
+            "equals": "https://abdulmueezdev.github.io/",
+            "kind": "state",
+            "path": "portfolio.canonical"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Abdul Mueez",
+              "role": "heading"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797863740673,
+      "id": "inline:initial-render-has-one-main-heading-correct-iden-10ab93a3",
+      "state": "bound",
+      "statement": "Initial render has one main heading, correct identity, canonical URL and zero HTTP failures",
+      "status": "proposed",
+      "subject": "portfolio-headings",
+      "updatedAt": 1797863740715
+    }
+  },
+  "subject": "portfolio-headings",
+  "version": 1
+}

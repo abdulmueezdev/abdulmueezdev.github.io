@@ -1,0 +1,18 @@
+{
+  "intents": {
+    "flow:drive-visitors-can-reach-the-profile-identifying-abdul": {
+      "declaredAt": 1797863558333,
+      "id": "flow:drive-visitors-can-reach-the-profile-identifying-abdul",
+      "state": "declared",
+      "statement": "Visitors can reach the profile identifying Abdul Mueez Shahid as a web developer",
+      "status": "proposed",
+      "subject": "drive-visitors-can-reach-the-profile-ide",
+      "surface": {
+        "flow": "drive-visitors-can-reach-the-profile-identifying-abdul"
+      },
+      "updatedAt": 1797863558378
+    }
+  },
+  "subject": "drive-visitors-can-reach-the-profile-ide",
+  "version": 1
+}

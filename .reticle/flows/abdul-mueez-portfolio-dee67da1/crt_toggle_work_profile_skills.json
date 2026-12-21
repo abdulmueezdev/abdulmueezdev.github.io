@@ -1,0 +1,159 @@
+{
+  "version": 2,
+  "name": "crt_toggle_work_profile_skills",
+  "projectId": "abdul-mueez-portfolio-dee67da1",
+  "createdAt": 1795549256006,
+  "steps": [
+    {
+      "tool": "reticle_act_sequence",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Switch signal to waveform",
+        "within": [
+          "region"
+        ]
+      },
+      "steps": [
+        {
+          "tool": "reticle_act",
+          "anchor": {
+            "kind": "role",
+            "role": "button",
+            "name": "Switch signal to waveform",
+            "within": [
+              "region"
+            ]
+          },
+          "args": {},
+          "action": "click",
+          "source": {
+            "file": "src/components/CRTMonitor/CRTMonitor.tsx",
+            "line": 26
+          },
+          "expect": {
+            "kind": "allOf",
+            "predicates": [
+              {
+                "kind": "element",
+                "query": {
+                  "role": "button",
+                  "name": "Switch signal to terrain"
+                }
+              },
+              {
+                "kind": "console",
+                "level": "error",
+                "absent": true
+              }
+            ]
+          }
+        },
+        {
+          "tool": "reticle_act",
+          "anchor": {
+            "kind": "role",
+            "role": "button",
+            "name": "Switch signal to terrain",
+            "within": [
+              "region"
+            ]
+          },
+          "args": {},
+          "action": "click",
+          "source": {
+            "file": "src/components/CRTMonitor/CRTMonitor.tsx",
+            "line": 26
+          },
+          "expect": {
+            "kind": "allOf",
+            "predicates": [
+              {
+                "kind": "element",
+                "query": {
+                  "role": "button",
+                  "name": "Switch signal to waveform"
+                }
+              },
+              {
+                "kind": "console",
+                "level": "error",
+                "absent": true
+              }
+            ]
+          }
+        },
+        {
+          "tool": "reticle_act",
+          "anchor": {
+            "kind": "role",
+            "role": "tab",
+            "name": "CNCF Peshawar",
+            "within": [
+              "region"
+            ]
+          },
+          "args": {},
+          "action": "click",
+          "source": {
+            "file": "src/components/SelectedWork/SelectedWork.tsx",
+            "line": 74
+          },
+          "expect": {
+            "kind": "allOf",
+            "predicates": [
+              {
+                "kind": "text",
+                "contains": "Astro · TypeScript · Tailwind CSS · GitHub Pages",
+                "visible": true
+              },
+              {
+                "kind": "text",
+                "contains": "AWS Student Builder Group",
+                "visible": true
+              },
+              {
+                "kind": "not",
+                "predicate": {
+                  "kind": "element",
+                  "query": {
+                    "role": "link",
+                    "name": "AWS Student Builder Group"
+                  }
+                }
+              },
+              {
+                "kind": "element",
+                "query": {
+                  "role": "heading",
+                  "name": "SKILLS & ASSETS"
+                }
+              },
+              {
+                "kind": "console",
+                "level": "error",
+                "absent": true
+              }
+            ]
+          }
+        }
+      ],
+      "source": {
+        "file": "src/components/CRTMonitor/CRTMonitor.tsx",
+        "line": 26
+      }
+    }
+  ],
+  "startPath": "/",
+  "intent": "Verify CRT round-trip signal switch, Selected Work CNCF stack, unlinked Profile AWS Student Builder Group, and Skills & Assets heading",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "author": {
+    "agent": "reticle-cli"
+  },
+  "intentId": "flow:crt_toggle_work_profile_skills"
+}

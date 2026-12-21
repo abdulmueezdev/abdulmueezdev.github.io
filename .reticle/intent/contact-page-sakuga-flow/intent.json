@@ -1,0 +1,32 @@
+{
+  "intents": {
+    "flow:contact_page_sakuga_flow": {
+      "amended": [
+        {
+          "at": 1795589007542,
+          "statement": "Opening Contact page via Say hello trigger with Skiper26 View Transition reveals 3-field Sakuga form, validates empty submit, submits valid 3 fields to dispatch confirmation, and cleanly closes dialog restoring page"
+        }
+      ],
+      "binding": {
+        "flow": "contact_page_sakuga_flow"
+      },
+      "declaredAt": 1795589007542,
+      "id": "flow:contact_page_sakuga_flow",
+      "provenBy": {
+        "at": 1795680573365,
+        "grade": "asserted",
+        "verdictId": "flow_replay:contact_page_sakuga_flow:1795680573365"
+      },
+      "state": "proved",
+      "statement": "Clicking Say hello triggers Skiper26 GIF-1 View Transition to 3-field Sakuga FormSubmit page, validates empty inputs, posts real AJAX request to formsubmit.co without console errors, and closes dialog cleanly",
+      "status": "proved",
+      "subject": "contact-page-sakuga-flow",
+      "surface": {
+        "flow": "contact_page_sakuga_flow"
+      },
+      "updatedAt": 1795680573381
+    }
+  },
+  "subject": "contact-page-sakuga-flow",
+  "version": 1
+}

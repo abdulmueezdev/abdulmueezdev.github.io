@@ -1,0 +1,26 @@
+{
+  "intents": {
+    "flow:drive-controlled-mobile-success-opens-the-contact-form": {
+      "binding": {
+        "flow": "drive-controlled-mobile-success-opens-the-contact-form"
+      },
+      "declaredAt": 1797882276856,
+      "id": "flow:drive-controlled-mobile-success-opens-the-contact-form",
+      "provenBy": {
+        "at": 1797882356517,
+        "grade": "asserted",
+        "verdictId": "flow_replay:drive-controlled-mobile-success-opens-the-contact-form:1797882356517"
+      },
+      "state": "proved",
+      "statement": "Controlled mobile success opens the contact form",
+      "status": "proved",
+      "subject": "drive-controlled-mobile-success-opens-th",
+      "surface": {
+        "flow": "drive-controlled-mobile-success-opens-the-contact-form"
+      },
+      "updatedAt": 1797882356591
+    }
+  },
+  "subject": "drive-controlled-mobile-success-opens-th",
+  "version": 1
+}

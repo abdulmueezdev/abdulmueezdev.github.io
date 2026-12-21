@@ -1,34 +1,33 @@
-// Dev-only. Loaded for you after connect() — by @reticlehq/vite-plugin's injected connect, or by
-// the connect file init wrote for a framework that connects itself — so you do not import it.
-// Self-guards on import.meta.env.DEV, so it is a no-op in a production build.
-import { registerCapabilities } from '@reticlehq/react';
+import { registerCapabilities, registerStore } from '@reticlehq/react'
 
 if (import.meta.env.DEV) {
-  // ── Start with ONE flow. ─────────────────────────────────────────────────────────────────────
-  // You do not need to describe the whole app to get value, and trying to is the slow path. Register
-  // the store your most important flow reads, and list the testids that flow touches. Add more later,
-  // when a flow you actually replay needs them.
-  //
-  // Registering a store is the highest-value line in this file: it lets the agent check what the app
-  // BELIEVES, not just what it rendered — the class of bug a screenshot cannot see. Pass the STORE,
-  // not `() => store.getState()`: the store form wires `subscribe` too, so every mutation emits a
-  // state diff; the getter form is read-only and silently produces empty diffs.
-  // No state library detected. If you add one, register it here — see https://docs.reticle.sh/state-management
-
-  registerCapabilities({
-    testids: [], // none found; add data-testid to your key elements
-    signals: [], // names you pass to reticle.signal()
-    stores: [], // the keys you registered above
-  });
-}
-
-// Supply the dev flag type when the host does not include vite/client.
-// These interfaces merge with vite/client when it is already present.
-declare global {
-  interface ImportMetaEnv {
-    DEV: boolean;
-  }
-  interface ImportMeta {
-    readonly env: ImportMetaEnv;
-  }
+  registerStore('portfolio', () => ({
+    section: location.hash,
+    focus: document.activeElement?.className,
+    overflow: document.documentElement.scrollWidth - innerWidth,
+    servicesLoaded: Array.from(document.querySelectorAll<HTMLImageElement>('.service-list img'))
+      .filter(image => image.complete && image.naturalWidth === 480 && image.naturalHeight === 480).length,
+    brokenImages: Array.from(document.images).filter(image => image.complete && !image.naturalWidth).length,
+    width: innerWidth,
+    title: document.title,
+    headings: document.querySelectorAll('h1').length,
+    canonical: document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href,
+    project: document.querySelector('[role="tab"][aria-selected="true"]')?.id,
+    dialog: document.querySelector('dialog[open]')?.className ?? null,
+    filledContactFields: Array.from(document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+      'dialog[open] .sakuga-control',
+    )).filter(field => field.value.trim()).length,
+    failedResources: performance.getEntriesByType('resource')
+      .filter(resource => (resource as PerformanceResourceTiming).responseStatus >= 400).length,
+  }), notify => {
+    const events = ['hashchange', 'resize', 'input', 'load', 'error']
+    const observer = new MutationObserver(notify)
+    observer.observe(document.documentElement, { subtree: true, attributeFilter: ['open', 'aria-selected'] })
+    for (const event of events) window.addEventListener(event, notify, true)
+    return () => {
+      observer.disconnect()
+      for (const event of events) window.removeEventListener(event, notify, true)
+    }
+  })
+  registerCapabilities({ stores: ['portfolio'], testids: [], signals: [] })
 }

@@ -1,0 +1,18 @@
+{
+  "intents": {
+    "flow:drive-clicking-cncf-peshawar-tab-displays-the-cncf-pes": {
+      "declaredAt": 1795444866045,
+      "id": "flow:drive-clicking-cncf-peshawar-tab-displays-the-cncf-pes",
+      "state": "declared",
+      "statement": "Clicking CNCF Peshawar tab displays the CNCF Peshawar project panel with live site link",
+      "status": "proposed",
+      "subject": "drive-clicking-cncf-peshawar-tab-display",
+      "surface": {
+        "flow": "drive-clicking-cncf-peshawar-tab-displays-the-cncf-pes"
+      },
+      "updatedAt": 1795444866050
+    }
+  },
+  "subject": "drive-clicking-cncf-peshawar-tab-display",
+  "version": 1
+}

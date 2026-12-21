@@ -1,0 +1,571 @@
+{
+  "version": 2,
+  "name": "drive-desk-skills-reveals-skills",
+  "projectId": "abdul-mueez-portfolio-dee67da1",
+  "createdAt": 1797864645266,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Work",
+        "within": [
+          "navigation",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Hero/Hero.tsx",
+        "line": 16
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "section",
+            "equals": "#work"
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 5000,
+      "page": "/",
+      "endPage": "/#work"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Skills",
+        "within": [
+          "navigation",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Hero/Hero.tsx",
+        "line": 17
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "section",
+            "equals": "#skills"
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/#work",
+      "endPage": "/#skills"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Git",
+        "within": [
+          "group",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/SkillsAssets/TechGlobe.tsx",
+        "line": 202
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "Version control, branching and merging."
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/#skills"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "RAG Bot",
+        "within": [
+          "group",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/SkillsAssets/HoverExpandServices.tsx",
+        "line": 25
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "Chatbots that look up passages"
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/#skills"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Voice agents",
+        "within": [
+          "group",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/SkillsAssets/HoverExpandServices.tsx",
+        "line": 25
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "Voice assistants that listen"
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/#skills"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Pause rotation",
+        "within": [
+          "group",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/SkillsAssets/TechGlobe.tsx",
+        "line": 222
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "Resume rotation"
+            }
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/#skills"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Resume rotation",
+        "within": [
+          "group",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/SkillsAssets/TechGlobe.tsx",
+        "line": 222
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "Pause rotation"
+            }
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/#skills"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Profile",
+        "within": [
+          "navigation",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Hero/Hero.tsx",
+        "line": 18
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "section",
+            "equals": "#profile"
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/#skills",
+      "endPage": "/#profile"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Contact",
+        "within": [
+          "navigation",
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Hero/Hero.tsx",
+        "line": 19
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "section",
+            "equals": "#contact"
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/#profile",
+      "endPage": "/#contact"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Back to top ↑"
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Contact/Contact.tsx",
+        "line": 83
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "section",
+            "equals": "#home"
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/#contact",
+      "endPage": "/#home"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Selected work",
+        "within": [
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Hero/Hero.tsx",
+        "line": 36
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "section",
+            "equals": "#work"
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/#home",
+      "endPage": "/#work"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "A / M Abdul Mueez",
+        "within": [
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Hero/Hero.tsx",
+        "line": 11
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "section",
+            "equals": "#home"
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/#work",
+      "endPage": "/#home"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Skip to selected work"
+      },
+      "args": {},
+      "action": "focus",
+      "source": {
+        "file": "src/App.tsx",
+        "line": 15
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "focus",
+            "equals": "skip-link"
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/#home"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Skip to selected work"
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/App.tsx",
+        "line": 12
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "state",
+            "path": "section",
+            "equals": "#work"
+          },
+          {
+            "kind": "state",
+            "path": "failedResources",
+            "equals": 0
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 2400,
+      "page": "/#home",
+      "endPage": "/#work"
+    }
+  ],
+  "startPath": "/",
+  "intent": "desk Skills reveals \"#skills\"",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/#work"
+    }
+  ],
+  "author": {
+    "agent": "codex-mcp-client"
+  },
+  "intentId": "flow:drive-desk-skills-reveals-skills"
+}

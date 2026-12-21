@@ -1,0 +1,94 @@
+{
+  "version": 2,
+  "name": "selected_work_and_accordion",
+  "projectId": "abdul-mueez-portfolio-dee67da1",
+  "createdAt": 1795444834508,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "tab",
+        "name": "CNCF Peshawar",
+        "within": [
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/SelectedWork/SelectedWork.tsx",
+        "line": 70
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "link",
+              "text": "Visit platform"
+            }
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "page": "/"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "LeadMap",
+        "within": [
+          "region"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/SelectedWork/SelectedWork.tsx",
+        "line": 191
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "LeadMap adds contact details to Google Places listings and ranks businesses using rules you choose.",
+            "visible": true
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "page": "/"
+    }
+  ],
+  "startPath": "/",
+  "intent": "Visitors can open the CNCF Peshawar project and expand the LeadMap description",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "author": {
+    "agent": "antigravity-client"
+  },
+  "intentId": "flow:selected_work_and_accordion"
+}

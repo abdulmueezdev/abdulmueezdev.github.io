@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "origin": "failed-assert",
+  "expected": "text \"SIGNAL TRANSMITTED\" AND text \"qa@example.com\" AND POST formsubmit.co → 200 AND console AND not text \"Activate Form\" AND not text \"activation\" AND not text \"65%\"",
+  "observed": "formsubmit.co responded 0 (expected 200)",
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "testid",
+        "value": "",
+        "source": {
+          "file": "src/components/Contact/ContactModalPage.tsx",
+          "line": 417,
+          "column": 16
+        }
+      },
+      "action": "click"
+    }
+  ],
+  "id": "1797881741659-click-a616c100",
+  "createdAt": 1797881741659,
+  "seen": 1,
+  "lastSeenAt": 1797881741659
+}

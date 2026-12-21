@@ -1,0 +1,317 @@
+{
+  "intents": {
+    "inline:clicking-ai-agent-capability-expands-its-details-1ac81b80": {
+      "binding": {
+        "contains": "State Machines",
+        "kind": "text"
+      },
+      "declaredAt": 1795536523286,
+      "id": "inline:clicking-ai-agent-capability-expands-its-details-1ac81b80",
+      "provenBy": {
+        "at": 1795536523933,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795536523933"
+      },
+      "state": "proved",
+      "statement": "Clicking AI Agent capability expands its details displaying State Machines tag",
+      "status": "proved",
+      "subject": "skillsassets",
+      "surface": {
+        "files": [
+          "src/components/SkillsAssets/CapabilitiesShowcase.tsx"
+        ]
+      },
+      "updatedAt": 1795536523948
+    },
+    "inline:clicking-app-development-card-expands-it-reveali-79f25b71": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "05 / APP DEV",
+            "kind": "text",
+            "visible": true
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795537978772,
+      "id": "inline:clicking-app-development-card-expands-it-reveali-79f25b71",
+      "provenBy": {
+        "at": 1795537980491,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795537980491"
+      },
+      "state": "proved",
+      "statement": "Clicking App Development card expands it revealing 05 / APP DEV label",
+      "status": "proved",
+      "subject": "skillsassets",
+      "surface": {
+        "files": [
+          "src/components/SkillsAssets/HoverExpandServices.tsx"
+        ]
+      },
+      "updatedAt": 1795537980506
+    },
+    "inline:clicking-fullstack-card-expands-it-revealing-04-962c762e": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "04 / FULLSTACK",
+            "kind": "text",
+            "visible": true
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795537971300,
+      "id": "inline:clicking-fullstack-card-expands-it-revealing-04-962c762e",
+      "provenBy": {
+        "at": 1795537973020,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795537973020"
+      },
+      "state": "proved",
+      "statement": "Clicking FullStack card expands it revealing 04 / FULLSTACK label",
+      "status": "proved",
+      "subject": "skillsassets",
+      "surface": {
+        "files": [
+          "src/components/SkillsAssets/HoverExpandServices.tsx"
+        ]
+      },
+      "updatedAt": 1795537973040
+    },
+    "inline:clicking-portfolio-card-expands-it-revealing-03-fd005c4e": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "03 / PORTFOLIO",
+            "kind": "text",
+            "visible": true
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795537962713,
+      "id": "inline:clicking-portfolio-card-expands-it-revealing-03-fd005c4e",
+      "provenBy": {
+        "at": 1795537964428,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795537964428"
+      },
+      "state": "proved",
+      "statement": "Clicking Portfolio card expands it revealing 03 / PORTFOLIO label",
+      "status": "proved",
+      "subject": "skillsassets",
+      "surface": {
+        "files": [
+          "src/components/SkillsAssets/HoverExpandServices.tsx"
+        ]
+      },
+      "updatedAt": 1795537964447
+    },
+    "inline:clicking-rag-bot-card-above-retrogrid-expands-it-d24e014d": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "02 / RAG BOT",
+            "kind": "text",
+            "visible": true
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795547879389,
+      "id": "inline:clicking-rag-bot-card-above-retrogrid-expands-it-d24e014d",
+      "provenBy": {
+        "at": 1795547881928,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795547881928"
+      },
+      "state": "proved",
+      "statement": "Clicking RAG Bot card above RetroGrid expands it to reveal 02 / RAG BOT with zero console errors",
+      "status": "proved",
+      "subject": "skillsassets",
+      "surface": {
+        "files": [
+          "src/components/SkillsAssets/HoverExpandServices.tsx"
+        ]
+      },
+      "updatedAt": 1795547881971
+    },
+    "inline:clicking-rag-bot-card-expands-it-revealing-02-ra-b05fe8dc": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "02 / RAG BOT",
+            "kind": "text",
+            "visible": true
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795537955265,
+      "id": "inline:clicking-rag-bot-card-expands-it-revealing-02-ra-b05fe8dc",
+      "provenBy": {
+        "at": 1795537956940,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795537956940"
+      },
+      "state": "proved",
+      "statement": "Clicking RAG Bot card expands it revealing 02 / RAG BOT label",
+      "status": "proved",
+      "subject": "skillsassets",
+      "surface": {
+        "files": [
+          "src/components/SkillsAssets/HoverExpandServices.tsx"
+        ]
+      },
+      "updatedAt": 1795537956954
+    },
+    "inline:clicking-saas-card-expands-it-and-reveals-01-saa-f5ba5748": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "01 / SAAS",
+            "kind": "text",
+            "visible": true
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795537946524,
+      "id": "inline:clicking-saas-card-expands-it-and-reveals-01-saa-f5ba5748",
+      "provenBy": {
+        "at": 1795537948316,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795537948316"
+      },
+      "state": "proved",
+      "statement": "Clicking SAAS card expands it and reveals 01 / SAAS label",
+      "status": "proved",
+      "subject": "skillsassets",
+      "surface": {
+        "files": [
+          "src/components/SkillsAssets/HoverExpandServices.tsx"
+        ]
+      },
+      "updatedAt": 1795537948332
+    },
+    "inline:clicking-voice-agents-card-expands-it-revealing-68d3bc35": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "06 / VOICE AGENTS",
+            "kind": "text",
+            "visible": true
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795537993767,
+      "id": "inline:clicking-voice-agents-card-expands-it-revealing-68d3bc35",
+      "provenBy": {
+        "at": 1795537995485,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_act_and_wait:1795537995485"
+      },
+      "state": "proved",
+      "statement": "Clicking Voice Agents card expands it revealing 06 / VOICE AGENTS label",
+      "status": "proved",
+      "subject": "skillsassets",
+      "surface": {
+        "files": [
+          "src/components/SkillsAssets/HoverExpandServices.tsx"
+        ]
+      },
+      "updatedAt": 1795537995513
+    },
+    "inline:techglobe-postgresql-button-and-expanded-rag-bot-3f221978": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "name": "PostgreSQL — Database: Relational SQL engine with ACID guarantees & pgvector.",
+              "role": "button"
+            }
+          },
+          {
+            "contains": "02 / RAG BOT",
+            "kind": "text",
+            "visible": true
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1795547895372,
+      "id": "inline:techglobe-postgresql-button-and-expanded-rag-bot-3f221978",
+      "provenBy": {
+        "at": 1795547895545,
+        "grade": "presence",
+        "runId": "drive-171c24e818f63584",
+        "verdictId": "reticle_assert:1795547895545"
+      },
+      "state": "proved",
+      "statement": "TechGlobe PostgreSQL button and expanded RAG Bot badge render cleanly above RetroGrid with zero console errors",
+      "status": "proved",
+      "subject": "skillsassets",
+      "surface": {
+        "files": [
+          "src/components/SkillsAssets/HoverExpandServices.tsx"
+        ]
+      },
+      "updatedAt": 1795547895566
+    }
+  },
+  "subject": "skillsassets",
+  "version": 1
+}

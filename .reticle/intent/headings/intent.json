@@ -1,0 +1,134 @@
+{
+  "intents": {
+    "inline:desk-initial-render-has-one-main-heading-correct-f2256197": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": 1,
+            "kind": "state",
+            "path": "headings"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "failedResources"
+          },
+          {
+            "equals": "Abdul Mueez | Web Developer",
+            "kind": "state",
+            "path": "title"
+          },
+          {
+            "equals": "https://abdulmueezdev.github.io/",
+            "kind": "state",
+            "path": "canonical"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Switch signal to terrain",
+              "role": "button"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Abdul Mueez",
+              "role": "heading"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797863754382,
+      "id": "inline:desk-initial-render-has-one-main-heading-correct-f2256197",
+      "provenBy": {
+        "at": 1797880445460,
+        "grade": "state",
+        "runId": "drive-a0523af210f5fbaf",
+        "verdictId": "reticle_act_and_wait:1797880445460"
+      },
+      "state": "proved",
+      "statement": "desk initial render has one main heading, correct identity, canonical URL and zero HTTP failures",
+      "status": "proved",
+      "subject": "headings",
+      "surface": {
+        "files": [
+          "src/components/CRTMonitor/CRTMonitor.tsx"
+        ]
+      },
+      "updatedAt": 1797880445511
+    },
+    "inline:mob-initial-render-has-one-main-heading-correct-93956b5e": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "equals": 1,
+            "kind": "state",
+            "path": "headings"
+          },
+          {
+            "equals": 0,
+            "kind": "state",
+            "path": "failedResources"
+          },
+          {
+            "equals": "Abdul Mueez | Web Developer",
+            "kind": "state",
+            "path": "title"
+          },
+          {
+            "equals": "https://abdulmueezdev.github.io/",
+            "kind": "state",
+            "path": "canonical"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Switch signal to terrain",
+              "role": "button"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Abdul Mueez",
+              "role": "heading"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "console",
+            "level": "error"
+          }
+        ]
+      },
+      "declaredAt": 1797863755731,
+      "id": "inline:mob-initial-render-has-one-main-heading-correct-93956b5e",
+      "provenBy": {
+        "at": 1797880385080,
+        "grade": "state",
+        "runId": "drive-7ac96f669c044094",
+        "verdictId": "reticle_act_and_wait:1797880385080"
+      },
+      "state": "proved",
+      "statement": "mob initial render has one main heading, correct identity, canonical URL and zero HTTP failures",
+      "status": "proved",
+      "subject": "headings",
+      "surface": {
+        "files": [
+          "src/components/CRTMonitor/CRTMonitor.tsx"
+        ]
+      },
+      "updatedAt": 1797880385355
+    }
+  },
+  "subject": "headings",
+  "version": 1
+}

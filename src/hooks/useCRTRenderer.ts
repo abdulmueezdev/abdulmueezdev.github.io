@@ -3,7 +3,6 @@ import { useEffect, useRef, useCallback, useState } from 'react'
 const SCREEN_PAPER = '#101211'
 const SCREEN_W = 500
 const SCREEN_H = 320
-const AUTO_SWITCH_MS = 60_000
 const FRAME_INTERVAL_MS = 1000 / 24
 
 function ridgeHeight(x: number, z: number, phase: number): number {
@@ -89,13 +88,13 @@ export function useCRTRenderer() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [waveform, setWaveform] = useState(false)
   const syncRef = useRef<() => void>(() => {})
-  const resetAutoSwitchRef = useRef<() => void>(() => {})
   const stateRef = useRef({
     width: 0,
     height: 0,
     frame: 0,
     lastDraw: 0,
     elapsed: 0,
+    animateUntil: 0,
     visible: true,
     waveform: false,
     mounted: false,
@@ -121,11 +120,10 @@ export function useCRTRenderer() {
     const s = stateRef.current
     s.mounted = true
     const motionPref = matchMedia('(prefers-reduced-motion: reduce)')
-    let autoTimerId: number | null = null
 
     function animate(time: number) {
       s.frame = 0
-      if (!s.mounted || !s.visible || document.hidden || motionPref.matches) return
+      if (time > s.animateUntil || !s.mounted || !s.visible || document.hidden || motionPref.matches) return
       if (!s.lastDraw || time - s.lastDraw >= FRAME_INTERVAL_MS) {
         if (s.lastDraw) s.elapsed += Math.min(time - s.lastDraw, 80)
         s.lastDraw = time
@@ -142,43 +140,17 @@ export function useCRTRenderer() {
       s.lastDraw = 0
       if (!s.mounted || !s.visible || document.hidden) return
       draw()
-      if (!motionPref.matches) {
+      if (!motionPref.matches && performance.now() < s.animateUntil) {
         s.frame = requestAnimationFrame(animate)
       }
     }
-    syncRef.current = sync
-
-    function stopAutoSwitch() {
-      if (autoTimerId !== null) {
-        window.clearInterval(autoTimerId)
-        autoTimerId = null
-      }
-    }
-
-    function resetAutoSwitch() {
-      stopAutoSwitch()
-      if (!s.mounted || motionPref.matches) return
-      autoTimerId = window.setInterval(() => {
-        if (!s.mounted || motionPref.matches) return
-        const nextWaveform = !s.waveform
-        s.waveform = nextWaveform
-        setWaveform(nextWaveform)
-        if (s.visible && !document.hidden) {
-          draw()
-          if (!s.frame) sync()
-        }
-      }, AUTO_SWITCH_MS)
-    }
-    resetAutoSwitchRef.current = resetAutoSwitch
-
-    function handleMotionOrVisibilityChange() {
+    function play() {
+      s.animateUntil = performance.now() + 1800
       sync()
-      if (motionPref.matches) {
-        stopAutoSwitch()
-      } else if (autoTimerId === null) {
-        resetAutoSwitch()
-      }
     }
+    syncRef.current = play
+    const monitor = canvas.closest('.hero-monitor')
+    monitor?.addEventListener('pointerenter', play)
 
     function resize() {
       if (!canvas) return
@@ -199,6 +171,7 @@ export function useCRTRenderer() {
     }
 
     const io = new IntersectionObserver(([entry]) => {
+      if (s.visible === entry.isIntersecting) return
       s.visible = entry.isIntersecting
       sync()
     })
@@ -207,23 +180,21 @@ export function useCRTRenderer() {
     const ro = new ResizeObserver(resize)
     ro.observe(canvas)
 
-    motionPref.addEventListener('change', handleMotionOrVisibilityChange)
+    motionPref.addEventListener('change', sync)
     document.addEventListener('visibilitychange', sync)
 
     resize()
-    sync()
-    resetAutoSwitch()
 
     return () => {
+      monitor?.removeEventListener('pointerenter', play)
       s.mounted = false
-      stopAutoSwitch()
       if (s.frame) {
         cancelAnimationFrame(s.frame)
         s.frame = 0
       }
       io.disconnect()
       ro.disconnect()
-      motionPref.removeEventListener('change', handleMotionOrVisibilityChange)
+      motionPref.removeEventListener('change', sync)
       document.removeEventListener('visibilitychange', sync)
     }
   }, [draw])
@@ -234,7 +205,6 @@ export function useCRTRenderer() {
     s.waveform = nextWaveform
     setWaveform(nextWaveform)
     syncRef.current()
-    resetAutoSwitchRef.current()
     return nextWaveform
   }, [])
 

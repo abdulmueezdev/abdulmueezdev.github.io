@@ -1,0 +1,237 @@
+{
+  "version": 2,
+  "name": "drive-clicking-say-hello-opens-contact-dialog-with-sak",
+  "projectId": "abdul-mueez-portfolio-dee67da1",
+  "createdAt": 1795610621873,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Say hello"
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Contact/Contact.tsx",
+        "line": 211
+      },
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "textbox",
+              "name": "Name"
+            }
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      },
+      "timeoutMs": 10000,
+      "page": "/"
+    },
+    {
+      "tool": "reticle_act_sequence",
+      "anchor": {
+        "kind": "role",
+        "role": "textbox",
+        "name": "Name",
+        "within": [
+          "dialog"
+        ]
+      },
+      "steps": [
+        {
+          "tool": "reticle_act",
+          "anchor": {
+            "kind": "role",
+            "role": "textbox",
+            "name": "Name",
+            "within": [
+              "dialog"
+            ]
+          },
+          "args": {
+            "value": "Portfolio QA"
+          },
+          "action": "fill",
+          "source": {
+            "file": "src/components/Contact/ContactModalPage.tsx",
+            "line": 607
+          }
+        },
+        {
+          "tool": "reticle_act",
+          "anchor": {
+            "kind": "role",
+            "role": "textbox",
+            "name": "Email",
+            "within": [
+              "dialog"
+            ]
+          },
+          "args": {
+            "value": "qa@example.com"
+          },
+          "action": "fill",
+          "source": {
+            "file": "src/components/Contact/ContactModalPage.tsx",
+            "line": 648
+          }
+        },
+        {
+          "tool": "reticle_act",
+          "anchor": {
+            "kind": "role",
+            "role": "textbox",
+            "name": "Message",
+            "within": [
+              "dialog"
+            ]
+          },
+          "args": {
+            "value": "Portfolio contact form verification. No reply needed."
+          },
+          "action": "fill",
+          "source": {
+            "file": "src/components/Contact/ContactModalPage.tsx",
+            "line": 689
+          }
+        }
+      ],
+      "timeoutMs": 8000,
+      "page": "/",
+      "source": {
+        "file": "src/components/Contact/ContactModalPage.tsx",
+        "line": 607
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Send Message",
+        "within": [
+          "dialog"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "source": {
+        "file": "src/components/Contact/ContactModalPage.tsx",
+        "line": 726
+      },
+      "timeoutMs": 19000,
+      "page": "/",
+      "writes": true,
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "net",
+            "method": "POST",
+            "urlContains": "formsubmit.co/ajax/abdulmueezshahid550@gmail.com",
+            "status": 200
+          },
+          {
+            "kind": "text",
+            "contains": "SIGNAL TRANSMITTED",
+            "visible": true
+          },
+          {
+            "kind": "text",
+            "contains": "qa@example.com",
+            "visible": true
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "SEND ANOTHER"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "BACK TO PORTFOLIO"
+            }
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "text",
+              "contains": "Activate Form",
+              "visible": true,
+              "ignoreCase": true
+            }
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "text",
+              "contains": "activation",
+              "visible": true,
+              "ignoreCase": true
+            }
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "text",
+              "contains": "65%",
+              "visible": true,
+              "ignoreCase": true
+            }
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "text",
+              "contains": "Open in Email Client",
+              "visible": true,
+              "ignoreCase": true
+            }
+          },
+          {
+            "kind": "console",
+            "level": "error",
+            "absent": true
+          }
+        ]
+      }
+    }
+  ],
+  "startPath": "/",
+  "intent": "Only a confirmed FormSubmit request displays the sender, confirmation and both actions without setup instructions",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "author": {
+    "agent": "reticle-cli"
+  },
+  "intentId": "flow:drive-clicking-say-hello-opens-contact-dialog-with-sak"
+}

@@ -1,0 +1,87 @@
+{
+  "version": 2,
+  "name": "drive-a-dialog-appears-then-a-dialog-does-not-happen",
+  "projectId": "abdul-mueez-portfolio-dee67da1",
+  "createdAt": 1795649810970,
+  "steps": [
+    {
+      "tool": "reticle_act_sequence",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Say hello"
+      },
+      "steps": [
+        {
+          "tool": "reticle_act",
+          "anchor": {
+            "kind": "role",
+            "role": "button",
+            "name": "Say hello"
+          },
+          "args": {},
+          "action": "click",
+          "source": {
+            "file": "src/components/Contact/Contact.tsx",
+            "line": 264
+          },
+          "expect": {
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            }
+          }
+        },
+        {
+          "tool": "reticle_act",
+          "anchor": {
+            "kind": "role",
+            "role": "button",
+            "name": "Close contact form",
+            "within": [
+              "dialog"
+            ]
+          },
+          "args": {},
+          "action": "click",
+          "source": {
+            "file": "src/components/Contact/ContactModalPage.tsx",
+            "line": 467
+          },
+          "expect": {
+            "kind": "not",
+            "predicate": {
+              "kind": "element",
+              "query": {
+                "role": "dialog"
+              }
+            }
+          }
+        }
+      ],
+      "page": "/",
+      "source": {
+        "file": "src/components/Contact/Contact.tsx",
+        "line": 264
+      }
+    }
+  ],
+  "startPath": "/",
+  "intent": "A dialog appears, then a dialog does not happen",
+  "intentDerived": true,
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "author": {
+    "agent": "antigravity-client"
+  }
+}
