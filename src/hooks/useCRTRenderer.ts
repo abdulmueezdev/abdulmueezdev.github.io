@@ -6,9 +6,9 @@ const SCREEN_H = 320
 const FRAME_INTERVAL_MS = 1000 / 24
 const SCENE_MS = 60_000
 
-function ridgeHeight(x: number, z: number, phase: number): number {
-  const ridge = Math.abs(x + 0.38 - z * 0.95 + 0.10 * Math.sin(z * 9 + phase))
-  const shoulder = Math.abs(x - 0.29 + z * 0.35 + 0.07 * Math.cos(z * 10))
+function ridgeHeight(x: number, z: number, phase: number, ridgeOffset: number, shoulderOffset: number): number {
+  const ridge = Math.abs(x + 0.38 - z * 0.95 + ridgeOffset)
+  const shoulder = Math.abs(x - 0.29 + z * 0.35 + shoulderOffset)
   const peak = Math.max(0, 1 - ridge * 2.35) * Math.exp(-((z - 0.39) ** 2) * 16)
   const spur = Math.max(0, 1 - shoulder * 3.5) * Math.exp(-((z - 0.55) ** 2) * 18)
   const detail =
@@ -30,11 +30,13 @@ function drawTerrain(ctx: CanvasRenderingContext2D, phase: number) {
     const baseline = 150 + z * 132
     const span = 161 + z * 57
     const center = 264 - z * 26
+    const ridgeOffset = 0.10 * Math.sin(z * 9 + phase)
+    const shoulderOffset = 0.07 * Math.cos(z * 10)
     const contour = new Path2D()
     for (let s = 0; s <= samples; s++) {
       const x = (s / samples) * 2 - 1
       const px = center + x * span
-      const py = baseline + x * (12 - z * 7) - ridgeHeight(x, z, phase) * 140
+      const py = baseline + x * (12 - z * 7) - ridgeHeight(x, z, phase, ridgeOffset, shoulderOffset) * 140
       s === 0 ? contour.moveTo(px, py) : contour.lineTo(px, py)
     }
     const surface = new Path2D(contour)
