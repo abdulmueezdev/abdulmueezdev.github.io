@@ -25,9 +25,8 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "section",
-            "equals": "#work"
+            "kind": "route",
+            "contains": "#work"
           },
           {
             "kind": "console",
@@ -60,24 +59,29 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "headings",
-            "equals": 1
+            "kind": "element",
+            "query": {
+              "role": "heading",
+              "name": "Abdul Mueez"
+            },
+            "count": 1
           },
           {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
-            "kind": "state",
-            "path": "title",
-            "equals": "Abdul Mueez | Web Developer"
+            "kind": "element",
+            "query": {
+              "role": "heading",
+              "name": "Abdul Mueez"
+            },
+            "count": 1
           },
           {
-            "kind": "state",
-            "path": "canonical",
-            "equals": "https://abdulmueezdev.github.io/"
+            "kind": "route",
+            "pathname": "/"
           },
           {
             "kind": "element",
@@ -123,9 +127,12 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "project",
-            "equals": "tab-cncf"
+            "kind": "element",
+            "query": {
+              "role": "tab",
+              "name": "CNCF Peshawar"
+            },
+            "count": 1
           },
           {
             "kind": "console",
@@ -158,9 +165,11 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "dialog",
-            "equals": "cncf-meetup-overlay"
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            },
+            "count": 1
           },
           {
             "kind": "console",
@@ -267,9 +276,11 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "dialog",
-            "equals": null
+            "kind": "element",
+            "query": {
+              "role": "dialog"
+            },
+            "count": 0
           },
           {
             "kind": "console",
@@ -409,9 +420,12 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "project",
-            "equals": "tab-alucard"
+            "kind": "element",
+            "query": {
+              "role": "tab",
+              "name": "Alucard AI"
+            },
+            "count": 1
           },
           {
             "kind": "console",

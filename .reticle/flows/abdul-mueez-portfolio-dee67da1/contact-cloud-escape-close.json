@@ -1,0 +1,74 @@
+{
+  "version": 2,
+  "name": "contact-cloud-escape-close",
+  "createdAt": 1797905807643,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Say hello"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "element",
+        "query": {
+          "role": "dialog",
+          "name": "Send a Signal"
+        }
+      },
+      "timeoutMs": 5000,
+      "page": "/",
+      "source": {
+        "file": "src/components/Contact/Contact.tsx",
+        "line": 39
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "document"
+      },
+      "args": {
+        "text": "Escape"
+      },
+      "action": "press",
+      "expect": {
+        "kind": "element",
+        "query": {
+          "role": "dialog",
+          "name": "Send a Signal"
+        },
+        "absent": true
+      },
+      "timeoutMs": 5000,
+      "page": "/",
+      "source": {
+        "file": "src/components/Contact/ContactModalPage.tsx",
+        "line": 73
+      }
+    }
+  ],
+  "startPath": "/",
+  "startLang": "en",
+  "intent": "Visitors can open the local cloud transition and close Contact with Escape and its circular reveal.",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "author": {
+    "agent": "codex-mcp-client"
+  },
+  "intentId": "flow:contact-cloud-escape-close"
+}

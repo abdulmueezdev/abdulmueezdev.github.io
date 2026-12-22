@@ -25,9 +25,8 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "section",
-            "equals": "#profile"
+            "kind": "route",
+            "contains": "#profile"
           },
           {
             "kind": "console",

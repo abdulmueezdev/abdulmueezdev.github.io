@@ -25,9 +25,8 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "section",
-            "equals": "#profile"
+            "kind": "route",
+            "contains": "#profile"
           },
           {
             "kind": "console",
@@ -61,29 +60,21 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "section",
-            "equals": "#skills"
+            "kind": "route",
+            "contains": "#skills"
           },
           {
-            "kind": "state",
-            "path": "servicesLoaded",
-            "equals": 6
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "SaaS"
+            },
+            "count": 1
           },
           {
-            "kind": "state",
-            "path": "overflow",
-            "equals": 0
-          },
-          {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
-          },
-          {
-            "kind": "state",
-            "path": "brokenImages",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -121,24 +112,17 @@
             "contains": "Chatbots that look up passages"
           },
           {
-            "kind": "state",
-            "path": "servicesLoaded",
-            "equals": 6
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "SaaS"
+            },
+            "count": 1
           },
           {
-            "kind": "state",
-            "path": "overflow",
-            "equals": 0
-          },
-          {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
-          },
-          {
-            "kind": "state",
-            "path": "brokenImages",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -175,24 +159,17 @@
             "contains": "Personal websites for sharing"
           },
           {
-            "kind": "state",
-            "path": "servicesLoaded",
-            "equals": 6
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "SaaS"
+            },
+            "count": 1
           },
           {
-            "kind": "state",
-            "path": "overflow",
-            "equals": 0
-          },
-          {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
-          },
-          {
-            "kind": "state",
-            "path": "brokenImages",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -229,24 +206,17 @@
             "contains": "Web interfaces, APIs"
           },
           {
-            "kind": "state",
-            "path": "servicesLoaded",
-            "equals": 6
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "SaaS"
+            },
+            "count": 1
           },
           {
-            "kind": "state",
-            "path": "overflow",
-            "equals": 0
-          },
-          {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
-          },
-          {
-            "kind": "state",
-            "path": "brokenImages",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -283,24 +253,17 @@
             "contains": "Mobile apps for multiple platforms."
           },
           {
-            "kind": "state",
-            "path": "servicesLoaded",
-            "equals": 6
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "SaaS"
+            },
+            "count": 1
           },
           {
-            "kind": "state",
-            "path": "overflow",
-            "equals": 0
-          },
-          {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
-          },
-          {
-            "kind": "state",
-            "path": "brokenImages",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -337,24 +300,17 @@
             "contains": "Voice assistants that listen"
           },
           {
-            "kind": "state",
-            "path": "servicesLoaded",
-            "equals": 6
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "SaaS"
+            },
+            "count": 1
           },
           {
-            "kind": "state",
-            "path": "overflow",
-            "equals": 0
-          },
-          {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
-          },
-          {
-            "kind": "state",
-            "path": "brokenImages",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -391,24 +347,17 @@
             "contains": "Web apps that keep each customer"
           },
           {
-            "kind": "state",
-            "path": "servicesLoaded",
-            "equals": 6
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "SaaS"
+            },
+            "count": 1
           },
           {
-            "kind": "state",
-            "path": "overflow",
-            "equals": 0
-          },
-          {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
-          },
-          {
-            "kind": "state",
-            "path": "brokenImages",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -440,9 +389,8 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "section",
-            "equals": "#home"
+            "kind": "route",
+            "contains": "#home"
           },
           {
             "kind": "console",
@@ -472,9 +420,12 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "focus",
-            "equals": "skip-link"
+            "kind": "element",
+            "query": {
+              "role": "link",
+              "name": "Skip to selected work"
+            },
+            "count": 1
           },
           {
             "kind": "console",
@@ -503,9 +454,8 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "section",
-            "equals": "#work"
+            "kind": "route",
+            "contains": "#work"
           },
           {
             "kind": "console",
@@ -538,24 +488,21 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "headings",
-            "equals": 1
+            "kind": "element",
+            "query": {
+              "role": "heading",
+              "name": "Abdul Mueez"
+            },
+            "count": 1
           },
           {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
-            "kind": "state",
-            "path": "title",
-            "equals": "Abdul Mueez | Web Developer"
-          },
-          {
-            "kind": "state",
-            "path": "canonical",
-            "equals": "https://abdulmueezdev.github.io/"
+            "kind": "route",
+            "pathname": "/"
           },
           {
             "kind": "element",

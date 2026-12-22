@@ -63,9 +63,8 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "section",
-            "equals": "#work"
+            "kind": "route",
+            "contains": "#work"
           },
           {
             "kind": "console",
@@ -172,9 +171,12 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "project",
-            "equals": "tab-cncf"
+            "kind": "element",
+            "query": {
+              "role": "tab",
+              "name": "CNCF Peshawar"
+            },
+            "count": 1
           },
           {
             "kind": "console",

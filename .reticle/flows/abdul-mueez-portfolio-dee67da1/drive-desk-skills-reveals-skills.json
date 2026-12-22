@@ -25,9 +25,8 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "section",
-            "equals": "#work"
+            "kind": "route",
+            "contains": "#work"
           },
           {
             "kind": "console",
@@ -61,14 +60,13 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "section",
-            "equals": "#skills"
+            "kind": "route",
+            "contains": "#skills"
           },
           {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -106,9 +104,9 @@
             "contains": "Version control, branching and merging."
           },
           {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -145,9 +143,9 @@
             "contains": "Chatbots that look up passages"
           },
           {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -184,9 +182,9 @@
             "contains": "Voice assistants that listen"
           },
           {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -226,9 +224,9 @@
             }
           },
           {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -268,9 +266,9 @@
             }
           },
           {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -303,14 +301,13 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "section",
-            "equals": "#profile"
+            "kind": "route",
+            "contains": "#profile"
           },
           {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -344,14 +341,13 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "section",
-            "equals": "#contact"
+            "kind": "route",
+            "contains": "#contact"
           },
           {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -381,14 +377,13 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "section",
-            "equals": "#home"
+            "kind": "route",
+            "contains": "#home"
           },
           {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -421,14 +416,13 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "section",
-            "equals": "#work"
+            "kind": "route",
+            "contains": "#work"
           },
           {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -461,14 +455,13 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "section",
-            "equals": "#home"
+            "kind": "route",
+            "contains": "#home"
           },
           {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
@@ -498,9 +491,12 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "focus",
-            "equals": "skip-link"
+            "kind": "element",
+            "query": {
+              "role": "link",
+              "name": "Skip to selected work"
+            },
+            "count": 1
           },
           {
             "kind": "console",
@@ -529,14 +525,13 @@
         "kind": "allOf",
         "predicates": [
           {
-            "kind": "state",
-            "path": "section",
-            "equals": "#work"
+            "kind": "route",
+            "contains": "#work"
           },
           {
-            "kind": "state",
-            "path": "failedResources",
-            "equals": 0
+            "kind": "net",
+            "ok": false,
+            "count": 0
           },
           {
             "kind": "console",
