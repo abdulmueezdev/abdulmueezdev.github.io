@@ -58,7 +58,6 @@ export function TechGlobe() {
   }, [])
   const isHoveredRef = useRef(false)
   const [activeId, setActiveId] = useState<string | null>(null)
-  const [isVisible, setIsVisible] = useState(false)
 
   const rotRef = useRef({
     rx: 0.15,
@@ -68,45 +67,42 @@ export function TechGlobe() {
     isDragging: false,
     lastX: 0,
     lastY: 0,
+    lastMoveTime: 0,
   })
 
+  // Direct DOM transform writes via refs keep projection outside React rendering.
   useEffect(() => {
+    if (grid || paused) return
     const el = containerRef.current
     if (!el) return
 
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        setIsVisible(entry.isIntersecting)
-      },
-      { rootMargin: matchMedia('(max-width: 700px)').matches ? '0px' : '100px' },
-    )
-
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-
-  // Direct DOM transform writes via refs avoid 60fps React reconciliation
-  useEffect(() => {
-    if (!isVisible || grid || paused) return
-
     let animationFrameId = 0
-    let lastFrame = 0
-    const updateProjection = (now: number) => {
-      if (document.hidden) return
-      if (now - lastFrame < 1000 / 30) {
+    let lastFrame: number | null = null
+    let isVisible = false
+    const sync = () => {
+      if (document.hidden || !isVisible) {
+        if (animationFrameId) cancelAnimationFrame(animationFrameId)
+        animationFrameId = 0
+        lastFrame = null
+      } else if (!animationFrameId) {
         animationFrameId = requestAnimationFrame(updateProjection)
-        return
       }
+    }
+    const updateProjection = (now: number) => {
+      animationFrameId = 0
+      if (document.hidden || !isVisible) return
+      const deltaTime = Math.min(lastFrame === null ? 1000 / 60 : now - lastFrame, 32)
+      const frameScale = deltaTime / (1000 / 60)
       lastFrame = now
 
       const rot = rotRef.current
       if (!rot.isDragging) {
         const speedMultiplier = isHoveredRef.current ? 0 : 1
-        rot.rx += rot.vx * speedMultiplier
-        rot.ry += rot.vy * speedMultiplier
+        rot.rx += rot.vx * speedMultiplier * frameScale
+        rot.ry += rot.vy * speedMultiplier * frameScale
 
-        rot.vx *= 0.96
-        rot.vy *= 0.96
+        rot.vx *= Math.pow(0.96, frameScale)
+        rot.vy *= Math.pow(0.96, frameScale)
         if (Math.abs(rot.vx) < 0.001) rot.vx = 0.0012
         if (Math.abs(rot.vy) < 0.0015) rot.vy = 0.0025
       }
@@ -131,17 +127,18 @@ export function TechGlobe() {
       animationFrameId = requestAnimationFrame(updateProjection)
     }
 
-    const sync = () => {
-      cancelAnimationFrame(animationFrameId)
-      if (!document.hidden) animationFrameId = requestAnimationFrame(updateProjection)
-    }
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting
+      sync()
+    }, { rootMargin: matchMedia('(max-width: 700px)').matches ? '0px' : '100px' })
+    observer.observe(el)
     document.addEventListener('visibilitychange', sync)
-    sync()
     return () => {
       cancelAnimationFrame(animationFrameId)
+      observer.disconnect()
       document.removeEventListener('visibilitychange', sync)
     }
-  }, [grid, isVisible, paused])
+  }, [grid, paused])
 
   const handlePointerDown = useCallback((e: React.PointerEvent) => {
     const rot = rotRef.current
@@ -149,6 +146,7 @@ export function TechGlobe() {
     rot.isDragging = true
     rot.lastX = e.clientX
     rot.lastY = e.clientY
+    rot.lastMoveTime = e.timeStamp
     try {
       e.currentTarget.setPointerCapture(e.pointerId)
     } catch {}
@@ -160,15 +158,17 @@ export function TechGlobe() {
 
     const dx = e.clientX - rot.lastX
     const dy = e.clientY - rot.lastY
+    const moveScale = Math.max(0.25, Math.min(32 / (1000 / 60), (e.timeStamp - rot.lastMoveTime) / (1000 / 60)))
 
     rot.ry += dx * 0.007
     rot.rx -= dy * 0.007
 
-    rot.vy = dx * 0.004
-    rot.vx = -dy * 0.004
+    rot.vy = dx * 0.004 / moveScale
+    rot.vx = -dy * 0.004 / moveScale
 
     rot.lastX = e.clientX
     rot.lastY = e.clientY
+    rot.lastMoveTime = e.timeStamp
   }, [])
 
   const handlePointerUp = useCallback((e: React.PointerEvent) => {
