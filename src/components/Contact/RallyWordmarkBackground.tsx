@@ -164,7 +164,7 @@ const HELLO_GLYPHS: GlyphDef[] = [
 
 function buildWordmarkLayout(width: number, height: number): { glyphs: GlyphState[]; strokeWidth: number; bodyTopY: number; bodyBottomY: number } {
   const targetWidth = Math.min(width * 0.88, 1280)
-  const targetHeight = Math.min(height * 0.34, targetWidth * 0.28)
+  const targetHeight = Math.min(window.innerHeight * 0.30, targetWidth * 0.28)
   const totalUnitWidth = HELLO_GLYPHS.reduce((acc, g) => acc + g.widthRatio, 0) + 0.08 * (HELLO_GLYPHS.length - 1)
   const scaleH = targetHeight
   const scaleW = targetWidth / totalUnitWidth
@@ -332,15 +332,15 @@ export function RallyWordmarkBackground({ isOpen, reduceMotion, overlayRef }: Ra
 
     syncCanvasSize()
     if (reduceMotion || matchMedia('(pointer: coarse)').matches) {
-      ball.x = width * 0.52
-      ball.y = Math.max(ball.r + 24, height * 0.22)
-      drawFrame()
-      const resizeObs = new ResizeObserver(() => {
+      const drawStatic = () => {
         syncCanvasSize()
-        ball.x = width * 0.52
-        ball.y = Math.max(ball.r + 24, height * 0.22)
+        const lastGlyph = layout.glyphs[layout.glyphs.length - 1]
+        ball.x = lastGlyph.center.x
+        ball.y = layout.bodyTopY
         drawFrame()
-      })
+      }
+      drawStatic()
+      const resizeObs = new ResizeObserver(drawStatic)
       resizeObs.observe(container)
       return () => resizeObs.disconnect()
     }

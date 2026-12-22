@@ -1,9 +1,14 @@
+import { createPortal } from 'react-dom'
 import { useState, useCallback, lazy, Suspense } from 'react'
 import '../../styles/contact-page.css'
+
+const CustomCursor = lazy(() => import('../ui/CustomCursor'))
+const canHover = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches
 
 const ContactModalPage = lazy(() => import('./ContactModalPage'))
 
 export function Contact() {
+  const cursor = canHover && <Suspense fallback={null}><CustomCursor /></Suspense>
   const [copyStatus, setCopyStatus] = useState('')
   const [isContactOpen, setIsContactOpen] = useState(false)
 
@@ -63,8 +68,9 @@ export function Contact() {
         </div>
       </div>
 
+      {!isContactOpen && createPortal(cursor, document.body)}
       <Suspense fallback={<p role="status">Opening contact form…</p>}>
-        {isContactOpen && <ContactModalPage onClose={() => setIsContactOpen(false)} />}
+        {isContactOpen && <ContactModalPage onClose={() => setIsContactOpen(false)}>{cursor}</ContactModalPage>}
       </Suspense>
     </footer>
   )

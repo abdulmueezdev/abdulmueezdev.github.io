@@ -53,7 +53,9 @@ export default function CustomCursor() {
       const target = e.target
       if (target instanceof Element) {
         const themeElement = target.closest('[data-cursor-theme]')
-        if (themeElement) {
+        if (target.closest('.contact-page-overlay')) {
+          setTheme('light')
+        } else if (themeElement) {
           const cursorTheme = themeElement.getAttribute('data-cursor-theme')
 
           setTheme(cursorTheme === 'dark' || cursorTheme === 'light' ? 'dark' : 'light')

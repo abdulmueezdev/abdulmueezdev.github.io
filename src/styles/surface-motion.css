@@ -79,5 +79,13 @@
 }
 
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .contact-page-overlay:has(.skiper61-cursor-container),
+  .contact-page-overlay:has(.skiper61-cursor-container) :is(*, button, input, textarea, a) {
+    cursor: none !important;
+  }
+  .contact-page-overlay:has(.sakuga-submit-btn:hover, .sakuga-action-secondary:first-child:hover, .contact-close-btn:hover) .skiper61-spring-dot {
+    background: white;
+    border-color: white;
+  }
   body:has(.skiper61-cursor-container) :is(main,footer,main *,footer *) {cursor:none}
 }

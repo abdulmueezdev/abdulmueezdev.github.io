@@ -73,3 +73,9 @@ npm run build passed including tsc -b. First smoke overlapped build and failed w
 Graph located Contact and ContactModalPage. git show 0e8da40 confirmed the cloud mask and 850ms circular reveal. Giphy returned 403 pending approval, so used a local SVG cloud with a 1.4s expansion. Native dialog stays modal through close.
 
 npm run build passed including tsc -b. python /tmp/check6.py passed production Chromium at 1440×900 and 390×844 with click/tap, Escape, reduced motion, focus return and zero console/page errors. Reviewed /tmp/open{1440,390}.png and /tmp/close{1440,390}.png. Desktop close capture caught the end, mobile showed the circle. No project unit, lint or E2E scripts or tracked tests. Local Reticle skill unavailable.
+
+## TASK-7 — Contact wordmark and cursor
+
+Graph located App, Contact, ContactModalPage, RallyWordmarkBackground and CustomCursor. git show 0e8da40 confirmed transparent left column. Reserved canvas space below the form and mounted the existing spring cursor inside the modal top layer.
+
+npm run build passed including tsc -b. Chromium Playwright /tmp/check7.py passed at 1440×900 and 390×844. Reviewed /tmp/s{1440,390}.png and textarea, sakuga-submit-btn and contact-close-btn crops. Full hello, round orange field cursor, white button cursor, no boxes or console/page errors. /tmp/reduce7.py passed with validation errors at 1280×720 and 360×740, reviewed both screenshots. Combined run terminated during transition checks, standalone /tmp/regression7.py passed touch, Escape, focus return and reduced motion. No project unit, lint or E2E scripts, tracked tests or local Reticle skill available.

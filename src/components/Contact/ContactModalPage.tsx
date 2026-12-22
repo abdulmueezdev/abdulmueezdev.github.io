@@ -1,10 +1,11 @@
 import { useLenis } from 'lenis/react'
-import { useState, useLayoutEffect, useRef, type FormEvent } from 'react'
+import { useState, useLayoutEffect, useRef, type ReactNode, type FormEvent } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { closeContact } from './contactTransition'
 import { RallyWordmarkBackground } from './RallyWordmarkBackground'
 
 interface ContactModalPageProps {
+  children: ReactNode
   onClose: () => void
 }
 
@@ -85,7 +86,7 @@ function CornerWedges({ visible, reduceMotion }: { visible: boolean; reduceMotio
   )
 }
 
-export default function ContactModalPage({ onClose }: ContactModalPageProps) {
+export default function ContactModalPage({ onClose, children }: ContactModalPageProps) {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES)
   const [errors, setErrors] = useState<FormErrors>({})
   const [focusedField, setFocusedField] = useState<FieldKey | null>(null)
@@ -172,6 +173,7 @@ export default function ContactModalPage({ onClose }: ContactModalPageProps) {
         closeContact(event.currentTarget, onClose)
       }}
     >
+      {children}
       <RallyWordmarkBackground
         isOpen
         reduceMotion={shouldReduceMotion}
