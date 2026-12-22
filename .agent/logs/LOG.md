@@ -79,3 +79,9 @@ npm run build passed including tsc -b. python /tmp/check6.py passed production C
 Graph located App, Contact, ContactModalPage, RallyWordmarkBackground and CustomCursor. git show 0e8da40 confirmed transparent left column. Reserved canvas space below the form and mounted the existing spring cursor inside the modal top layer.
 
 npm run build passed including tsc -b. Chromium Playwright /tmp/check7.py passed at 1440×900 and 390×844. Reviewed /tmp/s{1440,390}.png and textarea, sakuga-submit-btn and contact-close-btn crops. Full hello, round orange field cursor, white button cursor, no boxes or console/page errors. /tmp/reduce7.py passed with validation errors at 1280×720 and 360×740, reviewed both screenshots. Combined run terminated during transition checks, standalone /tmp/regression7.py passed touch, Escape, focus return and reduced motion. No project unit, lint or E2E scripts, tracked tests or local Reticle skill available.
+
+## TASK-8 — Contact typing and progress
+
+Graph located ContactModalPage. Recovered 130ms spring and Sakuga progress/core from git show 0e8da40, mounted effects in dialog. Confirmed responses set 100% immediately with 750ms before confirmation, independent of animation events. Requests time out as unconfirmed after 30s.
+
+npm run build passed including tsc -b. python /tmp/check8.py passed production Chromium 1440×900 and 390×844. All three fields animated. Mocked rejection and reduced-motion abort showed mailto fallback, delayed success reached 77% pending then 100% and focused SIGNAL TRANSMITTED. Reviewed /tmp/{send,done}{1440,390}.png. Only expected ERR_FAILED from forced abort. No live messages sent. No project unit, lint or E2E scripts, tracked tests or local Reticle skill available.
