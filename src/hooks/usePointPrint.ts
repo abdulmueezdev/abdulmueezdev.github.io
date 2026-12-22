@@ -90,7 +90,7 @@ export function useGatherPortrait() {
     frame: 0,
     preparing: false,
     animating: false,
-    visible: true,
+    visible: false,
     painted: false,
     reducedMotion: false,
     finePointer: false,
@@ -452,7 +452,7 @@ export function useGatherPortrait() {
     let row = 0
     let count = 0
     const processRows = () => {
-      if (generation !== prepareGenerationRef.current || !s.visible || document.hidden) {
+      if (generation !== prepareGenerationRef.current || document.hidden) {
         if (generation === prepareGenerationRef.current) {
           prepareFrameRef.current = 0
           s.preparing = false
@@ -531,7 +531,7 @@ export function useGatherPortrait() {
       let index = 0
 
       const rasterize = () => {
-        if (generation !== prepareGenerationRef.current || !s.visible || document.hidden) {
+        if (generation !== prepareGenerationRef.current || document.hidden) {
           if (generation === prepareGenerationRef.current) {
             prepareFrameRef.current = 0
             s.preparing = false
@@ -607,8 +607,37 @@ export function useGatherPortrait() {
 
     let img: HTMLImageElement | null = new Image()
     img.decoding = 'async'
-    img.onload = () => {
-      if (img) prepare(img)
+    let imageReady = false
+    let decodePending = false
+    const decodePortrait = () => {
+      const image = img
+      if (!image || imageReady || decodePending) return
+      decodePending = true
+      void image.decode().then(() => {
+        if (img !== image) return
+        imageReady = true
+        prepare(image)
+      }, () => {
+        if (img !== image) return
+        decodePending = false
+        if (image.complete && image.naturalWidth) {
+          imageReady = true
+          prepare(image)
+        }
+      })
+    }
+    const loadPortrait = () => {
+      if (!img) return
+      if (!img.src) img.src = '/assets/portrait.webp'
+      decodePortrait()
+    }
+    img.onload = decodePortrait
+    let portraitIdleId: number | undefined
+    let portraitTimerId: number | undefined
+    if (typeof window.requestIdleCallback === 'function') {
+      portraitIdleId = window.requestIdleCallback(loadPortrait, { timeout: 250 })
+    } else {
+      portraitTimerId = window.setTimeout(loadPortrait, 250)
     }
 
     let touchReleaseTimer = 0
@@ -701,19 +730,13 @@ export function useGatherPortrait() {
     const io = new IntersectionObserver(([entry]) => {
       s.visible = entry.isIntersecting
       if (s.visible) {
-        if (img && !img.src) img.src = '/assets/portrait.webp'
-        if (!s.preparing && (s.count === 0 || !s.painted) && img?.naturalWidth) {
+        if (img && !img.src) loadPortrait()
+        if (!s.preparing && (s.count === 0 || !s.painted) && imageReady && img?.naturalWidth) {
           prepare(img)
         } else if (s.animating) {
           scheduleRender()
         }
       } else {
-        if (s.preparing && prepareFrameRef.current) {
-          cancelAnimationFrame(prepareFrameRef.current)
-          prepareFrameRef.current = 0
-          prepareGenerationRef.current++
-          s.preparing = false
-        }
         if (s.frame) {
           cancelAnimationFrame(s.frame)
           s.frame = 0
@@ -747,6 +770,8 @@ export function useGatherPortrait() {
     ro.observe(mount)
 
     return () => {
+      if (portraitIdleId !== undefined) window.cancelIdleCallback(portraitIdleId)
+      if (portraitTimerId !== undefined) window.clearTimeout(portraitTimerId)
       if (touchReleaseTimer) {
         window.clearTimeout(touchReleaseTimer)
         touchReleaseTimer = 0
@@ -774,6 +799,7 @@ export function useGatherPortrait() {
       prepareFrameRef.current = 0
       prepareGenerationRef.current++
       s.preparing = false
+      if (img) img.onload = null
       img = null
     }
   }, [prepare, scheduleRender, renderGather])

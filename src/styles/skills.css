@@ -175,19 +175,15 @@
 @media (prefers-reduced-motion: reduce) {
   .globe-control { transition: none; }
 }
-@media (max-width:700px), (pointer:coarse), (prefers-reduced-motion:reduce), (hover:none) {
-  .tech-icon-cloud-scene {
-    height: auto;
-    grid-template-columns: repeat(4,1fr);
-    gap: 1rem .5rem;
-  }
+@media (max-width:700px) {
+  .tech-icon-cloud-scene { height: clamp(340px, 90vw, 370px) }
+}
+@media (min-width:701px) and (pointer:coarse),
+  (min-width:701px) and (hover:none),
+  (min-width:701px) and (prefers-reduced-motion:reduce) {
+  .tech-icon-cloud-scene { height: auto; grid-template-columns: repeat(4,1fr); gap: 1rem .5rem }
   .tech-cloud-ring { display: none }
-  .tech-cloud-node {
-    position: static;
-    transform: none !important;
-    opacity: 1 !important;
-    margin: 0;
-  }
+  .tech-cloud-node { position: static; transform: none !important; opacity: 1 !important; margin: 0 }
   .tech-icon-cloud-wrapper { cursor: auto }
 }
 .skills-services-showcase { width: 100% }

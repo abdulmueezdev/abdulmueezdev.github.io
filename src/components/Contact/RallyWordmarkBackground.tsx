@@ -225,11 +225,11 @@ export function RallyWordmarkBackground({ isOpen, reduceMotion, overlayRef }: Ra
     const container = containerRef.current
     const canvas = canvasRef.current
     if (!container || !canvas) return
+    if (!container.clientWidth && window.innerWidth >= 1024) return
 
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    if (!container.clientWidth) return
     let width = Math.max(1, Math.round(container.clientWidth))
     let height = Math.max(1, Math.round(container.clientHeight))
     let dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -332,7 +332,7 @@ export function RallyWordmarkBackground({ isOpen, reduceMotion, overlayRef }: Ra
     }
 
     syncCanvasSize()
-    if (reduceMotion || matchMedia('(pointer: coarse)').matches) {
+    if (reduceMotion || matchMedia('(min-width: 1024px) and (pointer: coarse)').matches) {
       const drawStatic = () => {
         syncCanvasSize()
         const lastGlyph = layout.glyphs[layout.glyphs.length - 1]

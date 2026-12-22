@@ -42,9 +42,11 @@
 .hero-bio a span{color:var(--ember);font-size:18px}
 @media(min-width:701px) and (max-height:720px){.hero-name{top:48px}.hero-monitor{bottom:19px}.hero-notes{bottom:27px}}
 @media(max-width:700px){
-  .opening,.hero-frame{min-height:auto}
+  .opening{min-height:100dvh;background:#161616;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .hero-frame{min-height:0}
   .masthead{height:64px;flex:0 0 64px;gap:6px}
-  .masthead nav a{padding:0 clamp(5px,2vw,12px);min-width:44px;justify-content:center}
+  .masthead nav{gap:4px}
+  .masthead nav a{padding:0 6px;min-width:44px;justify-content:center}
   .brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .masthead nav a span{display:none}
   .hero-stage{min-height:auto;display:grid;gap:clamp(24px,4dvh,40px);padding:22px 0 28px}
@@ -75,6 +77,11 @@
     .hero-name,.hero-monitor{animation:hero-depth linear both;animation-timeline:--hero;animation-range:exit 0% exit 60%}
     .hero-monitor{animation-name:monitor-depth}
   }
+  @media(prefers-reduced-motion:no-preference) and (max-width:700px){
+    .opening{view-timeline:--mobile-hero}
+    .hero-name,.hero-monitor{animation:mobile-hero-depth linear both;animation-timeline:--mobile-hero;animation-range:exit 0% exit 60%}
+  }
 }
 @keyframes hero-depth{to{transform:translateY(10vh);opacity:.84}}
 @keyframes monitor-depth{to{transform:translate(-50%,-5vh)}}
+@keyframes mobile-hero-depth{to{transform:translateY(10vh);opacity:.84}}

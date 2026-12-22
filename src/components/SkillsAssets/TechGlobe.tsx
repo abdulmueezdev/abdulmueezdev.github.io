@@ -36,14 +36,25 @@ function projectNode(node: SphereNode, cosX: number, sinX: number, cosY: number,
 export function TechGlobe() {
   const containerRef = useRef<HTMLDivElement>(null)
   const nodeRefs = useRef<(HTMLDivElement | null)[]>([])
-  const [grid, setGrid] = useState(false)
-  const [paused, setPaused] = useState(false)
+  const [grid, setGrid] = useState(() =>
+    !matchMedia('(max-width: 700px)').matches && matchMedia('(pointer: coarse), (hover: none), (prefers-reduced-motion: reduce)').matches,
+  )
+  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
-    const media = matchMedia('(max-width: 700px), (pointer: coarse), (hover: none), (prefers-reduced-motion: reduce)')
-    const sync = () => setGrid(media.matches)
-    sync()
-    media.addEventListener('change', sync)
-    return () => media.removeEventListener('change', sync)
+    const mobile = matchMedia('(max-width: 700px)')
+    const fallback = matchMedia('(pointer: coarse), (hover: none), (prefers-reduced-motion: reduce)')
+    const syncGrid = () => setGrid(!mobile.matches && fallback.matches)
+    syncGrid()
+    mobile.addEventListener('change', syncGrid)
+    fallback.addEventListener('change', syncGrid)
+    const media = matchMedia('(prefers-reduced-motion: reduce)')
+    const pause = () => { if (media.matches) setPaused(true) }
+    media.addEventListener('change', pause)
+    return () => {
+      mobile.removeEventListener('change', syncGrid)
+      fallback.removeEventListener('change', syncGrid)
+      media.removeEventListener('change', pause)
+    }
   }, [])
   const isHoveredRef = useRef(false)
   const [activeId, setActiveId] = useState<string | null>(null)
@@ -67,7 +78,7 @@ export function TechGlobe() {
       ([entry]) => {
         setIsVisible(entry.isIntersecting)
       },
-      { rootMargin: '100px' },
+      { rootMargin: matchMedia('(max-width: 700px)').matches ? '0px' : '100px' },
     )
 
     io.observe(el)
@@ -130,7 +141,7 @@ export function TechGlobe() {
       cancelAnimationFrame(animationFrameId)
       document.removeEventListener('visibilitychange', sync)
     }
-  }, [isVisible, grid, paused])
+  }, [grid, isVisible, paused])
 
   const handlePointerDown = useCallback((e: React.PointerEvent) => {
     const rot = rotRef.current
@@ -138,7 +149,9 @@ export function TechGlobe() {
     rot.isDragging = true
     rot.lastX = e.clientX
     rot.lastY = e.clientY
-    ;(e.target as HTMLElement).setPointerCapture?.(e.pointerId)
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId)
+    } catch {}
   }, [grid, paused])
 
   const handlePointerMove = useCallback((e: React.PointerEvent) => {
@@ -161,7 +174,7 @@ export function TechGlobe() {
   const handlePointerUp = useCallback((e: React.PointerEvent) => {
     const rot = rotRef.current
     rot.isDragging = false
-    const target = e.target as Element
+    const target = e.currentTarget
     if (target.hasPointerCapture(e.pointerId)) target.releasePointerCapture(e.pointerId)
   }, [])
 
