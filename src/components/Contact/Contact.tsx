@@ -1,15 +1,51 @@
-import { useState, useCallback, useEffect, lazy, Suspense } from 'react'
+import { useState, useCallback, useEffect, useRef, lazy, Suspense } from 'react'
 import '../../styles/contact-page.css'
+import cloudUrl from './cloud.svg?url'
 
 const CustomCursor = lazy(() => import('../ui/CustomCursor'))
 const canHover = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches
 
-const ContactModalPage = lazy(() => import('./ContactModalPage'))
+const loadContactModal = () => import('./ContactModalPage')
+const ContactModalPage = lazy(loadContactModal)
+let contactWarmup: Promise<void> | undefined
+
+function warmContact() {
+  if (!contactWarmup) {
+    const cloud = new Image()
+    cloud.src = cloudUrl
+    contactWarmup = Promise.all([
+      loadContactModal().then(() => undefined, () => undefined),
+      cloud.decode().catch(() => undefined),
+    ]).then(() => undefined)
+  }
+  return contactWarmup
+}
 
 export function Contact() {
   const [dialog, setDialog] = useState<HTMLDialogElement | null>(null)
   const [copyStatus, setCopyStatus] = useState('')
   const [isContactOpen, setIsContactOpen] = useState(() => window.location.pathname.replace(/\/+$/, '') === '/contact')
+  const isOpening = useRef(false)
+
+  useEffect(() => {
+    let idleId: number | undefined
+    let timerId: number | undefined
+    const scheduleWarmup = () => {
+      const requestIdle = window.requestIdleCallback
+      if (typeof requestIdle === 'function') {
+        idleId = window.requestIdleCallback(() => { void warmContact() }, { timeout: 2500 })
+      } else {
+        timerId = window.setTimeout(() => { void warmContact() }, 1200)
+      }
+    }
+    if (document.readyState === 'complete') scheduleWarmup()
+    else window.addEventListener('load', scheduleWarmup, { once: true })
+    return () => {
+      window.removeEventListener('load', scheduleWarmup)
+      if (idleId !== undefined) window.cancelIdleCallback(idleId)
+      if (timerId !== undefined) window.clearTimeout(timerId)
+    }
+  }, [])
 
   useEffect(() => {
     const syncDialog = (event: PopStateEvent) => setIsContactOpen(Boolean(event.state?.contactDialog))
@@ -39,8 +75,24 @@ export function Contact() {
               className="contact-heading-trigger"
               aria-haspopup="dialog"
               data-contact-open
-              onClick={event => {
+              onPointerEnter={() => { void warmContact() }}
+              onFocus={() => { void warmContact() }}
+              onClick={async event => {
                 event.preventDefault()
+                if (isOpening.current || isContactOpen) return
+                isOpening.current = true
+                try {
+                  await new Promise<void>(resolve => {
+                    const timeout = window.setTimeout(resolve, 500)
+                    void warmContact().then(() => {
+                      window.clearTimeout(timeout)
+                      resolve()
+                    })
+                  })
+                  await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+                } finally {
+                  isOpening.current = false
+                }
                 window.history.pushState({ contactDialog: true }, '', '/contact/')
                 setIsContactOpen(true)
               }}
@@ -69,9 +121,9 @@ export function Contact() {
         </div>
         <div className="contact-ledger">
           <nav aria-label="Social profiles">
-            <a href="https://github.com/abdulmueezdev">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/abdulmueezdev/">LinkedIn ↗</a>
-            <a href="https://www.instagram.com/abdul.mueez.shahid/">Instagram ↗</a>
+            <a href="https://github.com/abdulmueezdev" rel="me">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/abdulmueezdev/" rel="me">LinkedIn ↗</a>
+            <a href="https://www.instagram.com/abdul.mueez.shahid/" rel="me">Instagram ↗</a>
           </nav>
           <a href="/" data-scroll-to-top>Back to top ↑</a>
         </div>

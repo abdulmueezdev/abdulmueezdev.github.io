@@ -1,0 +1,22 @@
+# Abdul Mueez
+
+> Abdul Mueez Shahid is a web developer and cloud builder from Peshawar, Pakistan. He builds web applications with React, TypeScript, AWS, and related tools.
+
+## Canonical pages
+
+- [Home](https://abdulmueezdev.github.io/): Portfolio and overview.
+- [Selected work](https://abdulmueezdev.github.io/work/): Alucard AI and CNCF Peshawar.
+- [Skills and services](https://abdulmueezdev.github.io/skills/): Web, cloud, AI, and application services.
+- [Profile](https://abdulmueezdev.github.io/profile/): Education and professional background.
+- [Contact](https://abdulmueezdev.github.io/contact/): Contact form and email.
+
+## Selected projects
+
+- [Alucard AI](https://ai-bot-psi-three.vercel.app/): A Kafka question-answering application using Gemini embeddings, Supabase pgvector, and Groq.
+- [CNCF Peshawar](https://cncf-peshawar-redesign.vercel.app/): A community website for meetups, talk proposals, and local cloud-native resources.
+
+## Profiles
+
+- [GitHub](https://github.com/abdulmueezdev)
+- [LinkedIn](https://www.linkedin.com/in/abdulmueezdev/)
+- [Instagram](https://www.instagram.com/abdul.mueez.shahid/)

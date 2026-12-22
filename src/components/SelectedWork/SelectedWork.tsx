@@ -45,7 +45,7 @@ export function SelectedWork() {
       <div className="folio-measure">
         <header className="work-mast">
           <h2 className="folio-display" id="work-heading">Selected work</h2>
-          <a className="folio-link" href="https://github.com/abdulmueezdev">
+          <a className="folio-link" href="https://github.com/abdulmueezdev" rel="me">
             GitHub <span aria-hidden="true">↗</span>
           </a>
         </header>
