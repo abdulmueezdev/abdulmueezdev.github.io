@@ -8,15 +8,15 @@ export function Hero() {
     <section className="opening" id="home" data-cursor-theme="dark" aria-labelledby="hero-title">
       <div className="hero-frame">
         <header className="masthead">
-          <a className="wordmark" href="#home">
+          <a className="wordmark" href="/">
             <b>A<span>/</span>M</b>
             <span className="brand-name">Abdul Mueez</span>
           </a>
           <nav aria-label="Main navigation">
-            <a href="#work">Work</a>
-            <a href="#skills">Skills</a>
-            <a href="#profile">Profile</a>
-            <a href="#contact">Contact <span aria-hidden="true">↗</span></a>
+            <a href="/work/">Work</a>
+            <a href="/skills/">Skills</a>
+            <a href="/profile/">Profile</a>
+            <a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
           </nav>
         </header>
         <div className="hero-stage">
@@ -33,7 +33,7 @@ export function Hero() {
             <p className="discipline">Code<span>.</span> Cloud<span>.</span>{' '}<br />Craft<span>.</span></p>
             <div className="hero-bio">
               <p>I'm Abdul Mueez, a computer science student building web apps and working with <span className="ember-text">AWS</span>.</p>
-              <a href="#work">Selected work <span aria-hidden="true">↓</span></a>
+              <a href="/work/">Selected work <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </div>

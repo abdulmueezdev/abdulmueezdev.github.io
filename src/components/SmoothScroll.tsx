@@ -41,5 +41,5 @@ export function SmoothScroll() {
     }
   }, [enabled])
 
-  return enabled ? <ReactLenis root options={{ lerp: 0.08, smoothWheel: true, syncTouch: false, anchors: true }} /> : null
+  return enabled ? <ReactLenis root options={{ lerp: 0.12, smoothWheel: true, syncTouch: false, anchors: true }} /> : null
 }

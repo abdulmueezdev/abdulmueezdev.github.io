@@ -264,6 +264,7 @@
 
 .sakuga-required {
   color: var(--ember);
+  font-weight: 700;
   margin-left: 0.25rem;
 }
 

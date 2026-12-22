@@ -138,11 +138,42 @@
   cursor: auto;
 }
 .globe-control {
-  border: none;
-  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  border: 1px solid #161616;
+  border-radius: 2px;
+  background: #f8f8f8;
+  color: #161616;
+  padding: .55rem .9rem;
   min-height: 44px;
-  text-decoration: underline;
-  text-underline-offset: .25em;
+  font: 600 .875rem/1.2 var(--mono);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #161616;
+  transition: color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.globe-control-icon {
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  color: var(--ember);
+}
+.globe-control:hover,
+.globe-control[aria-pressed="true"] {
+  border-color: var(--ember);
+  color: var(--ember);
+  box-shadow: 3px 3px 0 var(--ember);
+}
+.globe-control:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ember);
+}
+.globe-control:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .globe-control { transition: none; }
 }
 @media (max-width:700px), (pointer:coarse), (prefers-reduced-motion:reduce), (hover:none) {
   .tech-icon-cloud-scene {

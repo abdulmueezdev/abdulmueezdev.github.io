@@ -79,11 +79,14 @@ export function TechGlobe() {
     if (!isVisible || grid || paused) return
 
     let animationFrameId = 0
-
-    const updateProjection = () => {
-      if (document.hidden) {
+    let lastFrame = 0
+    const updateProjection = (now: number) => {
+      if (document.hidden) return
+      if (now - lastFrame < 1000 / 30) {
+        animationFrameId = requestAnimationFrame(updateProjection)
         return
       }
+      lastFrame = now
 
       const rot = rotRef.current
       if (!rot.isDragging) {
@@ -216,7 +219,8 @@ export function TechGlobe() {
         {active ? <><strong>{active.name}</strong> · {active.category}<br />{active.description}</> : 'Select a tool to see how I use it.'}
       </p>
       {!grid && (
-        <button type="button" className="globe-control" onClick={() => setPaused(value => !value)}>
+        <button type="button" className="globe-control" aria-pressed={paused} onClick={() => setPaused(value => !value)}>
+          <span className="globe-control-icon" aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span>
           {paused ? 'Resume rotation' : 'Pause rotation'}
         </button>
       )}

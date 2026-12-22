@@ -22,7 +22,7 @@ button{color:inherit;font:inherit;cursor:pointer}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip-link{position:fixed;z-index:20;inset:10px auto auto 12px;padding:12px 18px;background:#fff;transform:translateY(-180%)}
 .skip-link:focus{transform:none}
-.ember-text{color:var(--ember)!important}
+.ember-text{color:var(--ember)!important;font-weight:600;letter-spacing:-.01em}
 
 body *,time{font-variant-numeric:tabular-nums}
 h1,h2,h3,h4,h5,h6{text-wrap:balance}

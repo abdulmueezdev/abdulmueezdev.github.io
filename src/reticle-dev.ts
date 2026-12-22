@@ -2,7 +2,7 @@ import { registerCapabilities, registerStore } from '@reticlehq/react'
 
 if (import.meta.env.DEV) {
   registerStore('portfolio', () => ({
-    section: location.hash,
+    section: location.pathname,
     focus: document.activeElement?.className,
     overflow: document.documentElement.scrollWidth - innerWidth,
     servicesLoaded: Array.from(document.querySelectorAll<HTMLImageElement>('.service-list img'))
@@ -20,7 +20,7 @@ if (import.meta.env.DEV) {
     failedResources: performance.getEntriesByType('resource')
       .filter(resource => (resource as PerformanceResourceTiming).responseStatus >= 400).length,
   }), notify => {
-    const events = ['hashchange', 'resize', 'input', 'load', 'error']
+    const events = ['popstate', 'resize', 'input', 'load', 'error']
     const observer = new MutationObserver(notify)
     observer.observe(document.documentElement, { subtree: true, attributeFilter: ['open', 'aria-selected'] })
     for (const event of events) window.addEventListener(event, notify, true)

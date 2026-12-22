@@ -11,7 +11,7 @@ export interface FormErrors {
 }
 
 export type FieldKey = keyof FormValues
-export type Delivery = 'sent' | 'failed' | 'unconfirmed' | 'network'
+export type Delivery = 'sent' | 'failed' | 'unconfirmed' | 'network' | 'unconfigured'
 
 export const CONTACT_EMAIL = 'abdulmueezshahid550@gmail.com'
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY?.trim()
@@ -33,24 +33,25 @@ export function validateForm(values: FormValues): FormErrors {
 }
 
 export async function sendMessage(values: FormValues): Promise<Delivery> {
-  const subject = `Portfolio inquiry from ${values.name}`
-  const endpoint = WEB3FORMS_KEY
-    ? 'https://api.web3forms.com/submit'
-    : `https://formsubmit.co/ajax/${CONTACT_EMAIL}`
-  const fields: Record<string, string> = WEB3FORMS_KEY
-    ? { ...values, access_key: WEB3FORMS_KEY, subject }
-    : { ...values, _subject: subject, _template: 'table', _captcha: 'false' }
-
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-    body: JSON.stringify(fields),
-    signal: AbortSignal.timeout(30000),
-  }).catch(() => null)
-  if (!response) return 'network'
-  if (!response.ok) return response.status >= 500 ? 'unconfirmed' : 'failed'
-  const result = await response.json()
-  if (result?.success === true || result?.success === 'true') return 'sent'
-  if (result?.success === false || result?.success === 'false') return 'failed'
+  if (!WEB3FORMS_KEY) return 'unconfigured'
+  let response: Response
+  try {
+    response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        ...values,
+        subject: `New Portfolio Message from ${values.name}`,
+        botcheck: false,
+      }),
+      signal: AbortSignal.timeout(30000),
+    })
+  } catch {
+    return 'network'
+  }
+  const result = await response.json().catch(() => null)
+  if (result?.success === false) return 'failed'
+  if (response.ok && result?.success === true) return 'sent'
   return 'unconfirmed'
 }

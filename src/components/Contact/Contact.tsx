@@ -9,7 +9,7 @@ const ContactModalPage = lazy(() => import('./ContactModalPage'))
 export function Contact() {
   const [dialog, setDialog] = useState<HTMLDialogElement | null>(null)
   const [copyStatus, setCopyStatus] = useState('')
-  const [isContactOpen, setIsContactOpen] = useState(false)
+  const [isContactOpen, setIsContactOpen] = useState(() => window.location.pathname.replace(/\/+$/, '') === '/contact')
 
   const handleCopy = useCallback(async () => {
     const address = 'abdulmueezshahid550@gmail.com'
@@ -28,15 +28,13 @@ export function Contact() {
       <div className="folio-measure">
         <div className="contact-invite">
           <h2 className="folio-display" id="contact-heading">
-            <button
-              type="button"
+            <a
+              href="/contact/"
               className="contact-heading-trigger"
-              onClick={() => setIsContactOpen(true)}
               aria-haspopup="dialog"
-              aria-expanded={isContactOpen}
             >
               Say hello<span className="contact-arrow" aria-hidden="true">↗</span>
-            </button>
+            </a>
           </h2>
           <div className="contact-address">
             <a href="mailto:abdulmueezshahid550@gmail.com">abdulmueezshahid550@gmail.com</a>
@@ -63,13 +61,16 @@ export function Contact() {
             <a href="https://www.linkedin.com/in/abdulmueezdev/">LinkedIn ↗</a>
             <a href="https://www.instagram.com/abdul.mueez.shahid/">Instagram ↗</a>
           </nav>
-          <a href="#home">Back to top ↑</a>
+          <a href="/">Back to top ↑</a>
         </div>
       </div>
 
       {canHover && <Suspense fallback={null}><CustomCursor dialog={dialog} /></Suspense>}
       <Suspense fallback={<p role="status">Opening contact form…</p>}>
-        {isContactOpen && <ContactModalPage onDialog={setDialog} onClose={() => setIsContactOpen(false)} />}
+        {isContactOpen && <ContactModalPage onDialog={setDialog} onClose={() => {
+          window.history.replaceState(null, '', '/')
+          setIsContactOpen(false)
+        }} />}
       </Suspense>
     </footer>
   )
