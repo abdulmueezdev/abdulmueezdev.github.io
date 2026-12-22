@@ -67,3 +67,9 @@ npm run build passed including tsc -b. Initial smoke overlapped build and failed
 Graph and git show 0e8da40 confirmed the 300ms stretch and fading label. Reused current buttons, live description and six WebPs with responsive CSS flex growth.
 
 npm run build passed including tsc -b. First smoke overlapped build and failed width. After build, python /tmp/check5.py passed Chromium hover and keyboard at 1440×900 and tap at 390×844 for all six cards. Sampled expansion from 95 to 388px and 33 to 113px mid-transition. Checked overlays, loaded WebPs, reduced motion and zero horizontal overflow or console/page errors. Reviewed /tmp/gallery1440.png and /tmp/gallery390.png. No project unit, lint or E2E scripts or tracked tests. Local Reticle skill unavailable.
+
+## TASK-6 — Contact transitions
+
+Graph located Contact and ContactModalPage. git show 0e8da40 confirmed the cloud mask and 850ms circular reveal. Giphy returned 403 pending approval, so used a local SVG cloud with a 1.4s expansion. Native dialog stays modal through close.
+
+npm run build passed including tsc -b. python /tmp/check6.py passed production Chromium at 1440×900 and 390×844 with click/tap, Escape, reduced motion, focus return and zero console/page errors. Reviewed /tmp/open{1440,390}.png and /tmp/close{1440,390}.png. Desktop close capture caught the end, mobile showed the circle. No project unit, lint or E2E scripts or tracked tests. Local Reticle skill unavailable.

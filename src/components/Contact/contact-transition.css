@@ -1,0 +1,32 @@
+.contact-page-overlay::backdrop {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-page-overlay[open]:not(.contact-closing) {
+    animation: contact-cloud-open 1.4s;
+  }
+
+  .contact-page-overlay.contact-closing {
+    pointer-events: none;
+    mask: linear-gradient(black 0 0),
+      radial-gradient(closest-side, black 99.5%, transparent) center / 0 0 no-repeat;
+    mask-composite: exclude;
+    animation: contact-circle-close 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes contact-cloud-open {
+  0%, 45%, 100% {
+    mask-image: url('./cloud.svg');
+    mask-repeat: no-repeat;
+    mask-position: center;
+  }
+  0% { mask-size: 0 0 }
+  45% { mask-size: 58vmax 58vmax }
+  100% { mask-size: 300vmax 300vmax }
+}
+
+@keyframes contact-circle-close {
+  to { mask-size: auto, 150vmax 150vmax }
+}

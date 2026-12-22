@@ -1,6 +1,7 @@
 import { useLenis } from 'lenis/react'
 import { useState, useLayoutEffect, useRef, type FormEvent } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
+import { closeContact } from './contactTransition'
 import { RallyWordmarkBackground } from './RallyWordmarkBackground'
 
 interface ContactModalPageProps {
@@ -161,19 +162,15 @@ export default function ContactModalPage({ onClose }: ContactModalPageProps) {
   if (typeof document === 'undefined') return null
 
   return (
-    <motion.dialog
+    <dialog
       ref={overlayRef}
       data-lenis-prevent=""
       className="contact-page-overlay"
       aria-labelledby="contact-page-heading"
       onCancel={event => {
         event.preventDefault()
-        onClose()
+        closeContact(event.currentTarget, onClose)
       }}
-      initial={shouldReduceMotion ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
     >
       <RallyWordmarkBackground
         isOpen
@@ -200,7 +197,7 @@ export default function ContactModalPage({ onClose }: ContactModalPageProps) {
           <button
             type="button"
             className="contact-close-btn"
-            onClick={onClose}
+            onClick={() => closeContact(overlayRef.current!, onClose)}
             aria-label="Close contact form"
           >
             <span className="contact-close-esc" aria-hidden="true">[ESC]</span>
@@ -309,7 +306,7 @@ export default function ContactModalPage({ onClose }: ContactModalPageProps) {
                   <button
                     type="button"
                     className="sakuga-action-secondary"
-                    onClick={onClose}
+                    onClick={() => closeContact(overlayRef.current!, onClose)}
                   >
                     BACK TO PORTFOLIO
                   </button>
@@ -436,6 +433,6 @@ export default function ContactModalPage({ onClose }: ContactModalPageProps) {
           </motion.div>
         </div>
       </div>
-    </motion.dialog>
+    </dialog>
   )
 }
