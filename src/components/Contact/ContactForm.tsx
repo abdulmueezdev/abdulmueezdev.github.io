@@ -30,7 +30,7 @@ export function ContactForm({ onClose }: { onClose: () => void }) {
   const [focusedField, setFocusedField] = useState<FieldKey | null>(null)
   const [status, setStatus] = useState<'idle' | 'sending' | 'complete' | Delivery>('idle')
   const submitting = status === 'sending' || status === 'complete'
-  const hasError = status === 'failed' || status === 'unconfirmed' || status === 'network' || status === 'unconfigured'
+  const hasError = status === 'failed' || status === 'unconfirmed' || status === 'network'
 
   const confirmationRef = useRef<HTMLHeadingElement>(null)
   const errorRef = useRef<HTMLParagraphElement>(null)
@@ -257,10 +257,9 @@ export function ContactForm({ onClose }: { onClose: () => void }) {
 
         {hasError && (
           <p className="sakuga-error" role="alert" ref={errorRef} tabIndex={-1}>
-            {status === 'failed' && <>Web3Forms could not accept your message.</>}
+            {status === 'failed' && <>The form could not accept your message.</>}
             {status === 'network' && <>The network request failed.</>}
             {status === 'unconfirmed' && <>Delivery is unconfirmed. Your message may still arrive.</>}
-            {status === 'unconfigured' && <>The contact form is not configured yet.</>}
             {(status === 'failed' || status === 'network') && <> You can <a href={`mailto:${CONTACT_EMAIL}`}>email me directly</a>.</>}
           </p>
         )}

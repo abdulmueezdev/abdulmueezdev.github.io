@@ -73,7 +73,7 @@ export function Contact() {
             <a href="https://www.linkedin.com/in/abdulmueezdev/">LinkedIn ↗</a>
             <a href="https://www.instagram.com/abdul.mueez.shahid/">Instagram ↗</a>
           </nav>
-          <a href="/">Back to top ↑</a>
+          <a href="/" data-scroll-to-top>Back to top ↑</a>
         </div>
       </div>
 

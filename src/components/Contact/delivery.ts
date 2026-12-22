@@ -11,10 +11,10 @@ export interface FormErrors {
 }
 
 export type FieldKey = keyof FormValues
-export type Delivery = 'sent' | 'failed' | 'unconfirmed' | 'network' | 'unconfigured'
+export type Delivery = 'sent' | 'failed' | 'unconfirmed' | 'network'
 
 export const CONTACT_EMAIL = 'abdulmueezshahid550@gmail.com'
-const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY?.trim()
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xwlbwkla'
 export const INITIAL_VALUES: FormValues = { name: '', email: '', message: '' }
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -33,27 +33,23 @@ export function validateForm(values: FormValues): FormErrors {
 }
 
 export async function sendMessage(values: FormValues): Promise<Delivery> {
-  if (!WEB3FORMS_KEY) return 'unconfigured'
-  let response: Response
   const body = new FormData()
-  body.set('access_key', WEB3FORMS_KEY)
   body.set('name', values.name)
   body.set('email', values.email)
   body.set('message', values.message)
-  body.set('subject', `New Portfolio Message from ${values.name}`)
-  body.set('botcheck', 'false')
+  body.set('_subject', `New Portfolio Message from ${values.name}`)
+  body.set('_gotcha', '')
   try {
-    response = await fetch('https://api.web3forms.com/submit', {
+    const response = await fetch(FORMSPREE_ENDPOINT, {
       method: 'POST',
       headers: { Accept: 'application/json' },
       body,
       signal: AbortSignal.timeout(30000),
     })
+    const result = await response.json().catch(() => null)
+    if (!response.ok || result?.ok === false) return 'failed'
+    return result?.ok === true ? 'sent' : 'unconfirmed'
   } catch {
     return 'network'
   }
-  const result = await response.json().catch(() => null)
-  if (result?.success === false) return 'failed'
-  if (response.ok && result?.success === true) return 'sent'
-  return 'unconfirmed'
 }

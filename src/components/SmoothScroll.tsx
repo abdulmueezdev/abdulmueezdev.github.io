@@ -58,6 +58,16 @@ function SectionNavigation({ children }: { children: ReactNode }) {
       if (url.origin !== window.location.origin || !sectionForPath(url.pathname)) return
 
       event.preventDefault()
+      if (link.hasAttribute('data-scroll-to-top')) {
+        if (lenis) {
+          lenis.scrollTo(0, { duration: 1.4, easing: scrollEasing, force: true })
+        } else {
+          window.scrollTo({ top: 0, behavior: motionAllowed.matches ? 'smooth' : 'instant' })
+        }
+        window.history.replaceState(null, '', '/')
+        return
+      }
+
       scrollToPath(url.pathname)
       const nextUrl = `${url.pathname}${url.search}${url.hash}`
       if (url.href !== window.location.href) window.history.pushState(null, '', nextUrl)
