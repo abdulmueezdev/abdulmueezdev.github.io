@@ -65,6 +65,15 @@
   .hero-bio{width:100%;max-width:none}
   .discipline br{display:none}
 }
+@media(max-width:1023px){
+  .opening{position:sticky;top:0;z-index:1;height:100svh;min-height:100svh}
+  .hero-frame{min-height:0}
+  .work-room,.skills-room,.portrait-room,.contact-room{position:relative;z-index:2}
+  .work-room{border-radius:20px 20px 0 0;box-shadow:0 -16px 40px rgba(0,0,0,.28)}
+}
+@media(min-width:701px) and (max-width:1023px){
+  .hero-stage{min-height:max(0px,calc(100svh - 76px))}
+}
 @media(max-width:319px){
   .masthead{height:auto;flex-basis:auto;flex-wrap:wrap;padding-block:8px}
   .masthead nav,.hero-register{flex-wrap:wrap}
@@ -72,16 +81,11 @@
 }
 @media(prefers-reduced-motion:reduce){.monitor-shell{transition: none;transform:rotate(-4deg)}}
 @supports(animation-timeline:view()){
-  @media(prefers-reduced-motion:no-preference) and (min-width:769px) and (pointer:fine){
+  @media(prefers-reduced-motion:no-preference) and (min-width:1024px) and (pointer:fine){
     .opening{view-timeline:--hero}
     .hero-name,.hero-monitor{animation:hero-depth linear both;animation-timeline:--hero;animation-range:exit 0% exit 60%}
     .hero-monitor{animation-name:monitor-depth}
   }
-  @media(prefers-reduced-motion:no-preference) and (max-width:700px){
-    .opening{view-timeline:--mobile-hero}
-    .hero-frame{animation:mobile-hero-depth linear both;animation-timeline:--mobile-hero;animation-range:exit 0% exit 60%}
-  }
 }
 @keyframes hero-depth{to{transform:translateY(10vh);opacity:.84}}
 @keyframes monitor-depth{to{transform:translate(-50%,-5vh)}}
-@keyframes mobile-hero-depth{to{transform:translateY(10svh);opacity:.84}}

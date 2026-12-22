@@ -32,6 +32,10 @@ h1,h2,h3,h4,h5,h6{text-wrap:balance}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition: none!important;scroll-behavior:auto!important}
 }
+@media(max-width:1023px) and (prefers-reduced-motion:no-preference){
+  .mobile-scroll-reveal{opacity:0;transform:translate3d(0,22px,0);transition:opacity 550ms cubic-bezier(.22,1,.36,1),transform 550ms cubic-bezier(.22,1,.36,1);transition-delay:var(--mobile-reveal-delay,0ms)}
+  .mobile-scroll-revealed,.mobile-scroll-reveal:focus-within{opacity:1;transform:translate3d(0,0,0)}
+}
 
 :is(.work-room, .portrait-room, .skills-room, .contact-page-overlay) :focus-visible:not(.plate-control) {
   outline-color: var(--onyx);

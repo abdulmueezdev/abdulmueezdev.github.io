@@ -1,14 +1,20 @@
-import { useEffect, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useSyncExternalStore, type ReactNode } from 'react'
 import { ReactLenis, useLenis } from 'lenis/react'
 import { inView } from 'motion'
 import 'lenis/dist/lenis.css'
 
 const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)')
+const mobileViewport = matchMedia('(max-width: 1023px)')
 
 /** Subscribe to changes without remounting the page or its open dialog. */
 function subscribe(listener: () => void) {
   motionAllowed.addEventListener('change', listener)
   return () => motionAllowed.removeEventListener('change', listener)
+}
+
+function subscribeViewport(listener: () => void) {
+  mobileViewport.addEventListener('change', listener)
+  return () => mobileViewport.removeEventListener('change', listener)
 }
 
 const reveals = [
@@ -18,6 +24,12 @@ const reveals = [
   ['.profile-photo', 22, 0],
   ['.profile-text', 22, 80],
 ] as const
+
+const mobileReveals = [
+  '.work-mast', '.folio-stage-area', '.work-index',
+  '.skills-mast', '.skills-globe-showcase', '.skills-services-showcase',
+  '.profile-photo', '.profile-text', '.contact-invite', '.contact-ledger',
+].join(',')
 
 const sectionByPath: Record<string, string> = {
   '/': 'home',
@@ -95,9 +107,10 @@ function SectionNavigation({ children }: { children: ReactNode }) {
 /** Smooth wheel input and reveal each section once, leaving touch scrolling native. */
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const enabled = useSyncExternalStore(subscribe, () => motionAllowed.matches)
+  const isMobile = useSyncExternalStore(subscribeViewport, () => mobileViewport.matches, () => false)
 
   useEffect(() => {
-    if (!enabled) return
+    if (!enabled || isMobile) return
     const animations: Animation[] = []
     const observers = reveals.map(([selector, y, delay]) =>
       inView(selector, element => {
@@ -112,7 +125,33 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       observers.forEach(stop => stop())
       animations.forEach(animation => animation.cancel())
     }
-  }, [enabled])
+  }, [enabled, isMobile])
+
+  useLayoutEffect(() => {
+    if (!enabled || !isMobile) return
+    const elements = document.querySelectorAll<HTMLElement>(mobileReveals)
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('mobile-scroll-revealed')
+        observer.unobserve(entry.target)
+      })
+    }, { threshold: 0.12 })
+
+    elements.forEach((element, index) => {
+      element.style.setProperty('--mobile-reveal-delay', `${index % 3 * 70}ms`)
+      element.classList.add('mobile-scroll-reveal')
+      observer.observe(element)
+    })
+
+    return () => {
+      observer.disconnect()
+      elements.forEach(element => {
+        element.classList.remove('mobile-scroll-reveal', 'mobile-scroll-revealed')
+        element.style.removeProperty('--mobile-reveal-delay')
+      })
+    }
+  }, [enabled, isMobile])
 
   const page = <SectionNavigation>{children}</SectionNavigation>
   return enabled ? <ReactLenis root options={{ lerp: 0.12, smoothWheel: true, syncTouch: false, anchors: true }}>{page}</ReactLenis> : page
