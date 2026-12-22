@@ -166,43 +166,53 @@
   margin-bottom: 1.25rem;
 }
 .service-list {
-  display: grid;
-  grid-template-columns: repeat(6,minmax(0,1fr));
-  gap: clamp(.65rem, 1.5vw, 1.25rem);
+  display: flex;
+  gap: clamp(.25rem, 1vw, 1rem);
+  height: clamp(10rem, 42vw, 24rem);
+  max-width: 64rem;
+  margin-inline: auto;
 }
 .service-list button {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 1.5rem;
   padding: 0;
   border: 0;
   background: var(--onyx);
-  color: white;
   overflow: hidden;
   border-radius: .5rem;
 }
+.service-list [aria-pressed=true] { flex-grow: 5 }
 .service-list img {
+  display: block;
   width: 100%;
-  height: auto;
-  transition: transform 180ms ease-out;
+  height: 100%;
+  object-fit: cover;
 }
 .service-list span {
-  display: grid;
-  align-items: center;
-  width: 100%;
-  flex: 1;
+  position: absolute;
+  inset: auto 0 0;
   padding: .625rem .25rem;
-  background: var(--onyx);
+  background: var(--ember);
+  color: #111111;
   font-size: .875rem;
-  position: relative;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transform: translateY(6px);
 }
-.service-list [aria-pressed=true] img { transform: scale(1.04) }
-.service-list [aria-pressed=true] span { background: var(--ember); color: #111111; text-decoration: underline }
+.service-list [aria-pressed=true] span {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .service-list button { transition: flex-grow .3s ease-in-out }
+  .service-list span { transition: opacity .15s, transform .15s }
+  .service-list [aria-pressed=true] span { transition-delay: .15s }
+}
 #service-description { margin-top: 1.25rem; text-align: center; min-height: 3em }
 @media(max-width:900px){
-  .service-list { grid-template-columns: repeat(3,minmax(0,1fr)) }
   .skills-vertical-flow { gap: 1.5rem; padding-top: 2rem }
 }
 @media(max-width:440px){
-  .service-list { grid-template-columns: repeat(2,minmax(0,1fr)) }
   #service-description { min-height: 4.5em }
 }

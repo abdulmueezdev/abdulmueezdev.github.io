@@ -61,3 +61,9 @@ Reverified npm run build including TypeScript and matching index-DY_b67ms.js. py
 Graph had no OtherWork node. Checked rg and git show 0e8da40. Extracted a reusable disclosure with intrinsic panel space and reduced motion support.
 
 npm run build passed including tsc -b. Initial smoke overlapped build and failed hover. After build, python /tmp/check4.py passed Chromium hover/leave, Tab, Escape, Enter, mobile tap toggle and reduced motion. Skills top stayed at 648.390625px (1440×900) and 603.5625px (390×844), 0px shift across sampled frames. Reviewed /tmp/row1440.png and /tmp/row390.png. Zero console/page errors. No project unit, lint or E2E scripts or test files. Reticle server unavailable locally.
+
+## TASK-5 — Services gallery
+
+Graph and git show 0e8da40 confirmed the 300ms stretch and fading label. Reused current buttons, live description and six WebPs with responsive CSS flex growth.
+
+npm run build passed including tsc -b. First smoke overlapped build and failed width. After build, python /tmp/check5.py passed Chromium hover and keyboard at 1440×900 and tap at 390×844 for all six cards. Sampled expansion from 95 to 388px and 33 to 113px mid-transition. Checked overlays, loaded WebPs, reduced motion and zero horizontal overflow or console/page errors. Reviewed /tmp/gallery1440.png and /tmp/gallery390.png. No project unit, lint or E2E scripts or tracked tests. Local Reticle skill unavailable.
