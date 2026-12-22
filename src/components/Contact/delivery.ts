@@ -35,16 +35,18 @@ export function validateForm(values: FormValues): FormErrors {
 export async function sendMessage(values: FormValues): Promise<Delivery> {
   if (!WEB3FORMS_KEY) return 'unconfigured'
   let response: Response
+  const body = new FormData()
+  body.set('access_key', WEB3FORMS_KEY)
+  body.set('name', values.name)
+  body.set('email', values.email)
+  body.set('message', values.message)
+  body.set('subject', `New Portfolio Message from ${values.name}`)
+  body.set('botcheck', 'false')
   try {
     response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_KEY,
-        ...values,
-        subject: `New Portfolio Message from ${values.name}`,
-        botcheck: false,
-      }),
+      headers: { Accept: 'application/json' },
+      body,
       signal: AbortSignal.timeout(30000),
     })
   } catch {

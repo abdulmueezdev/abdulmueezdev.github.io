@@ -16,8 +16,7 @@ export default function App() {
   }, [])
 
   return (
-    <>
-      <SmoothScroll />
+    <SmoothScroll>
       <a className="skip-link" href="/work/">Skip to selected work</a>
       <main>
         <Hero />
@@ -26,6 +25,6 @@ export default function App() {
         <Profile />
       </main>
       <Contact />
-    </>
+    </SmoothScroll>
   )
 }

@@ -1,4 +1,4 @@
-import { useState, useCallback, lazy, Suspense } from 'react'
+import { useState, useCallback, useEffect, lazy, Suspense } from 'react'
 import '../../styles/contact-page.css'
 
 const CustomCursor = lazy(() => import('../ui/CustomCursor'))
@@ -10,6 +10,12 @@ export function Contact() {
   const [dialog, setDialog] = useState<HTMLDialogElement | null>(null)
   const [copyStatus, setCopyStatus] = useState('')
   const [isContactOpen, setIsContactOpen] = useState(() => window.location.pathname.replace(/\/+$/, '') === '/contact')
+
+  useEffect(() => {
+    const syncDialog = (event: PopStateEvent) => setIsContactOpen(Boolean(event.state?.contactDialog))
+    window.addEventListener('popstate', syncDialog)
+    return () => window.removeEventListener('popstate', syncDialog)
+  }, [])
 
   const handleCopy = useCallback(async () => {
     const address = 'abdulmueezshahid550@gmail.com'
@@ -32,6 +38,12 @@ export function Contact() {
               href="/contact/"
               className="contact-heading-trigger"
               aria-haspopup="dialog"
+              data-contact-open
+              onClick={event => {
+                event.preventDefault()
+                window.history.pushState({ contactDialog: true }, '', '/contact/')
+                setIsContactOpen(true)
+              }}
             >
               Say hello<span className="contact-arrow" aria-hidden="true">↗</span>
             </a>

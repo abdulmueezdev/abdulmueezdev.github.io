@@ -1,5 +1,5 @@
-import { useEffect, useSyncExternalStore } from 'react'
-import { ReactLenis } from 'lenis/react'
+import { useEffect, useSyncExternalStore, type ReactNode } from 'react'
+import { ReactLenis, useLenis } from 'lenis/react'
 import { inView } from 'motion'
 import 'lenis/dist/lenis.css'
 
@@ -19,8 +19,71 @@ const reveals = [
   ['.profile-text', 22, 80],
 ] as const
 
+const sectionByPath: Record<string, string> = {
+  '/': 'home',
+  '/work': 'work',
+  '/skills': 'skills',
+  '/profile': 'profile',
+  '/contact': 'contact',
+}
+
+const sectionForPath = (pathname: string) =>
+  sectionByPath[pathname.replace(/\/+$/, '') || '/']
+
+const scrollEasing = (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+
+function SectionNavigation({ children }: { children: ReactNode }) {
+  const lenis = useLenis()
+
+  useEffect(() => {
+    const scrollToPath = (pathname: string) => {
+      const id = sectionForPath(pathname)
+      const target = id && document.getElementById(id)
+      if (!target) return
+      if (lenis) {
+        lenis.scrollTo(target, { duration: 1.2, easing: scrollEasing })
+      } else {
+        target.scrollIntoView({ block: 'start', behavior: motionAllowed.matches ? 'smooth' : 'instant' })
+      }
+    }
+
+    const handleClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const source = event.target
+      if (!(source instanceof Element)) return
+      const link = source.closest<HTMLAnchorElement>('a[href]')
+      if (!link || link.hasAttribute('data-contact-open') || link.hasAttribute('download') || (link.target && link.target !== '_self')) return
+
+      const url = new URL(link.href, window.location.href)
+      if (url.origin !== window.location.origin || !sectionForPath(url.pathname)) return
+
+      event.preventDefault()
+      scrollToPath(url.pathname)
+      const nextUrl = `${url.pathname}${url.search}${url.hash}`
+      if (url.href !== window.location.href) window.history.pushState(null, '', nextUrl)
+      if (link.classList.contains('skip-link')) {
+        const heading = document.getElementById(sectionForPath(url.pathname)!)?.querySelector<HTMLElement>('h1, h2')
+        if (heading) {
+          heading.tabIndex = -1
+          heading.focus({ preventScroll: true })
+        }
+      }
+    }
+
+    const handlePopState = () => scrollToPath(window.location.pathname)
+    document.addEventListener('click', handleClick)
+    window.addEventListener('popstate', handlePopState)
+    return () => {
+      document.removeEventListener('click', handleClick)
+      window.removeEventListener('popstate', handlePopState)
+    }
+  }, [lenis])
+
+  return children
+}
+
 /** Smooth wheel input and reveal each section once, leaving touch scrolling native. */
-export function SmoothScroll() {
+export function SmoothScroll({ children }: { children: ReactNode }) {
   const enabled = useSyncExternalStore(subscribe, () => motionAllowed.matches)
 
   useEffect(() => {
@@ -41,5 +104,6 @@ export function SmoothScroll() {
     }
   }, [enabled])
 
-  return enabled ? <ReactLenis root options={{ lerp: 0.12, smoothWheel: true, syncTouch: false, anchors: true }} /> : null
+  const page = <SectionNavigation>{children}</SectionNavigation>
+  return enabled ? <ReactLenis root options={{ lerp: 0.12, smoothWheel: true, syncTouch: false, anchors: true }}>{page}</ReactLenis> : page
 }

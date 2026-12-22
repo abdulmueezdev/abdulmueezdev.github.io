@@ -88,6 +88,7 @@ export function useGatherPortrait() {
     pointer: null as { x: number; y: number } | null,
     pointerIsTouch: false,
     frame: 0,
+    preparing: false,
     animating: false,
     visible: true,
     painted: false,
@@ -98,10 +99,13 @@ export function useGatherPortrait() {
     tick: 0,
     settleCount: 0,
   })
+  const prepareFrameRef = useRef(0)
+  const prepareGenerationRef = useRef(0)
 
   const renderGather = useCallback(() => {
     const s = stateRef.current
     s.frame = 0
+    if (s.preparing) return
     const canvas = canvasRef.current
     if (!canvas || !s.buf32 || !s.imageData || s.count === 0) return
     const ctx = canvas.getContext('2d')
@@ -356,7 +360,7 @@ export function useGatherPortrait() {
 
   const scheduleRender = useCallback(() => {
     const s = stateRef.current
-    if (!s.frame && s.visible && !document.hidden) {
+    if (!s.frame && !s.preparing && s.visible && !document.hidden) {
       s.frame = requestAnimationFrame(renderGather)
     }
   }, [renderGather])
@@ -378,7 +382,7 @@ export function useGatherPortrait() {
 
     // Ignore sub-pixel scroll/zoom layout jitter (<2px) to prevent canvas wipe flicker
     if (
-      s.count > 0 &&
+      (s.preparing || (s.count > 0 && s.painted)) &&
       Math.abs(s.width - w) < 2 &&
       Math.abs(s.height - h) < 2 &&
       s.dpr === dpr
@@ -389,6 +393,14 @@ export function useGatherPortrait() {
     s.width = w
     s.height = h
     s.dpr = dpr
+    if (prepareFrameRef.current) cancelAnimationFrame(prepareFrameRef.current)
+    prepareFrameRef.current = 0
+    if (s.frame) cancelAnimationFrame(s.frame)
+    s.frame = 0
+    s.animating = false
+    s.preparing = true
+    s.painted = false
+    const generation = ++prepareGenerationRef.current
 
     if (canvas.width !== cw) canvas.width = cw
     if (canvas.height !== ch) canvas.height = ch
@@ -397,7 +409,10 @@ export function useGatherPortrait() {
     sampleCanvas.width = w
     sampleCanvas.height = h
     const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true })
-    if (!sampleCtx) return
+    if (!sampleCtx) {
+      s.preparing = false
+      return
+    }
 
     const cover = Math.max(w / img.naturalWidth, h / img.naturalHeight)
     const fitW = img.naturalWidth * cover
@@ -410,6 +425,7 @@ export function useGatherPortrait() {
     try {
       pixels = sampleCtx.getImageData(0, 0, w, h).data
     } catch {
+      s.preparing = false
       return
     }
 
@@ -425,7 +441,6 @@ export function useGatherPortrait() {
     const tempSwirl = new Float32Array(maxParticles)
 
     const rand = createPrng(0x9e3779b9)
-    let count = 0
 
     const getLum = (sx: number, sy: number) => {
       const clx = Math.min(w - 1, Math.max(0, sx))
@@ -434,93 +449,136 @@ export function useGatherPortrait() {
       return (pixels[idx] * 0.2126 + pixels[idx + 1] * 0.7152 + pixels[idx + 2] * 0.0722) / 255
     }
 
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const jx = (c + 0.08 + rand() * 0.84) * pitch
-        const jy = (r + 0.08 + rand() * 0.84) * pitch
-
-        const sx = Math.floor(jx)
-        const sy = Math.floor(jy)
-        if (sx < 0 || sx >= w || sy < 0 || sy >= h) continue
-
-        const lum = getLum(sx, sy)
-        const lumL = getLum(sx - 1, sy)
-        const lumR = getLum(sx + 1, sy)
-        const lumU = getLum(sx, sy - 1)
-        const lumD = getLum(sx, sy + 1)
-        const edge = Math.abs(lumR - lumL) + Math.abs(lumD - lumU)
-
-        let prob = 0.86
-        if (lum > 0.4) {
-          prob = 0.95
-        } else if (lum < 0.08) {
-          prob = 0.70
+    let row = 0
+    let count = 0
+    const processRows = () => {
+      if (generation !== prepareGenerationRef.current || !s.visible || document.hidden) {
+        if (generation === prepareGenerationRef.current) {
+          prepareFrameRef.current = 0
+          s.preparing = false
         }
-
-        if (rand() <= prob) {
-          tempX[count] = jx
-          tempY[count] = jy
-
-          const tonal = Math.min(1, Math.max(0, Math.pow(lum, 0.88) * 1.05 + edge * 0.22))
-          const rCol = Math.round(11 + (242 - 11) * tonal)
-          const gCol = Math.round(11 + (242 - 11) * tonal)
-          const bCol = Math.round(12 + (238 - 12) * tonal)
-          tempColor[count] = (0xff << 24) | (bCol << 16) | (gCol << 8) | rCol
-
-          tempMass[count] = 0.85 + rand() * 0.55
-          tempSwirl[count] = (rand() > 0.5 ? 1 : -1) * (0.8 + rand() * 0.6)
-          count++
-        }
+        return
       }
-    }
 
-    s.count = count
-    s.x = new Float32Array(count)
-    s.y = new Float32Array(count)
-    s.baseX = new Float32Array(count)
-    s.baseY = new Float32Array(count)
-    s.vx = new Float32Array(count)
-    s.vy = new Float32Array(count)
-    s.mass = new Float32Array(count)
-    s.swirl = new Float32Array(count)
-    s.color32 = new Uint32Array(count)
+      const startedAt = performance.now()
+      while (row < rows && performance.now() - startedAt < 3) {
+        for (let c = 0; c < cols; c++) {
+          const jx = (c + 0.08 + rand() * 0.84) * pitch
+          const jy = (row + 0.08 + rand() * 0.84) * pitch
 
-    for (let i = 0; i < count; i++) {
-      s.x[i] = s.baseX[i] = tempX[i]
-      s.y[i] = s.baseY[i] = tempY[i]
-      s.color32[i] = tempColor[i]
-      s.mass[i] = tempMass[i]
-      s.swirl[i] = tempSwirl[i]
-    }
+          const sx = Math.floor(jx)
+          const sy = Math.floor(jy)
+          if (sx < 0 || sx >= w || sy < 0 || sy >= h) continue
 
-    const ctx = canvas.getContext('2d')
-    if (ctx) {
+          const lum = getLum(sx, sy)
+          const lumL = getLum(sx - 1, sy)
+          const lumR = getLum(sx + 1, sy)
+          const lumU = getLum(sx, sy - 1)
+          const lumD = getLum(sx, sy + 1)
+          const edge = Math.abs(lumR - lumL) + Math.abs(lumD - lumU)
+
+          let prob = 0.86
+          if (lum > 0.4) {
+            prob = 0.95
+          } else if (lum < 0.08) {
+            prob = 0.70
+          }
+
+          if (rand() <= prob) {
+            tempX[count] = jx
+            tempY[count] = jy
+
+            const tonal = Math.min(1, Math.max(0, Math.pow(lum, 0.88) * 1.05 + edge * 0.22))
+            const rCol = Math.round(11 + (242 - 11) * tonal)
+            const gCol = Math.round(11 + (242 - 11) * tonal)
+            const bCol = Math.round(12 + (238 - 12) * tonal)
+            tempColor[count] = (0xff << 24) | (bCol << 16) | (gCol << 8) | rCol
+
+            tempMass[count] = 0.85 + rand() * 0.55
+            tempSwirl[count] = (rand() > 0.5 ? 1 : -1) * (0.8 + rand() * 0.6)
+            count++
+          }
+        }
+        row++
+      }
+      if (row < rows) {
+        prepareFrameRef.current = requestAnimationFrame(processRows)
+        return
+      }
+
+      s.count = count
+      s.x = new Float32Array(count)
+      s.y = new Float32Array(count)
+      s.baseX = new Float32Array(count)
+      s.baseY = new Float32Array(count)
+      s.vx = new Float32Array(count)
+      s.vy = new Float32Array(count)
+      s.mass = new Float32Array(count)
+      s.swirl = new Float32Array(count)
+      s.color32 = new Uint32Array(count)
+
+      const ctx = canvas.getContext('2d')
+      if (!ctx) {
+        s.preparing = false
+        prepareFrameRef.current = 0
+        return
+      }
       s.imageData = ctx.createImageData(cw, ch)
       s.buf32 = new Uint32Array(s.imageData.data.buffer)
       const rest = new Uint32Array(cw * ch)
       rest.fill(VOID_BG_32)
       const isRetina = dpr > 1.25
-      for (let i = 0; i < count; i++) {
-        const bx = Math.round(s.baseX[i] * dpr)
-        const by = Math.round(s.baseY[i] * dpr)
-        if (bx >= 0 && bx < cw && by >= 0 && by < ch) {
-          const idx = by * cw + bx
-          const col = s.color32[i]
-          rest[idx] = col
-          if (isRetina) {
-            if (bx + 1 < cw) rest[idx + 1] = col
-            if (by + 1 < ch) rest[idx + cw] = col
-            if (bx + 1 < cw && by + 1 < ch) rest[idx + cw + 1] = col
+      let index = 0
+
+      const rasterize = () => {
+        if (generation !== prepareGenerationRef.current || !s.visible || document.hidden) {
+          if (generation === prepareGenerationRef.current) {
+            prepareFrameRef.current = 0
+            s.preparing = false
           }
+          return
         }
+
+        const startedAt = performance.now()
+        while (index < count && performance.now() - startedAt < 3) {
+          s.x[index] = s.baseX[index] = tempX[index]
+          s.y[index] = s.baseY[index] = tempY[index]
+          s.color32[index] = tempColor[index]
+          s.mass[index] = tempMass[index]
+          s.swirl[index] = tempSwirl[index]
+
+          const bx = Math.round(tempX[index] * dpr)
+          const by = Math.round(tempY[index] * dpr)
+          if (bx >= 0 && bx < cw && by >= 0 && by < ch) {
+            const pixel = by * cw + bx
+            const color = tempColor[index]
+            rest[pixel] = color
+            if (isRetina) {
+              if (bx + 1 < cw) rest[pixel + 1] = color
+              if (by + 1 < ch) rest[pixel + cw] = color
+              if (bx + 1 < cw && by + 1 < ch) rest[pixel + cw + 1] = color
+            }
+          }
+          index++
+        }
+
+        if (index < count) {
+          prepareFrameRef.current = requestAnimationFrame(rasterize)
+          return
+        }
+
+        prepareFrameRef.current = 0
+        s.restBuf32 = rest
+        s.trackers = createTrackers(w, h)
+        s.preparing = false
+        s.painted = false
+        renderGather()
       }
-      s.restBuf32 = rest
+
+      prepareFrameRef.current = requestAnimationFrame(rasterize)
     }
 
-    s.trackers = createTrackers(w, h)
-    s.animating = false
-    s.painted = false
-    renderGather()
+    prepareFrameRef.current = requestAnimationFrame(processRows)
   }, [renderGather])
 
   useEffect(() => {
@@ -561,7 +619,7 @@ export function useGatherPortrait() {
       }
       s.pointer = null
       s.pointerIsTouch = false
-      if (!s.reducedMotion && s.count > 0) {
+      if (!s.preparing && !s.reducedMotion && s.count > 0) {
         s.settleCount = 0
         s.animating = true
         scheduleRender()
@@ -574,7 +632,7 @@ export function useGatherPortrait() {
     }
 
     const wakeAtClientXY = (clientX: number, clientY: number, isTouch: boolean) => {
-      if (s.reducedMotion) return
+      if (s.reducedMotion || s.preparing) return
       if (touchReleaseTimer) {
         window.clearTimeout(touchReleaseTimer)
         touchReleaseTimer = 0
@@ -644,14 +702,18 @@ export function useGatherPortrait() {
       s.visible = entry.isIntersecting
       if (s.visible) {
         if (img && !img.src) img.src = '/assets/portrait.webp'
-        if (s.count === 0 && img && img.naturalWidth) {
+        if (!s.preparing && (s.count === 0 || !s.painted) && img?.naturalWidth) {
           prepare(img)
-        } else if (!s.painted) {
-          renderGather()
         } else if (s.animating) {
           scheduleRender()
         }
       } else {
+        if (s.preparing && prepareFrameRef.current) {
+          cancelAnimationFrame(prepareFrameRef.current)
+          prepareFrameRef.current = 0
+          prepareGenerationRef.current++
+          s.preparing = false
+        }
         if (s.frame) {
           cancelAnimationFrame(s.frame)
           s.frame = 0
@@ -708,6 +770,10 @@ export function useGatherPortrait() {
         cancelAnimationFrame(s.frame)
         s.frame = 0
       }
+      if (prepareFrameRef.current) cancelAnimationFrame(prepareFrameRef.current)
+      prepareFrameRef.current = 0
+      prepareGenerationRef.current++
+      s.preparing = false
       img = null
     }
   }, [prepare, scheduleRender, renderGather])
