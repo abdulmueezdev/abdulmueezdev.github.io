@@ -214,5 +214,7 @@
   .skills-vertical-flow { gap: 1.5rem; padding-top: 2rem }
 }
 @media(max-width:440px){
+  .service-list button { min-width: clamp(2rem, 16vw - 1.25rem, 2.75rem) }
+  .service-list span { font-size: .8125rem }
   #service-description { min-height: 4.5em }
 }

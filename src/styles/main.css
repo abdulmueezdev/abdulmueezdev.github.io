@@ -34,12 +34,6 @@ h1,h2,h3,h4,h5,h6{text-wrap:balance}
   *,*::before,*::after{animation:none!important;transition: none!important;scroll-behavior:auto!important}
 }
 
-:is(.skills-room, .profile-text) h2 .ember-text,
-.contact-page-title-line.ember-text,
-.contact-page-wordmark span {
-  -webkit-text-stroke: 1px var(--onyx);
-}
-.profile-text :is(p, dd) .ember-text { background: var(--onyx); }
 :is(.work-room, .portrait-room, .skills-room, .contact-page-overlay) :focus-visible:not(.plate-control) {
   outline-color: var(--onyx);
 }

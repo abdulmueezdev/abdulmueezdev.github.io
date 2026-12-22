@@ -75,7 +75,7 @@
 
 .contact-page-inner {
   grid-area: 1 / 1;
-  padding-bottom: calc(min(25vw, 30dvh, 360px) + 36px);
+  padding-bottom: calc(min(21vw, 24dvh, 300px) + 24px);
   position: relative;
   z-index: 1;
   width: 100%;
@@ -147,8 +147,7 @@
 }
 
 .contact-close-btn:hover {
-  background: #161616;
-  color: #f8f8f8;
+  color: var(--ember);
   box-shadow: 4px 4px 0 var(--vermilion);
   transform: translate(-1px, -1px);
 }
@@ -221,7 +220,6 @@
 }
 
 .contact-page-meta-row a:hover {
-  background: var(--onyx);
   color: var(--ember);
   text-decoration: underline;
   text-underline-offset: 0.25em;
@@ -265,7 +263,6 @@
 }
 
 .sakuga-required {
-  background: var(--onyx);
   color: var(--ember);
   margin-left: 0.25rem;
 }
@@ -365,8 +362,6 @@
 
 .sakuga-submit-btn:active,
 .sakuga-submit-btn:disabled {
-  background: #161616;
-  color: var(--vermilion);
   box-shadow: 2px 3px 0 #161616;
   transform: translate(3px, 3px);
 }
@@ -466,14 +461,30 @@
   outline-offset: 3px;
 }
 
+@media (max-height: 820px) {
+  .contact-page-overlay { padding-block: 1rem }
+  .contact-page-grid { margin-top: 1rem }
+  .contact-page-title { font-size: min(5.8vw, 9vh) }
+  .contact-page-meta-list { margin-top: 1rem }
+  .sakuga-form-card { padding-block: 1rem }
+  .sakuga-form { gap: .75rem }
+  .sakuga-control { padding-block: .65rem }
+  .sakuga-textarea { min-height: 84px }
+}
+
 @media (max-width: 820px) {
+  .contact-page-overlay { padding-block: max(.75rem, env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-bottom)) }
   .contact-page-meta-list {display:none}
+  .contact-page-lead { margin-top: .6rem }
+  .sakuga-form-card { padding-inline: 1rem }
+  .sakuga-control { padding-inline: .75rem }
   .sakuga-action-secondary {flex: 1 0 auto}
   .contact-page-title-line {display:inline}
   .contact-page-title {font-size:clamp(2.2rem,10vw,3.5rem)}
   .contact-page-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    gap: 1.25rem;
+    margin-top: 1rem;
   }
 }
 

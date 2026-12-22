@@ -30,7 +30,7 @@ export function ContactForm({ onClose }: { onClose: () => void }) {
   const [focusedField, setFocusedField] = useState<FieldKey | null>(null)
   const [status, setStatus] = useState<'idle' | 'sending' | 'complete' | Delivery>('idle')
   const submitting = status === 'sending' || status === 'complete'
-  const hasError = status === 'failed' || status === 'unconfirmed'
+  const hasError = status === 'failed' || status === 'unconfirmed' || status === 'network'
 
   const confirmationRef = useRef<HTMLHeadingElement>(null)
   const errorRef = useRef<HTMLParagraphElement>(null)
@@ -257,15 +257,14 @@ export function ContactForm({ onClose }: { onClose: () => void }) {
 
         {hasError && (
           <p className="sakuga-error" role="alert" ref={errorRef} tabIndex={-1}>
-            {status === 'unconfirmed'
-              ? 'Delivery is unconfirmed. Your message may still arrive.'
-              : 'Unable to send your message right now.'}{' '}
-            Please{' '}
-            <a href={`mailto:${CONTACT_EMAIL}`}>email me directly</a>.
+            {status === 'failed'
+              ? 'Unable to send your message right now. Please try again later.'
+              : 'Delivery is unconfirmed. Your message may still arrive.'}
+            {status === 'network' && <> You can <a href={`mailto:${CONTACT_EMAIL}`}>email me directly</a>.</>}
           </p>
         )}
         <button type="submit" disabled={submitting} className="sakuga-submit-btn">
-          <span role="status">{submitting ? 'Sending...' : 'Send Message'}</span>
+          <span>{submitting ? 'Sending...' : 'Send Message'}</span>
           {!submitting && <span aria-hidden="true">↗</span>}
         </button>
       </form>

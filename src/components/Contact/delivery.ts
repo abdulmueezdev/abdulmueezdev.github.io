@@ -11,7 +11,7 @@ export interface FormErrors {
 }
 
 export type FieldKey = keyof FormValues
-export type Delivery = 'sent' | 'failed' | 'unconfirmed'
+export type Delivery = 'sent' | 'failed' | 'unconfirmed' | 'network'
 
 export const CONTACT_EMAIL = 'abdulmueezshahid550@gmail.com'
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY?.trim()
@@ -41,14 +41,13 @@ export async function sendMessage(values: FormValues): Promise<Delivery> {
     ? { ...values, access_key: WEB3FORMS_KEY, subject }
     : { ...values, _subject: subject, _template: 'table', _captcha: 'false' }
 
-  const body = new FormData()
-  for (const [name, value] of Object.entries(fields)) body.set(name, value)
   const response = await fetch(endpoint, {
     method: 'POST',
-    headers: { Accept: 'application/json' },
-    body,
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify(fields),
     signal: AbortSignal.timeout(30000),
-  })
+  }).catch(() => null)
+  if (!response) return 'network'
   if (!response.ok) return response.status >= 500 ? 'unconfirmed' : 'failed'
   const result = await response.json()
   if (result?.success === true || result?.success === 'true') return 'sent'

@@ -33,7 +33,7 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background-color: #f8f8f8;
+  background-color: white;
   border: 1px solid rgba(204, 204, 204, 0.5);
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
   pointer-events: none;
@@ -82,10 +82,6 @@
   .contact-page-overlay:has(.skiper61-cursor-container),
   .contact-page-overlay:has(.skiper61-cursor-container) :is(*, button, input, textarea, a) {
     cursor: none !important;
-  }
-  .contact-page-overlay:has(.sakuga-submit-btn:hover, .sakuga-action-secondary:first-child:hover, .contact-close-btn:hover) .skiper61-spring-dot {
-    background: white;
-    border-color: white;
   }
   body:has(.skiper61-cursor-container) :is(main,footer,main *,footer *) {cursor:none}
 }

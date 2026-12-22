@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, useMotionValue, useSpring } from 'motion/react'
 
 const SPRING = {
@@ -7,8 +8,8 @@ const SPRING = {
   stiffness: 131,
 }
 
-export default function CustomCursor() {
-  const [enabled, setEnabled] = useState(false)
+export default function CustomCursor({ dialog }: { dialog: HTMLDialogElement | null }) {
+  const springDot = useRef<HTMLDivElement>(null)
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [visible, setVisible] = useState(false)
 
@@ -26,19 +27,21 @@ export default function CustomCursor() {
   const opacitySpring = useSpring(springTargetOpacity, SPRING)
   const scaleSpring = useSpring(springTargetScale, SPRING)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const orange = getComputedStyle(springDot.current!).backgroundColor
 
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    const coarsePointer = window.matchMedia('(pointer: coarse)').matches
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    if (!finePointer || coarsePointer || reducedMotion) {
-      setEnabled(false)
-      return
+    function updateTheme(target: Element | null) {
+      if (!target) return
+      const control = target.closest('a, button, input, textarea, select, [role="button"], [role="tab"]')
+      const style = getComputedStyle(target)
+      const onOrange = style.color === orange || style.backgroundColor === orange ||
+        (control && getComputedStyle(control).backgroundColor === orange)
+      const dark = !dialog && target.closest('[data-cursor-theme="dark"]')
+      setTheme(onOrange || dark ? 'dark' : 'light')
+      springTargetScale.set(control ? 1.25 : 1)
     }
 
-    setEnabled(true)
-
+    updateTheme(document.elementFromPoint(directX.get(), directY.get()))
     const onPointerMove = (e: PointerEvent) => {
       setVisible(true)
 
@@ -49,63 +52,33 @@ export default function CustomCursor() {
       springTargetX.set(e.clientX)
       springTargetY.set(e.clientY)
       springTargetOpacity.set(1)
-
-      const target = e.target
-      if (target instanceof Element) {
-        const themeElement = target.closest('[data-cursor-theme]')
-        if (target.closest('.contact-page-overlay')) {
-          setTheme('light')
-        } else if (themeElement) {
-          const cursorTheme = themeElement.getAttribute('data-cursor-theme')
-
-          setTheme(cursorTheme === 'dark' || cursorTheme === 'light' ? 'dark' : 'light')
-        } else {
-
-          const section = target.closest('section, footer, header')
-          if (section) {
-            const id = section.id
-            if (id === 'home' || id === 'contact') {
-              setTheme('dark')
-            } else {
-              setTheme('light')
-            }
-          }
-        }
-
-        const interactive = !!target.closest('a, button, input, textarea, select, [role="button"], [role="tab"]')
-        springTargetScale.set(interactive ? 1.25 : 1)
-      }
     }
 
-    const onPointerEnter = () => {
-      setVisible(true)
-      directOpacity.set(1)
-      springTargetOpacity.set(1)
+    const onPointerOver = (event: PointerEvent) => {
+      onPointerMove(event)
+      updateTheme(event.target instanceof Element ? event.target : null)
     }
 
     const onPointerLeave = () => {
       setVisible(false)
       directOpacity.set(0)
       springTargetOpacity.set(0)
-      springTargetScale.set(0)
     }
 
     window.addEventListener('pointermove', onPointerMove, { passive: true })
-    document.addEventListener('pointerenter', onPointerEnter)
+    window.addEventListener('pointerover', onPointerOver)
     document.addEventListener('pointerleave', onPointerLeave)
 
     return () => {
       window.removeEventListener('pointermove', onPointerMove)
-      document.removeEventListener('pointerenter', onPointerEnter)
+      window.removeEventListener('pointerover', onPointerOver)
       document.removeEventListener('pointerleave', onPointerLeave)
     }
-  }, [directX, directY, directOpacity, springTargetX, springTargetY, springTargetOpacity, springTargetScale])
-
-  if (!enabled) return null
+  }, [dialog, directX, directY, directOpacity, springTargetX, springTargetY, springTargetOpacity, springTargetScale])
 
   const isDark = theme === 'dark'
 
-  return (
+  return createPortal(
     <div className="skiper61-cursor-container" aria-hidden="true">
       <motion.div
         className="skiper61-simple-dot"
@@ -120,6 +93,7 @@ export default function CustomCursor() {
       />
 
       <motion.div
+        ref={springDot}
         className="skiper61-spring-dot"
         style={{
           x: xSpring,
@@ -130,6 +104,7 @@ export default function CustomCursor() {
           translateY: '-50%',
         }}
       />
-    </div>
+    </div>,
+    dialog ?? document.body,
   )
 }

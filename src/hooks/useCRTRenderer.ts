@@ -4,6 +4,7 @@ const SCREEN_PAPER = '#101211'
 const SCREEN_W = 500
 const SCREEN_H = 320
 const FRAME_INTERVAL_MS = 1000 / 24
+const SCENE_MS = 60_000
 
 function ridgeHeight(x: number, z: number, phase: number): number {
   const ridge = Math.abs(x + 0.38 - z * 0.95 + 0.10 * Math.sin(z * 9 + phase))
@@ -94,11 +95,20 @@ export function useCRTRenderer() {
     frame: 0,
     lastDraw: 0,
     elapsed: 0,
-    animateUntil: 0,
+    sceneTime: 0,
     visible: true,
     waveform: false,
     mounted: false,
   })
+
+  const toggleSignal = useCallback(() => {
+    const s = stateRef.current
+    s.waveform = !s.waveform
+    s.sceneTime = 0
+    setWaveform(s.waveform)
+    syncRef.current()
+    return s.waveform
+  }, [])
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current
@@ -110,7 +120,14 @@ export function useCRTRenderer() {
     ctx.fillStyle = SCREEN_PAPER
     ctx.fillRect(0, 0, SCREEN_W, SCREEN_H)
     const phase = s.elapsed * 0.00035
+    const blend = Math.max(0, 1 - (SCENE_MS - s.sceneTime) / 400)
+    ctx.globalAlpha = 1 - blend
     s.waveform ? drawWaveform(ctx, phase) : drawTerrain(ctx, phase)
+    if (blend) {
+      ctx.globalAlpha = blend
+      s.waveform ? drawTerrain(ctx, phase) : drawWaveform(ctx, phase)
+    }
+    ctx.globalAlpha = 1
     drawRegistration(ctx)
   }, [])
 
@@ -123,9 +140,16 @@ export function useCRTRenderer() {
 
     function animate(time: number) {
       s.frame = 0
-      if (time > s.animateUntil || !s.mounted || !s.visible || document.hidden || motionPref.matches) return
+      if (!s.mounted || !s.visible || document.hidden || motionPref.matches) return
       if (!s.lastDraw || time - s.lastDraw >= FRAME_INTERVAL_MS) {
-        if (s.lastDraw) s.elapsed += Math.min(time - s.lastDraw, 80)
+        if (s.lastDraw) {
+          s.sceneTime += time - s.lastDraw
+          s.elapsed += Math.min(time - s.lastDraw, 80)
+        }
+        if (s.sceneTime >= SCENE_MS) {
+          toggleSignal()
+          return
+        }
         s.lastDraw = time
         draw()
       }
@@ -140,17 +164,11 @@ export function useCRTRenderer() {
       s.lastDraw = 0
       if (!s.mounted || !s.visible || document.hidden) return
       draw()
-      if (!motionPref.matches && performance.now() < s.animateUntil) {
+      if (!motionPref.matches) {
         s.frame = requestAnimationFrame(animate)
       }
     }
-    function play() {
-      s.animateUntil = performance.now() + 1800
-      sync()
-    }
-    syncRef.current = play
-    const monitor = canvas.closest('.hero-monitor')
-    monitor?.addEventListener('pointerenter', play)
+    syncRef.current = sync
 
     function resize() {
       if (!canvas) return
@@ -184,9 +202,9 @@ export function useCRTRenderer() {
     document.addEventListener('visibilitychange', sync)
 
     resize()
+    sync()
 
     return () => {
-      monitor?.removeEventListener('pointerenter', play)
       s.mounted = false
       if (s.frame) {
         cancelAnimationFrame(s.frame)
@@ -197,16 +215,7 @@ export function useCRTRenderer() {
       motionPref.removeEventListener('change', sync)
       document.removeEventListener('visibilitychange', sync)
     }
-  }, [draw])
-
-  const toggleSignal = useCallback(() => {
-    const s = stateRef.current
-    const nextWaveform = !s.waveform
-    s.waveform = nextWaveform
-    setWaveform(nextWaveform)
-    syncRef.current()
-    return nextWaveform
-  }, [])
+  }, [draw, toggleSignal])
 
   return { canvasRef, waveform, toggleSignal }
 }

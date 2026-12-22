@@ -1,5 +1,5 @@
 import { useLenis } from 'lenis/react'
-import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { closeContact } from './contactTransition'
 import { RallyWordmarkBackground } from './RallyWordmarkBackground'
@@ -8,12 +8,12 @@ import { CONTACT_EMAIL } from './delivery'
 import { ContactForm } from './ContactForm'
 
 interface ContactModalPageProps {
-  children: ReactNode
+  onDialog: (dialog: HTMLDialogElement | null) => void
   onClose: () => void
 }
 
 const ENTER_EASE = [0.22, 1, 0.36, 1] as const
-export default function ContactModalPage({ onClose, children }: ContactModalPageProps) {
+export default function ContactModalPage({ onClose, onDialog }: ContactModalPageProps) {
   const overlayRef = useRef<HTMLDialogElement>(null)
   const lenis = useLenis()
   const shouldReduceMotion = Boolean(useReducedMotion())
@@ -26,9 +26,13 @@ export default function ContactModalPage({ onClose, children }: ContactModalPage
   useLayoutEffect(() => {
     const dialog = overlayRef.current!
     dialog.showModal()
+    onDialog(dialog)
     if (matchMedia('(pointer: fine)').matches) dialog.querySelector<HTMLInputElement>('#contact-name')?.focus({ preventScroll: true })
-    return () => dialog.close()
-  }, [])
+    return () => {
+      dialog.close()
+      onDialog(null)
+    }
+  }, [onDialog])
 
   if (typeof document === 'undefined') return null
 
@@ -43,7 +47,6 @@ export default function ContactModalPage({ onClose, children }: ContactModalPage
         closeContact(event.currentTarget, onClose)
       }}
     >
-      {children}
       <RallyWordmarkBackground
         isOpen
         reduceMotion={shouldReduceMotion}

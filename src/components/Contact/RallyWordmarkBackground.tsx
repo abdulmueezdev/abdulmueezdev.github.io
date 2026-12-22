@@ -123,7 +123,7 @@ const HELLO_GLYPHS: GlyphDef[] = [
   },
   // l (slanted stem with curled tail)
   {
-    widthRatio: 0.46,
+    widthRatio: 0.54,
     strokes: [
       [
         { x: 0.15, y: 0.08 },
@@ -140,7 +140,7 @@ const HELLO_GLYPHS: GlyphDef[] = [
   },
   // l
   {
-    widthRatio: 0.46,
+    widthRatio: 0.58,
     strokes: [
       [
         { x: 0.15, y: 0.08 },
@@ -164,16 +164,17 @@ const HELLO_GLYPHS: GlyphDef[] = [
 
 function buildWordmarkLayout(width: number, height: number): { glyphs: GlyphState[]; strokeWidth: number; bodyTopY: number; bodyBottomY: number } {
   const targetWidth = Math.min(width * 0.88, 1280)
-  const targetHeight = Math.min(window.innerHeight * 0.30, targetWidth * 0.28)
-  const totalUnitWidth = HELLO_GLYPHS.reduce((acc, g) => acc + g.widthRatio, 0) + 0.08 * (HELLO_GLYPHS.length - 1)
+  const targetHeight = Math.min(height * 0.24, 300)
+  const spacing = 0.18
+  const totalUnitWidth = HELLO_GLYPHS.reduce((acc, g) => acc + g.widthRatio, 0) + spacing * (HELLO_GLYPHS.length - 1)
   const scaleH = targetHeight
   const scaleW = targetWidth / totalUnitWidth
   const scale = Math.min(scaleH, scaleW)
 
   const totalRenderedW = totalUnitWidth * scale
   const startX = (width - totalRenderedW) * 0.5
-  const startY = Math.max(height * 0.61, height - scale * 1.02 - 14)
-  const strokeWidth = Math.max(10, Math.min(38, scale * 0.095))
+  const startY = height - scale - 16
+  const strokeWidth = Math.max(6, scale * 0.095)
 
   let cursorX = startX
   const glyphs: GlyphState[] = HELLO_GLYPHS.map((def, idx) => {
@@ -185,7 +186,7 @@ function buildWordmarkLayout(width: number, height: number): { glyphs: GlyphStat
         y: startY + p.y * scale,
       })),
     )
-    cursorX += gw + 0.08 * scale
+    cursorX += gw + spacing * scale
     return {
       id: idx,
       center,
