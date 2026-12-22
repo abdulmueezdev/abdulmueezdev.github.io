@@ -27,7 +27,8 @@ button{color:inherit;font:inherit;cursor:pointer}
 body *,time{font-variant-numeric:tabular-nums}
 h1,h2,h3,h4,h5,h6{text-wrap:balance}
 @media(prefers-reduced-motion:no-preference){
-  html{scroll-behavior:smooth}
+  html:not(.lenis){scroll-behavior:smooth}
+  html.lenis,html.lenis body{overscroll-behavior-y:none}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition: none!important;scroll-behavior:auto!important}

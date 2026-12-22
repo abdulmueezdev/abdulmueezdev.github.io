@@ -1,3 +1,4 @@
+import { SmoothScroll } from './components/SmoothScroll'
 import { lazy, Suspense } from 'react'
 import { Hero } from './components/Hero/Hero'
 import { SelectedWork } from './components/SelectedWork/SelectedWork'
@@ -11,6 +12,7 @@ const canHover = matchMedia('(hover: hover) and (pointer: fine) and (prefers-red
 export default function App() {
   return (
     <>
+      <SmoothScroll />
       {canHover && <Suspense fallback={null}><CustomCursor /></Suspense>}
       <a className="skip-link" href="#work">Skip to selected work</a>
       <main>

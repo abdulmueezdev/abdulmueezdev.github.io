@@ -1,3 +1,4 @@
+import { useLenis } from 'lenis/react'
 import { useState, useLayoutEffect, useRef, type FormEvent } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { RallyWordmarkBackground } from './RallyWordmarkBackground'
@@ -97,7 +98,13 @@ export default function ContactModalPage({ onClose }: ContactModalPageProps) {
   const nameInputRef = useRef<HTMLInputElement>(null)
   const emailInputRef = useRef<HTMLInputElement>(null)
   const messageInputRef = useRef<HTMLTextAreaElement>(null)
+  const lenis = useLenis()
   const shouldReduceMotion = Boolean(useReducedMotion())
+
+  useLayoutEffect(() => {
+    lenis?.stop()
+    return () => lenis?.start()
+  }, [lenis])
 
   useLayoutEffect(() => {
     const dialog = overlayRef.current!
@@ -156,6 +163,7 @@ export default function ContactModalPage({ onClose }: ContactModalPageProps) {
   return (
     <motion.dialog
       ref={overlayRef}
+      data-lenis-prevent=""
       className="contact-page-overlay"
       aria-labelledby="contact-page-heading"
       onCancel={event => {

@@ -43,3 +43,15 @@ Node/npm unavailable even in login shell. Type check and browser smoke blocked. 
 Graph report absent and graph.json lacked CSS nodes. Used rg and git show 0e8da40:src/styles/profile.css to confirm #ff6436. Built CSS has only --vermilion:#ff6436 and --ember:var(--vermilion). Dark #111111 text on orange measures 6.41:1. Kept separate validation error color.
 
 npm run build (via /tmp/t2npm/package/bin/npm-cli.js, Node 24) passed including tsc -b and all six Services WebPs. No project unit, lint or E2E scripts. python /tmp/t2test.py passed on local dist in Playwright Chromium at 1440×900 and touch 390×844 with reduced motion on mobile. Checked computed footer, signal, stack, ampersand, LeadMap, six active Services labels and form focus/button colors. Reviewed /tmp/t2-*.png screenshots, zero console or page errors. No delivery request.
+
+### TASK-3 — Scroll recovery (passed)
+
+Graph lacked Lenis nodes. Used rg and git show 0e8da40 for SmoothScrollProvider, Profile and SelectedWork. Restored Lenis 1.3.28 with its own RAF, native touch, Motion inView reveals and dialog pause/resume. No ScrollTrigger consumers. Package files also contain unrelated edits, so stage only Lenis on completion.
+
+npm run build passed including tsc -b. No project unit, lint or E2E scripts. Agent-browser CLI unavailable. python /tmp/t3.py passed Playwright Chromium wheel and touch scrolling, Contact lock, Escape/tap close, resume and live reduced-motion checks with zero console/page errors. Inspected /tmp/t3-*.png at desktop and mobile sizes.
+
+Gate incomplete. python /tmp/frames3.py recorded three desktop long animation frames up to 67.5 ms at 1280×720, none on touch 390×844. At 1440×900 /tmp/software3.py recorded up to 89.1 ms and /tmp/compare3.py also found a 74.6 ms frame during browser smooth scrolling. No /dev/dri. Diagnostic CSS changes did not eliminate long frames and were discarded. Verify desktop frame pacing with GPU acceleration before passing.
+
+Host follow-up for TASK-3 — GPU gate passed on this uncommitted build (index-DY_b67ms.js). Host Playwright with headed Google Chrome, Intel UHD Graphics CML GT2 via ANGLE and GPU compositing enabled, repeated /tmp/frames3.py's wheel/touch test with /tmp/portfolio-frames.cjs against localhost:4173. 1280×720, 1440×900 and 390×844 touch recorded 68, 69 and 87 distinct scroll positions, all monotonic. Maximum frame intervals 33.3, 16.8 and 33.3 ms respectively. Zero long-animation-frame entries and zero console/page errors across all three. This resolves the sandbox GPU limitation for this build.
+
+Reverified npm run build including TypeScript and matching index-DY_b67ms.js. python /tmp/t3.py passed. An overlapping repeat lost its shared server, then python /tmp/recheck-task3.py passed on a dedicated port with longer screenshot waits. Reviewed Profile and Contact screenshots. Both viewports passed scroll, reveals, lock/resume and reduced motion with zero errors. Software rendering still had desktop intervals up to 150 ms. Frame pacing accepted from the matching host GPU run above. No unit, lint or E2E scripts available.
