@@ -1,0 +1,18 @@
+.other-work-panel {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 160ms ease-out, transform 160ms ease-out, visibility 160ms;
+}
+
+.is-open > .other-work-panel {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.other-work-panel p { max-width: 58ch; margin: 0 0 1.2rem; color: #4d4b4c; line-height: 1.5; font-size: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .other-work-item .other-work-icon, .other-work-panel { transition: none; }
+}

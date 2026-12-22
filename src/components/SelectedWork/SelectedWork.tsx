@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef } from 'react'
+import { OtherWorkRow } from './OtherWorkRow'
 import { CncfStage } from './CncfStage'
 
 interface Tab {
@@ -15,7 +16,6 @@ const tabs: Tab[] = [
 export function SelectedWork() {
   const [activeTab, setActiveTab] = useState(0)
   const [bookOpen, setBookOpen] = useState(false)
-  const [leadMapOpen, setLeadMapOpen] = useState(false)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
 
   const handleTabClick = useCallback((index: number) => {
@@ -159,30 +159,9 @@ export function SelectedWork() {
         <div className="work-index">
           <h3>Other work</h3>
           <div className="other-work-list">
-            <div className={`other-work-item${leadMapOpen ? ' is-open' : ''}`}>
-              <button
-                type="button"
-                id="other-work-leadmap-trigger"
-                className="other-work-trigger"
-                onClick={() => setLeadMapOpen(prev => !prev)}
-                aria-expanded={leadMapOpen}
-                aria-controls="other-work-leadmap-panel"
-              >
-                <span className="other-work-title">LeadMap</span>
-                <span className="other-work-icon" aria-hidden="true">+</span>
-              </button>
-              <div
-                hidden={!leadMapOpen}
-                id="other-work-leadmap-panel"
-                role="region"
-                aria-labelledby="other-work-leadmap-trigger"
-                className="other-work-panel"
-              >
-                <p>
-                  LeadMap adds contact details to Google Places listings and ranks businesses using rules you choose.
-                </p>
-              </div>
-            </div>
+            <OtherWorkRow id="leadmap" title="LeadMap">
+              LeadMap adds contact details to Google Places listings and ranks businesses using rules you choose.
+            </OtherWorkRow>
           </div>
         </div>
       </div>

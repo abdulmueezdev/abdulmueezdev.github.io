@@ -453,10 +453,9 @@
 }
 .other-work-icon { transition: transform 160ms ease-out; }
 .is-open .other-work-icon { transform: rotate(45deg); }
-.folio-project, .other-work-panel, .tab-indicator-active { animation: reveal 160ms ease-out; }
+.folio-project, .tab-indicator-active { animation: reveal 160ms ease-out; }
 @keyframes reveal { from { opacity: 0; transform: translateY(4px); } }
 
-.other-work-panel p { max-width: 58ch; margin: 0 0 1.2rem; color: #4d4b4c; line-height: 1.5; font-size: 1rem; }
 @media (max-width: 840px) {
   .folio-project { grid-template-columns: minmax(0,1.4fr) minmax(0,.9fr); gap: 1.6rem; }
   .project-plate { aspect-ratio: 1.2; }

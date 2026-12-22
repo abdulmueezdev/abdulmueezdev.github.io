@@ -55,3 +55,9 @@ Gate incomplete. python /tmp/frames3.py recorded three desktop long animation fr
 Host follow-up for TASK-3 — GPU gate passed on this uncommitted build (index-DY_b67ms.js). Host Playwright with headed Google Chrome, Intel UHD Graphics CML GT2 via ANGLE and GPU compositing enabled, repeated /tmp/frames3.py's wheel/touch test with /tmp/portfolio-frames.cjs against localhost:4173. 1280×720, 1440×900 and 390×844 touch recorded 68, 69 and 87 distinct scroll positions, all monotonic. Maximum frame intervals 33.3, 16.8 and 33.3 ms respectively. Zero long-animation-frame entries and zero console/page errors across all three. This resolves the sandbox GPU limitation for this build.
 
 Reverified npm run build including TypeScript and matching index-DY_b67ms.js. python /tmp/t3.py passed. An overlapping repeat lost its shared server, then python /tmp/recheck-task3.py passed on a dedicated port with longer screenshot waits. Reviewed Profile and Contact screenshots. Both viewports passed scroll, reveals, lock/resume and reduced motion with zero errors. Software rendering still had desktop intervals up to 150 ms. Frame pacing accepted from the matching host GPU run above. No unit, lint or E2E scripts available.
+
+## TASK-4 — Other Work
+
+Graph had no OtherWork node. Checked rg and git show 0e8da40. Extracted a reusable disclosure with intrinsic panel space and reduced motion support.
+
+npm run build passed including tsc -b. Initial smoke overlapped build and failed hover. After build, python /tmp/check4.py passed Chromium hover/leave, Tab, Escape, Enter, mobile tap toggle and reduced motion. Skills top stayed at 648.390625px (1440×900) and 603.5625px (390×844), 0px shift across sampled frames. Reviewed /tmp/row1440.png and /tmp/row390.png. Zero console/page errors. No project unit, lint or E2E scripts or test files. Reticle server unavailable locally.
