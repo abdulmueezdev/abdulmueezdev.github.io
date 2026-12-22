@@ -196,7 +196,7 @@
   position: relative;
 }
 .service-list [aria-pressed=true] img { transform: scale(1.04) }
-.service-list [aria-pressed=true] span { background: var(--ember); text-decoration: underline }
+.service-list [aria-pressed=true] span { background: var(--ember); color: #111111; text-decoration: underline }
 #service-description { margin-top: 1.25rem; text-align: center; min-height: 3em }
 @media(max-width:900px){
   .service-list { grid-template-columns: repeat(3,minmax(0,1fr)) }

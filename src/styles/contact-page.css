@@ -152,7 +152,7 @@
 
 .contact-close-btn:active {
   background: var(--vermilion);
-  color: #161616;
+  color: #111111;
   box-shadow: 2px 2px 0 #161616;
 }
 
@@ -218,6 +218,7 @@
 }
 
 .contact-page-meta-row a:hover {
+  background: var(--onyx);
   color: var(--ember);
   text-decoration: underline;
   text-underline-offset: 0.25em;
@@ -261,6 +262,7 @@
 }
 
 .sakuga-required {
+  background: var(--onyx);
   color: var(--ember);
   margin-left: 0.25rem;
 }
@@ -340,7 +342,7 @@
   border: 2.5px solid #161616;
   border-radius: 12px;
   background: var(--vermilion);
-  color: #161616;
+  color: #111111;
   box-shadow: 5px 6px 0 #161616;
   font: 700 0.92rem/1 var(--mono);
   text-transform: uppercase;
@@ -387,7 +389,7 @@
   border: 2px solid #161616;
   border-radius: 5px;
   background: var(--vermilion);
-  color: #161616;
+  color: #111111;
   font: 700 0.72rem/1 var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.07em;

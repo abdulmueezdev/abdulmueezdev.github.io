@@ -10,7 +10,7 @@
 .masthead nav a{display:inline-flex;align-items:center;gap:.5em;padding:0 17px;min-height:44px;border:1px solid #777;border-radius:30px;font:400 11px/1 var(--mono);text-transform:uppercase}
 .masthead nav a:hover{border-color:var(--ember);color:var(--ember)}
 .masthead nav a:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
-.masthead nav a span{color:#ff805b}
+.masthead nav a span{color:var(--ember)}
 .hero-stage{position:relative;isolation:isolate;flex:1 1 auto;min-height:max(584px,calc(100dvh - 76px));height:auto;container-type:inline-size}
 .hero-register{position:absolute;top:24px;left:0;right:0;font:400 11px/1.2 var(--mono);letter-spacing:.035em;text-transform:uppercase;color:#cccaca}
 .hero-register span{display:inline-flex;align-items:center;gap:8px}
@@ -27,10 +27,10 @@
 .crt-glass canvas,.phosphor{position:absolute;width:100%;height:100%;inset:0}
 .phosphor{pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,#0808082a 2px 3px),radial-gradient(ellipse at center,transparent 48%,#0009 100%);box-shadow:inset 5px 4px 8px #000b}
 .bootline{color:#d4ddd2;font:400 clamp(7px,.8cqw,11px)/1 var(--mono);position:absolute;top:7%;left:9%;z-index:1;letter-spacing:.01em}
-.signal-switch{background:transparent;border:0;color:#bdbab9;font:400 10px/1.2 var(--mono);letter-spacing:.055em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:2px 10px;cursor:pointer}
+.signal-switch{background:transparent;border:0;color:var(--ember);font:400 10px/1.2 var(--mono);letter-spacing:.055em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:2px 10px;cursor:pointer}
 .signal-switch span{font:400 19px/1 var(--sans);color:var(--ember)}
 .bootline [data-signal-name]{text-transform:lowercase}
-.signal-switch:hover{color:var(--ember)}
+.signal-switch:hover{text-decoration:underline}
 .signal-switch:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
 .hero-notes{position:absolute;left:0;right:0;bottom:35px;align-items:flex-end;pointer-events:none}
 .discipline{font:500 clamp(34px,4.35cqw,70px)/.97 var(--sans);letter-spacing:-.067em}

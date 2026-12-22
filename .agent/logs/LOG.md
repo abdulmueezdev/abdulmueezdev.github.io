@@ -2,9 +2,9 @@
 
 `Current Status`
 =================
-**Last Updated:** 2026-12-22 00:37 UTC
-**Tasks Completed:** 1
-**Current Task:** TASK-1 Complete
+**Last Updated:** 2026-12-22 00:42 UTC
+**Tasks Completed:** 2
+**Current Task:** TASK-2 Complete
 
 ----------------------------------------------
 
@@ -37,3 +37,9 @@ Inspected index.html, robots.txt and sitemap.xml. Python json and ElementTree ch
 - PASS sitemap.xml — valid XML with canonical homepage
 
 Node/npm unavailable even in login shell. Type check and browser smoke blocked. No unit, lint or E2E scripts. Read-only audit made no UI changes.
+
+### TASK-2 — Brand accent
+
+Graph report absent and graph.json lacked CSS nodes. Used rg and git show 0e8da40:src/styles/profile.css to confirm #ff6436. Built CSS has only --vermilion:#ff6436 and --ember:var(--vermilion). Dark #111111 text on orange measures 6.41:1. Kept separate validation error color.
+
+npm run build (via /tmp/t2npm/package/bin/npm-cli.js, Node 24) passed including tsc -b and all six Services WebPs. No project unit, lint or E2E scripts. python /tmp/t2test.py passed on local dist in Playwright Chromium at 1440×900 and touch 390×844 with reduced motion on mobile. Checked computed footer, signal, stack, ampersand, LeadMap, six active Services labels and form focus/button colors. Reviewed /tmp/t2-*.png screenshots, zero console or page errors. No delivery request.

@@ -296,7 +296,7 @@ export function RallyWordmarkBackground({ isOpen, reduceMotion, overlayRef }: Ra
 
         if (glyph.hitFlash > 0.01) {
           ctx.lineWidth = layout.strokeWidth + 3
-          ctx.strokeStyle = `rgba(255, 85, 51, ${(glyph.hitFlash * 0.75).toFixed(3)})`
+          ctx.strokeStyle = `rgba(255, 100, 54, ${(glyph.hitFlash * 0.75).toFixed(3)})`
           ctx.stroke(glyphPath)
         }
 
@@ -320,7 +320,7 @@ export function RallyWordmarkBackground({ isOpen, reduceMotion, overlayRef }: Ra
 
       ctx.beginPath()
       ctx.arc(0, 0, ball.r, 0, Math.PI * 2)
-      ctx.fillStyle = 'rgba(255, 85, 51, 0.88)'
+      ctx.fillStyle = 'rgba(255, 100, 54, 0.88)'
       ctx.fill()
 
       ctx.beginPath()
