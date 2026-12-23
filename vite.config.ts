@@ -3,8 +3,6 @@ import react from '@vitejs/plugin-react'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
-import { reticle } from '@reticlehq/vite-plugin';
-
 const siteUrl = 'https://abdulmueezdev.github.io/'
 const personId = `${siteUrl}#person`
 const websiteId = `${siteUrl}#website`
@@ -132,7 +130,7 @@ function sectionPages() {
 }
 
 export default defineConfig({
-  plugins: [reticle(), react(), sectionPages()],
+  plugins: [react(), sectionPages()],
   base: '/',
   build: {
     outDir: 'dist',
