@@ -7,10 +7,50 @@ const levels = {
   'branch-snap': 0.1,
 }
 type Sound = keyof typeof levels
+const revealGain = 0.5
 
 const buffers = new Map<Sound, Promise<AudioBuffer | null>>()
 const gains = new Map<Sound, GainNode>()
 let context: AudioContext | undefined
+let revealBuffer: AudioBuffer | undefined
+let revealDecode: Promise<AudioBuffer | null> | undefined
+let revealAudio: HTMLAudioElement | undefined
+let revealPlayed = false
+
+export function warmReveal() {
+  if (!revealDecode && window.OfflineAudioContext) {
+    const decoder = context ?? new OfflineAudioContext(1, 1, 44100)
+    revealDecode = fetch('/sfx/reveal.mp3', { priority: 'low' })
+      .then(response => response.arrayBuffer())
+      .then(bytes => decoder.decodeAudioData(bytes))
+      .then(buffer => (revealBuffer = buffer))
+      .catch(() => null)
+  }
+  revealAudio ??= new Audio('/sfx/reveal.mp3')
+  revealAudio.volume = revealGain
+  revealAudio.preload = 'auto'
+  revealAudio.load()
+}
+
+export function playReveal() {
+  if (revealPlayed) return
+  revealPlayed = true
+
+  if (context?.state === 'running' && revealBuffer) {
+    const gain = context.createGain()
+    gain.gain.value = revealGain
+    gain.connect(context.destination)
+    const source = context.createBufferSource()
+    source.buffer = revealBuffer
+    source.connect(gain)
+    source.start()
+    return
+  }
+
+  revealAudio ??= new Audio('/sfx/reveal.mp3')
+  revealAudio.volume = revealGain
+  void revealAudio.play().catch(() => {})
+}
 
 function preload() {
   if (buffers.size) return
@@ -99,7 +139,12 @@ export function installSfx() {
 
   let lastSnap = -Infinity
   document.addEventListener('click', event => {
-    if (!(event.target instanceof Element) || (dragged && event.detail > 0)) return
+    if (!(event.target instanceof Element)) return
+    if (document.querySelector('.preloader-curtain')) {
+      unlock()
+      return
+    }
+    if (dragged && event.detail > 0) return
     const id = clickSound(event.target)
     if (id === 'branch-snap') {
       if (event.timeStamp - lastSnap < 50) return

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { useLenis } from 'lenis/react'
+import { playReveal, warmReveal } from '../../utils/sfx'
 import '../../styles/preloader.css'
 
 const STORAGE_KEY = 'am_portfolio_preloader_seen'
@@ -39,6 +40,10 @@ export function Preloader() {
       ? { width: window.innerWidth, height: window.innerHeight }
       : { width: 0, height: 0 },
   )
+
+  useEffect(() => {
+    if (shouldShow) warmReveal()
+  }, [shouldShow])
 
   useLayoutEffect(() => {
     if (!isMounted) return
@@ -80,6 +85,7 @@ export function Preloader() {
     if (index >= WORDS.length - 1) {
       const doneTimer = window.setTimeout(() => {
         setIsActive(false)
+        window.setTimeout(playReveal, 200)
       }, 220)
       return () => window.clearTimeout(doneTimer)
     }
