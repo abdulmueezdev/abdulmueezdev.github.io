@@ -1,0 +1,42 @@
+.preloader-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  pointer-events: all;
+  will-change: transform, opacity;
+}
+
+.preloader-word {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.68rem;
+  max-width: 100%;
+  margin: 0;
+  padding-inline: 1.5rem;
+  color: #ff6436;
+  font-family: var(--sans);
+  font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  user-select: none;
+}
+
+.preloader-dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-curtain {
+    display: none;
+  }
+}
