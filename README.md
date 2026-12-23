@@ -5,6 +5,10 @@
 An interactive CRT monitor introduces selected projects, a draggable 3D tech globe, and an expanding services gallery.
 Web Audio sound effects accompany interactions, and a custom cloud transition opens the contact form.
 
+## Desktop walkthrough
+
+[Watch the 1080p60 portfolio video](docs/portfolio_desktop_1080p60.mp4) (40 seconds, MP4).
+
 ## Tech stack
 
 - React and TypeScript, built with Vite
@@ -17,6 +21,7 @@ Web Audio sound effects accompany interactions, and a custom cloud transition op
 ```text
 src/                 React components, hooks, styles, and bundled assets
 public/              Fonts, images, sound effects, and static files
+docs/                Repository documentation and portfolio video
 .github/workflows/   GitHub Pages deployment
 vite.config.ts       Build settings and section page generation
 ```
